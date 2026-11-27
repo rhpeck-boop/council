@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Council</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1115">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e7e9ee;--muted:#8b93a3;
+--claude:#d97757;--gpt:#10a37f;--grok:#b9bec8;--gemini:#5b8def;--err:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.3px}
+header .tag{font-size:11px;color:var(--bg);background:#e0b341;border-radius:4px;padding:1px 6px;font-weight:700}
+header .sp{flex:1}
+button{font:inherit;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:#3a4150} button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:650}
+button.mini{font-size:12px;padding:2px 8px}
+#thread{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.wrap{max-width:1300px;margin:0 auto}
+.q{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:22px 0 10px auto;max-width:720px;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere}
+.round{margin:6px 0}
+.round>summary{cursor:pointer;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.7px;padding:6px 0;list-style:none;user-select:none}
+.round>summary::-webkit-details-marker{display:none}
+.round>summary::before{content:"▸  "} .round[open]>summary::before{content:"▾  "}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:10px 12px;min-width:0}
+.card .who{font-weight:650;font-size:13px;color:var(--c);margin-bottom:4px}
+.card .body{font-size:14px;max-height:420px;overflow-y:auto}
+.final{background:linear-gradient(180deg,#1b2230,#171a21);border:1px solid #3a4560;border-radius:12px;padding:14px 16px;margin:12px 0 4px}
+.final .who{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.body{overflow-wrap:anywhere}
+.body p{margin:0 0 7px} .body ul,.body ol{margin:4px 0 8px;padding-left:22px} .body li{margin:2px 0}
+.body h4{margin:10px 0 4px;font-size:14.5px}
+.body pre{background:#0b0d11;border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto;font-size:12.5px;white-space:pre}
+.body code{background:#0b0d11;padding:1px 4px;border-radius:4px;font-size:.92em} .body pre code{padding:0;background:none}
+.errtxt{color:var(--err)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--c,var(--text));border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.muted{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+footer .wrap{max-width:1000px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}
+#chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;user-select:none;color:var(--muted);font-size:13px}
+.chip.on{color:#111;background:var(--c);border-color:var(--c);font-weight:650}
+.chip.nokey{opacity:.4}
+select{font:inherit;font-size:13px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.row{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;max-height:220px;outline:none}
+textarea:focus{border-color:#4a5368}
+.empty{color:var(--muted);text-align:center;margin:12vh auto 0;max-width:540px}
+.empty h2{color:var(--text);font-size:20px;margin:0 0 8px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{margin:0 0 4px;font-size:17px}
+dialog label{display:block;font-size:12px;color:var(--muted);margin:6px 0 3px}
+dialog input{width:100%;font:inherit;font-size:14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.prov{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.prov h3{margin:0;font-size:14px;color:var(--c);display:flex;justify-content:space-between;align-items:baseline}
+.prov h3 a{font-size:12px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.dlgbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:6px}.chk input{width:auto}
+.note{font-size:12px;color:var(--muted);margin-top:4px}
+</style></head>
+<body>
+<header><h1>Council</h1><span id="demoTag"></span><span class="sp"></span>
+<button id="newBtn">New chat</button><button id="setBtn">Settings</button></header>
+<div id="thread"><div class="wrap" id="tw"></div></div>
+<footer><div class="wrap">
+  <div class="controls">
+    <span id="chips"></span>
+    <span>Debate rounds <select id="rounds"><option>0</option><option>1</option><option>2</option><option>3</option></select></span>
+    <span>Chair <select id="chair"></select></span>
+  </div>
+  <div class="row"><textarea id="input" rows="1" placeholder="Ask the council…"></textarea>
+  <button class="primary" id="send">Send</button></div>
+</div></footer>
+
+<dialog id="dlg"><form method="dialog" id="setForm">
+  <h2>Settings</h2>
+  <label>OpenRouter API key</label>
+  <input type="password" autocomplete="off" id="keyIn">
+  <div class="note">One key reaches every AI below. Get one at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--text)">openrouter.ai/keys</a>. It's stored only in this browser on this phone. Type <b>demo</b> to try the app with fake answers.</div>
+  <div id="provFields"></div>
+  <div class="dlgbtns"><button value="cancel">Cancel</button><button class="primary" value="save">Save</button></div>
+</form></dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const COLORS = {claude:'var(--claude)', gpt:'var(--gpt)', grok:'var(--grok)', gemini:'var(--gemini)'};
+const DEFAULT_PROV = [
+  {id:'claude', name:'Claude', model:'anthropic/claude-opus-5.5'},
+  {id:'gpt',    name:'GPT',    model:'openai/gpt-5.6-sol'},
+  {id:'grok',   name:'Grok',   model:'x-ai/grok-4.7'},
+  {id:'gemini', name:'Gemini', model:''},
+];
+let busy = false;
+
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
+let settings = (() => { try { return JSON.parse(store('council.settings') || 'null'); } catch(e) { return null; } })() || {key:'', models:{}};
+let state = loadState();
+const PROV = () => DEFAULT_PROV.map(p => ({...p, model: (settings.models[p.id] ?? p.model) || ''}));
+const prov = id => PROV().find(p => p.id === id);
+const nameOf = id => (prov(id) || {name:id}).name;
+const DEMO = () => settings.key.trim().toLowerCase() === 'demo';
+const ready = id => !!(settings.key && prov(id) && prov(id).model);
+const members = () => PROV().filter(p => ready(p.id) && state.enabled.includes(p.id));
+
+function loadState(){
+  let s = null;
+  try { s = JSON.parse(store('council.state') || 'null'); } catch(e) {}
+  s = s || {turns:[], enabled:['claude','gpt','grok'], rounds:3, chair:'claude'};
+  for (const t of s.turns) {
+    for (const r of t.rounds) for (const id in r.res) if (r.res[id].pending) r.res[id] = {err:'Interrupted (the page was closed)'};
+    if (t.final && t.final.pending) t.final = {by:t.final.by, err:'Interrupted (the page was closed)'};
+  }
+  return s;
+}
+function save(){ store('council.state', JSON.stringify(state)); }
+function saveSettings(){ store('council.settings', JSON.stringify(settings)); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function md(src){
+  const blocks = [];
+  src = String(src||'').replace(/```[^\n]*\n?([\s\S]*?)```/g, (m, c) => { blocks.push(c); return '\u0000' + (blocks.length-1) + '\u0000'; });
+  let h = esc(src)
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:!?)]|$)/g, '$1<i>$2</i>');
+  const out = []; let list = null;
+  for (const line of h.split('\n')) {
+    let m = line.match(/^\s*([-*•]|\d+[.)])\s+(.*)$/);
+    if (m) {
+      const t = /\d/.test(m[1]) ? 'ol' : 'ul';
+      if (list !== t) { if (list) out.push('</'+list+'>'); out.push('<'+t+'>'); list = t; }
+      out.push('<li>'+m[2]+'</li>'); continue;
+    }
+    if (list) { out.push('</'+list+'>'); list = null; }
+    if ((m = line.match(/^#{1,6}\s+(.*)$/))) { out.push('<h4>'+m[1]+'</h4>'); continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) continue;
+    if (line.trim()) out.push('<p>'+line+'</p>');
+  }
+  if (list) out.push('</'+list+'>');
+  return out.join('').replace(/\u0000(\d+)\u0000/g, (m, i) => '<pre><code>'+esc(blocks[+i])+'</code></pre>');
+}
+
+// ---------- calling the AIs (via OpenRouter, straight from the phone) ----------
+function demoReply(name, stage, user){
+  return new Promise(res => setTimeout(() => res(
+    stage === 'signoff' ? ((name === 'Grok' && !user.includes('(revised after objections)')) ? 'OBJECT. The draft skips the timing risk. Add one line on when to act.' : 'AGREE. This is the right call.')
+    : stage === 'initial' ? `**${name} (demo):** This is where ${name}'s independent answer shows up.\n\n- A first recommendation\n- A second point ${name} thinks matters\n- A risk to watch`
+    : stage === 'debate' ? `- The others raised a good point I missed about timing.\n- I disagree with one suggestion; it adds cost without much benefit.\n\nREVISED ANSWER: ${name}'s updated answer, folding in the best of everyone's points.`
+    : `**Answer**\nThis is the single agreed answer the council would hand you (demo mode).`
+  ), 600 + Math.random()*1200));
+}
+async function callModel(id, system, user, stage){
+  const p = prov(id);
+  if (DEMO()) return {text: await demoReply(p.name, stage, user)};
+  try {
+    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method:'POST',
+      headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + settings.key.trim(), 'X-Title':'Council'},
+      body: JSON.stringify({model:p.model, messages:[{role:'system', content:system}, {role:'user', content:user}]})
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) {
+      const msg = (j.error && (j.error.message || JSON.stringify(j.error))) || ('HTTP ' + r.status);
+      if (r.status === 401) return {error:'OpenRouter rejected the key. Check it in Settings.'};
+      if (r.status === 402) return {error:'Out of OpenRouter credits. Top up at openrouter.ai/credits.'};
+      return {error: `${p.name} (${p.model}): ${msg}`};
+    }
+    let c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    if (Array.isArray(c)) c = c.map(x => x.text || '').join('');
+    if (!c || !String(c).trim()) return {error:`${p.name} returned an empty reply.`};
+    return {text:String(c)};
+  } catch(e) {
+    return {error:'Network error. Check your connection and try again.'};
+  }
+}
+
+// ---------- UI ----------
+function renderControls(){
+  $('#demoTag').innerHTML = DEMO() ? '<span class="tag">DEMO</span>' : '';
+  $('#chips').innerHTML = PROV().map(p => {
+    const on = ready(p.id) && state.enabled.includes(p.id);
+    return `<span class="chip ${on?'on':''} ${ready(p.id)?'':'nokey'}" style="--c:${COLORS[p.id]}" data-id="${p.id}">${esc(p.name)}</span>`;
+  }).join('');
+  const readyList = PROV().filter(p => ready(p.id));
+  if (!ready(state.chair) && readyList.length) state.chair = readyList[0].id;
+  $('#chair').innerHTML = readyList.map(p => `<option value="${p.id}" ${p.id===state.chair?'selected':''}>${esc(p.name)}</option>`).join('') || '<option>-</option>';
+  $('#rounds').value = String(state.rounds);
+}
+$('#chips').addEventListener('click', e => {
+  const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+  if (!ready(id)) return openSettings();
+  state.enabled = state.enabled.includes(id) ? state.enabled.filter(x => x !== id) : [...state.enabled, id];
+  save(); renderControls();
+});
+$('#rounds').onchange = e => { state.rounds = +e.target.value; save(); };
+$('#chair').onchange = e => { state.chair = e.target.value; save(); };
+
+function card(id, r){
+  const body = r.pending ? '<span class="spin"></span><span class="muted">thinking…</span>'
+             : r.err ? `<span class="errtxt">${esc(r.err)}</span>` : md(r.text);
+  return `<div class="card" style="--c:${COLORS[id]}"><div class="who">${esc(nameOf(id))}</div><div class="body">${body}</div></div>`;
+}
+function emptyHTML(){
+  return `<div class="empty"><h2>Ask once. Get one answer.</h2>
+  <p>Your question goes to every AI you've switched on. They answer on their own, read and critique each other, then the chair writes the answer they settled on.</p>
+  ${settings.key ? `<p class="muted">Debate rounds: 0 is fastest and cheapest, 1 is the default, 2–3 are for hard calls. Tap a name below to switch that AI on or off.</p>`
+    : `<p><button class="primary" onclick="openSettings()">Add your OpenRouter key</button></p><p class="muted">Or type <b>demo</b> as the key to try it first.</p>`}</div>`;
+}
+function render(forceScroll){
+  const th = $('#thread'), tw = $('#tw');
+  const nearBottom = th.scrollHeight - th.scrollTop - th.clientHeight < 120;
+  if (!state.turns.length) { tw.innerHTML = emptyHTML(); return; }
+  tw.innerHTML = state.turns.map((t, ti) => {
+    let h = `<div class="q">${esc(t.q)}</div>`;
+    t.rounds.forEach((r, ri) => {
+      h += `<details class="round" data-t="${ti}" data-r="${ri}" ${r.open?'open':''}><summary>${esc(r.label)}</summary><div class="grid">${Object.entries(r.res).map(([id,x]) => card(id,x)).join('')}</div></details>`;
+    });
+    if (t.final) {
+      const f = t.final;
+      h += `<div class="final"><div class="who"><span>Council answer · chaired by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<button class="mini" data-copy="${ti}">Copy</button>` : ''}</div><div class="body">${
+        f.pending ? `<span class="spin"></span><span class="muted">${esc(f.note || 'writing the final answer…')}</span>`
+        : f.err ? `<span class="errtxt">${esc(f.err)}</span>` : md(f.text)}</div></div>`;
+    }
+    return h;
+  }).join('');
+  if (forceScroll || nearBottom) th.scrollTop = th.scrollHeight;
+}
+$('#thread').addEventListener('toggle', e => {
+  const d = e.target;
+  if (d.dataset && d.dataset.r !== undefined) {
+    const r = state.turns[+d.dataset.t] && state.turns[+d.dataset.t].rounds[+d.dataset.r];
+    if (r) { r.open = d.open; save(); }
+  }
+}, true);
+$('#thread').addEventListener('click', async e => {
+  const i = e.target.dataset && e.target.dataset.copy; if (i === undefined) return;
+  const t = state.turns[+i].final.text;
+  try { await navigator.clipboard.writeText(t); }
+  catch(err) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(x) {} ta.remove(); }
+  e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1200);
+});
+
+// ---------- prompts ----------
+function memberSystem(m, roster){
+  return `You are ${m.name}, one of the advisors on an AI council (members: ${roster}). The user asks one question; every member answers independently, then members read each other's answers, debate, and converge on the best answer.
+Be direct, specific and practical. Keep it tight: under about 250 words unless the task truly needs more (for example, a full draft the user asked for).
+When you disagree with another member, say so plainly and why. When another member is right, concede and adopt their point. Don't flatter each other.`;
+}
+const CHAIR_SYSTEM = `You chair an AI council. You receive the user's question and each member's final position after debate. Produce the single best answer the user should act on, not a summary of who said what. Use the strongest reasoning from any member and drop anything that was refuted. Be decisive and concise.`;
+function debatePrompt(question, m, latest){
+  const others = Object.entries(latest).filter(([id]) => id !== m.id).map(([id,t]) => `### ${nameOf(id)}\n${t}`).join('\n\n');
+  return `QUESTION:\n${question}\n\n---\nYOUR CURRENT ANSWER:\n${latest[m.id]}\n\n---\nTHE OTHER MEMBERS' CURRENT ANSWERS:\n\n${others}\n\n---\nReview the other answers critically.
+1. CRITIQUE: 2–4 short bullets on what they got right that you missed, and what you think is wrong or weak (name the member).
+2. Then write a line that starts exactly with "REVISED ANSWER:" followed by your best answer now, keeping the strongest points from everyone. If you still disagree on something important, hold your position and say why.`;
+}
+function chairPrompt(question, answers, R){
+  return `QUESTION:\n${question}\n\n---\nMEMBERS' FINAL POSITIONS${R ? ` (after ${R} debate round${R>1?'s':''})` : ' (independent answers, no debate)'}:\n\n${answers}\n\n---\nWrite the council's answer in this format:
+
+**Answer**
+(the final answer itself; if the user asked for a draft or reply, give the full draft here)
+
+**Worth knowing:** only if a real disagreement or caveat remains, 1–3 bullets naming who holds which view. Otherwise leave this section out.`;
+}
+function signoffPrompt(question, draft, isRevision){
+  return `QUESTION:\n${question}\n\n---\nDRAFT FINAL ANSWER from the chair${isRevision ? ' (revised after objections)' : ''}:\n\n${draft}\n\n---\nYou are signing off on this as a council member. Your very first word must be AGREE or OBJECT.
+- AGREE if it is correct and is the best answer the user could act on. Small wording differences don't matter.
+- OBJECT only for something substantive: a factual error, a missing point that would change the decision, or advice you think is wrong. Then say exactly what to change, in under 80 words.`;
+}
+function revisePrompt(question, draft, objections){
+  return `QUESTION:\n${question}\n\n---\nYOUR DRAFT FINAL ANSWER:\n\n${draft}\n\n---\nOBJECTIONS FROM COUNCIL MEMBERS:\n\n${objections.map(o => `### ${nameOf(o.id)}\n${o.text}`).join('\n\n')}\n\n---\nRevise the answer to fix every valid objection. If you think an objection is wrong, keep your position and add one line under **Worth knowing** naming who disagrees and why. Keep the same format and return only the revised answer.`;
+}
+const isAgree = t => /^[\s*_#>"'`-]*agree\b/i.test(t || '');
+function revised(t){
+  const m = t.match(/\**\s*REVISED ANSWER\s*:?\s*\**\s*:?/i);
+  return m ? t.slice(m.index + m[0].length).trim() || t : t;
+}
+function contextText(){
+  const prior = state.turns.filter(t => t.final && t.final.text).slice(-5);
+  if (!prior.length) return '';
+  const cut = s => s.length > 1800 ? s.slice(0, 1800) + '…' : s;
+  return 'EARLIER IN THIS CONVERSATION:\n\n' + prior.map(t => `User asked: ${t.q}\nCouncil's final answer: ${cut(t.final.text)}`).join('\n\n');
+}
+
+// ---------- the debate ----------
+async function runRound(rd, list, makeMsg, sys, stage){
+  list.forEach(m => rd.res[m.id] = {pending:true}); render();
+  await Promise.all(list.map(async m => {
+    const r = await callModel(m.id, sys(m), makeMsg(m), stage);
+    rd.res[m.id] = r.error ? {err:r.error} : {text:r.text};
+    render();
+  }));
+}
+async function ask(q){
+  const mem = members();
+  if (!mem.length) { openSettings(); return; }
+  busy = true; updateSend();
+  const ctx = contextText();
+  const question = ctx ? `${ctx}\n\n---\nNEW QUESTION:\n${q}` : q;
+  const turn = {q, rounds:[], final:null};
+  state.turns.push(turn); render(true);
+  const roster = mem.map(m => m.name).join(', ');
+  const sys = m => memberSystem(m, roster);
+  try {
+    const r1 = {label:'Initial answers', open:true, res:{}};
+    turn.rounds.push(r1);
+    await runRound(r1, mem, () => question, sys, 'initial');
+    let latest = {};
+    for (const m of mem) if (r1.res[m.id].text) latest[m.id] = r1.res[m.id].text;
+
+    const R = +state.rounds;
+    for (let i = 1; i <= R && Object.keys(latest).length > 1; i++) {
+      turn.rounds.forEach(r => r.open = false);
+      const rd = {label:`Debate round ${i}`, open:true, res:{}};
+      turn.rounds.push(rd);
+      const active = mem.filter(m => latest[m.id]);
+      const snapshot = {...latest};
+      await runRound(rd, active, m => debatePrompt(question, m, snapshot), sys, 'debate');
+      for (const m of active) if (rd.res[m.id].text) latest[m.id] = revised(rd.res[m.id].text);
+    }
+
+    const chair = ready(state.chair) ? state.chair : mem[0].id;
+    if (!Object.keys(latest).length) {
+      turn.final = {by:chair, err:'No AI answered. Check the errors above and your key in Settings.'};
+    } else {
+      turn.final = {by:chair, pending:true}; render();
+      const answers = Object.entries(latest).map(([id,t]) => `### ${nameOf(id)}\n${t}`).join('\n\n');
+      const active = mem.filter(m => latest[m.id]);
+      const r = await callModel(chair, CHAIR_SYSTEM, chairPrompt(question, answers, active.length > 1 ? R : 0), 'final');
+      if (r.error) {
+        turn.final = {by:chair, err:r.error};
+      } else {
+        let draft = r.text, agree = 0, total = 0;
+        if (active.length > 1) {
+          for (let pass = 1; pass <= 2; pass++) {
+            turn.rounds.forEach(x => x.open = false);
+            const so = {label: pass === 1 ? 'Sign-off vote on the final answer' : 'Sign-off vote on the revised answer', open:true, res:{}};
+            turn.rounds.push(so);
+            turn.final = {by:chair, pending:true, note:'members are voting on the draft…'};
+            await runRound(so, active, () => signoffPrompt(question, draft, pass > 1), sys, 'signoff');
+            const votes = active.map(m => ({id:m.id, text:so.res[m.id].text})).filter(v => v.text);
+            total = votes.length; agree = votes.filter(v => isAgree(v.text)).length;
+            const objections = votes.filter(v => !isAgree(v.text));
+            if (!objections.length || pass === 2) break;
+            turn.final = {by:chair, pending:true, note:'revising the answer to address objections…'}; render();
+            const r2 = await callModel(chair, CHAIR_SYSTEM, revisePrompt(question, draft, objections), 'final');
+            if (r2.error) break;
+            draft = r2.text;
+          }
+        }
+        turn.final = {by:chair, text:draft, agree, total};
+      }
+    }
+    turn.rounds.forEach(r => r.open = false);
+  } finally {
+    busy = false; save(); render(); updateSend();
+  }
+}
+
+function updateSend(){ $('#send').disabled = busy; $('#send').textContent = busy ? 'Working…' : 'Send'; }
+function submit(){
+  const q = $('#input').value.trim(); if (!q || busy) return;
+  $('#input').value = ''; autosize(); $('#input').blur(); ask(q);
+}
+$('#send').onclick = submit;
+const touch = matchMedia('(pointer:coarse)').matches;
+$('#input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !touch) { e.preventDefault(); submit(); } });
+function autosize(){ const t = $('#input'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 220) + 'px'; }
+$('#input').addEventListener('input', autosize);
+$('#newBtn').onclick = () => { if (busy) return; state.turns = []; save(); render(); };
+
+// ---------- settings ----------
+function openSettings(){
+  $('#keyIn').value = '';
+  $('#keyIn').placeholder = settings.key ? (DEMO() ? 'demo' : 'saved …' + settings.key.trim().slice(-4) + ' (leave blank to keep)') : 'sk-or-…';
+  $('#provFields').innerHTML = PROV().map(p => `<div class="prov" style="--c:${COLORS[p.id]}">
+    <h3>${esc(p.name)}</h3>
+    <label>OpenRouter model ID</label><input data-model="${p.id}" value="${esc(p.model)}" placeholder="${p.id==='gemini' ? 'optional: find the ID at openrouter.ai/models' : ''}" autocapitalize="off" autocorrect="off" spellcheck="false">
+  </div>`).join('');
+  $('#dlg').showModal();
+}
+$('#setBtn').onclick = openSettings;
+$('#dlg').addEventListener('close', () => {
+  if ($('#dlg').returnValue !== 'save') return;
+  const k = $('#keyIn').value.trim(); if (k) settings.key = k;
+  const before = new Set(PROV().filter(p => ready(p.id)).map(p => p.id));
+  document.querySelectorAll('[data-model]').forEach(i => { settings.models[i.dataset.model] = i.value.trim(); });
+  saveSettings();
+  for (const p of PROV()) if (ready(p.id) && !before.has(p.id) && !state.enabled.includes(p.id)) state.enabled.push(p.id);
+  save(); renderControls(); render();
+});
+
+renderControls(); render(true);
+</script>
+</body></html>
