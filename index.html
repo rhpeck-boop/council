@@ -45,6 +45,15 @@ button.mini{font-size:12px;padding:2px 8px}
 footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
 footer .wrap{max-width:860px}
 body.home footer{display:none}
+.legal{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+.legal a{color:var(--muted);text-decoration:underline;cursor:pointer}
+.hero .legal{margin-top:28px}
+.iconbtn.rec{border-color:#e5484d;color:#fff;background:#e5484d;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}50%{box-shadow:0 0 0 7px rgba(229,72,77,0)}}
+#info{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;z-index:55;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 12px 20px}
+#info.show{display:flex}
+#info .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;width:min(560px,100%);font-size:14.5px;line-height:1.55}
+#info h2{margin:0 0 10px;font-size:17px} #info ul{padding-left:20px;margin:0 0 12px} #info li{margin:6px 0}
 .attlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .attlist:empty{display:none}
 .att{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 8px;font-size:12.5px;max-width:280px}
@@ -85,7 +94,7 @@ body.home .composer textarea{min-height:84px;font-size:17px}
 .idea:hover{border-color:#4a5368;background:var(--panel2)}
 .idea small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .keycta{text-align:center;margin:0 0 18px;padding:12px;border:1px dashed #4a5368;border-radius:12px;color:var(--muted);font-size:14px}
-@media (max-width:600px){.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
+@media (max-width:600px){.cbar{flex-wrap:wrap;gap:8px}.controls{order:-1;flex-basis:100%;gap:6px 10px}#micBtn{margin-left:auto}.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
 #chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;user-select:none;color:var(--muted);font-size:13px}
 .chip.on{color:#111;background:var(--c);border-color:var(--c);font-weight:650}
@@ -130,9 +139,11 @@ header h1{cursor:pointer}
         <span>Rounds <select id="rounds"><option value="0">0 · quick</option><option value="1">1</option><option value="2">2</option><option value="3">3 · deepest</option></select></span>
         <span>Chair <select id="chair"></select></span>
       </div>
+      <button class="iconbtn" id="micBtn" type="button" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg></button>
       <button class="sendbtn" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </div>
   </div>
+  <div class="legal">Council uses AI and can make mistakes. Check important info. <a data-info="1">How your data is handled</a></div>
 </div></footer>
 
 <div id="overlay"><div id="panel">
@@ -145,6 +156,17 @@ header h1{cursor:pointer}
   <div class="dlgbtns"><button id="cancelSet" type="button">Cancel</button><button class="primary" id="saveSet" type="button">Save</button></div>
 </div></div>
 <div id="toast"></div>
+<div id="info"><div class="box">
+  <h2>How Council handles your data</h2>
+  <ul>
+    <li><b>Your API key</b> is saved only in this browser on this device. It is never stored anywhere else.</li>
+    <li><b>Your questions and files</b> go from your device to OpenRouter, which passes them to Anthropic (Claude), OpenAI (GPT) and xAI (Grok) to get answers. Their privacy policies apply to that data.</li>
+    <li><b>Council has no server or database.</b> Your chats are saved only in this browser. Tapping New chat or clearing your browser data deletes them.</li>
+    <li><b>Voice input</b> uses your phone's or browser's built-in speech recognition.</li>
+    <li><b>Answers are AI-generated and can be wrong.</b> They are not legal, financial or medical advice. Check anything important with a qualified professional.</li>
+  </ul>
+  <div class="dlgbtns"><button class="primary" type="button" id="infoClose">Got it</button></div>
+</div></div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -279,6 +301,7 @@ function emptyHTML(){
     ${settings.key ? '' : `<div class="keycta">Add your OpenRouter key to get started. <button class="primary mini" onclick="openSettings()">Add key</button> or type <b>demo</b> as the key to try it.</div>`}
     <div id="heroSlot"></div>
     <div class="ideas">${IDEAS.map((x,i) => `<button class="idea" data-idea="${i}"><small>${x[0]}</small>${esc(x[1])}</button>`).join('')}</div>
+    <div class="legal">Council uses AI and can make mistakes. Check important info. <a data-info="1">How your data is handled</a></div>
   </div>`;
 }
 function render(forceScroll){
@@ -299,7 +322,7 @@ function render(forceScroll){
     let fin = '';
     if (t.final) {
       const f = t.final;
-      fin = `<div class="final"><div class="who"><span>Council answer · chaired by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<button class="mini" data-copy="${ti}">Copy</button>` : ''}</div><div class="body">${
+      fin = `<div class="final"><div class="who"><span>Council answer · chaired by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<span style="display:flex;gap:6px">${'speechSynthesis' in window ? `<button class="mini" data-speak="${ti}">${speakingTurn===ti ? 'Stop' : 'Listen'}</button>` : ''}<button class="mini" data-copy="${ti}">Copy</button></span>` : ''}</div><div class="body">${
         f.pending ? `<span class="spin"></span><span class="muted">${esc(f.note || 'writing the final answer…')}</span>`
         : f.err ? `<span class="errtxt">${esc(f.err)}</span>` : md(f.text)}</div></div>`;
     }
@@ -328,6 +351,24 @@ $('#thread').addEventListener('click', e => {
   const t = $('#input'); t.value = IDEAS[+b.dataset.idea][1] + ': '; autosize(); t.focus();
   t.setSelectionRange(t.value.length, t.value.length);
 });
+let speakingTurn = null;
+function plainText(md){ return md.replace(/```[\s\S]*?```/g, ' ').replace(/[*_#`>]/g, '').replace(/^\s*[-•]\s+/gm, '').replace(/\n{2,}/g, '. ').replace(/\n/g, ' '); }
+function speak(ti){
+  const synth = window.speechSynthesis;
+  if (speakingTurn === ti) { synth.cancel(); speakingTurn = null; render(); return; }
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(plainText(state.turns[ti].final.text));
+  u.rate = 1.03; u.lang = navigator.language || 'en-US';
+  u.onend = u.onerror = () => { if (speakingTurn === ti) { speakingTurn = null; render(); } };
+  speakingTurn = ti; synth.speak(u); render();
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.info) { e.preventDefault(); $('#info').classList.add('show'); }
+  if (t.dataset && t.dataset.speak !== undefined) speak(+t.dataset.speak);
+});
+$('#infoClose').onclick = () => $('#info').classList.remove('show');
+$('#info').addEventListener('click', e => { if (e.target.id === 'info') $('#info').classList.remove('show'); });
 $('#thread').addEventListener('click', async e => {
   const i = e.target.dataset && e.target.dataset.copy; if (i === undefined) return;
   const t = state.turns[+i].final.text;
@@ -548,8 +589,33 @@ document.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; $('#composer').classList.remove('drag'); if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
 
+// ---------- voice input ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false;
+if (!SR) $('#micBtn').style.display = 'none';
+function stopListening(){ if (rec && listening) { try { rec.stop(); } catch(e) {} } }
+$('#micBtn').onclick = () => {
+  if (listening) { stopListening(); return; }
+  rec = new SR();
+  rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = true;
+  let base = $('#input').value; if (base && !/\s$/.test(base)) base += ' ';
+  rec.onresult = e => {
+    let txt = '';
+    for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+    $('#input').value = base + txt.replace(/^\s+/, ''); autosize();
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Allow microphone access in your browser settings to use voice.', true);
+    else if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Voice input stopped (' + e.error + ').', true);
+  };
+  rec.onend = () => { listening = false; $('#micBtn').classList.remove('rec'); $('#micBtn').title = 'Speak your question'; };
+  try { rec.start(); listening = true; $('#micBtn').classList.add('rec'); $('#micBtn').title = 'Tap to stop'; toast('Listening… tap the mic again when you\'re done.'); }
+  catch(e) { toast('Could not start voice input.', true); }
+};
+
 function submit(){
   if (busy) return;
+  stopListening();
   if (pending.some(a => a.status === 'reading')) { toast('Still reading your files. One moment…'); return; }
   const files = pending.filter(a => a.status === 'ready');
   let q = $('#input').value.trim();
