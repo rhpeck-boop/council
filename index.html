@@ -135,9 +135,9 @@ header h1{cursor:pointer}
     <div class="cbar">
       <button class="iconbtn" id="attachBtn" type="button" aria-label="Attach files" title="Attach files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
       <div class="controls">
-        <span id="chips"></span>
-        <span>Rounds <select id="rounds"><option value="0">0 · quick</option><option value="1">1</option><option value="2">2</option><option value="3">3 · deepest</option></select></span>
-        <span>Chair <select id="chair"></select></span>
+        <span id="chips" title="Tap an AI to switch it on or off"></span>
+        <span title="How many times the AIs critique each other and improve their answers">Rounds <select id="rounds"><option value="0">0 · quick</option><option value="1">1</option><option value="2">2</option><option value="3">3 · recommended</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></span>
+        <span title="Which AI combines everyone's answers into the final answer the others vote on">Final answer by <select id="chair"></select></span>
       </div>
       <button class="iconbtn" id="micBtn" type="button" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg></button>
       <button class="sendbtn" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -266,7 +266,7 @@ function renderControls(){
   $('#demoTag').innerHTML = DEMO() ? '<span class="tag">DEMO</span>' : '';
   $('#chips').innerHTML = PROV().map(p => {
     const on = ready(p.id) && state.enabled.includes(p.id);
-    return `<span class="chip ${on?'on':''} ${ready(p.id)?'':'nokey'}" style="--c:${COLORS[p.id]}" data-id="${p.id}">${esc(p.name)}</span>`;
+    return `<span class="chip ${on?'on':''} ${ready(p.id)?'':'nokey'}" style="--c:${COLORS[p.id]}" data-id="${p.id}" title="${on ? 'On. Tap to leave this AI out' : ready(p.id) ? 'Off. Tap to include this AI' : 'Needs a key or model in Settings'}">${on ? '✓ ' : ''}${esc(p.name)}</span>`;
   }).join('');
   const readyList = PROV().filter(p => ready(p.id));
   if (!ready(state.chair) && readyList.length) state.chair = readyList[0].id;
@@ -279,7 +279,7 @@ $('#chips').addEventListener('click', e => {
   state.enabled = state.enabled.includes(id) ? state.enabled.filter(x => x !== id) : [...state.enabled, id];
   save(); renderControls();
 });
-$('#rounds').onchange = e => { state.rounds = +e.target.value; save(); if (!state.turns.length) render(); };
+$('#rounds').onchange = e => { state.rounds = +e.target.value; save(); if (!state.turns.length) render(); if (state.rounds > 5) toast(`${state.rounds} rounds: slower and costs more per question. 3 is usually plenty.`); };
 $('#chair').onchange = e => { state.chair = e.target.value; save(); };
 
 function card(id, r){
@@ -322,7 +322,7 @@ function render(forceScroll){
     let fin = '';
     if (t.final) {
       const f = t.final;
-      fin = `<div class="final"><div class="who"><span>Council answer · chaired by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<span style="display:flex;gap:6px">${'speechSynthesis' in window ? `<button class="mini" data-speak="${ti}">${speakingTurn===ti ? 'Stop' : 'Listen'}</button>` : ''}<button class="mini" data-copy="${ti}">Copy</button></span>` : ''}</div><div class="body">${
+      fin = `<div class="final"><div class="who"><span>Council answer · written by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<span style="display:flex;gap:6px">${'speechSynthesis' in window ? `<button class="mini" data-speak="${ti}">${speakingTurn===ti ? 'Stop' : 'Listen'}</button>` : ''}<button class="mini" data-copy="${ti}">Copy</button></span>` : ''}</div><div class="body">${
         f.pending ? `<span class="spin"></span><span class="muted">${esc(f.note || 'writing the final answer…')}</span>`
         : f.err ? `<span class="errtxt">${esc(f.err)}</span>` : md(f.text)}</div></div>`;
     }
