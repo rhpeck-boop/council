@@ -6,8 +6,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f1115">
+<meta name="color-scheme" content="dark">
 <style>
-:root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e7e9ee;--muted:#8b93a3;
+:root{color-scheme:dark;--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e7e9ee;--muted:#8b93a3;
 --claude:#d97757;--gpt:#10a37f;--grok:#b9bec8;--gemini:#5b8def;--err:#ff8a80}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
@@ -89,7 +90,7 @@ body.home .composer textarea{min-height:84px;font-size:17px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;user-select:none;color:var(--muted);font-size:13px}
 .chip.on{color:#111;background:var(--c);border-color:var(--c);font-weight:650}
 .chip.nokey{opacity:.4}
-select{font:inherit;font-size:13px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+select{font:inherit;font-size:13px;background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b93a3' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 8px center;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 24px 4px 8px;-webkit-appearance:none;appearance:none}
 .row{display:flex;gap:8px;align-items:flex-end}
 textarea{resize:none;font:inherit;color:var(--text);outline:none;max-height:240px}
 .empty{color:var(--muted);text-align:center;margin:12vh auto 0;max-width:540px}
