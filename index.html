@@ -54,11 +54,16 @@ textarea{flex:1;resize:none;font:inherit;color:var(--text);background:var(--pane
 textarea:focus{border-color:#4a5368}
 .empty{color:var(--muted);text-align:center;margin:12vh auto 0;max-width:540px}
 .empty h2{color:var(--text);font-size:20px;margin:0 0 8px}
-dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(560px,94vw);max-height:90vh}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog h2{margin:0 0 4px;font-size:17px}
-dialog label{display:block;font-size:12px;color:var(--muted);margin:6px 0 3px}
-dialog input{width:100%;font:inherit;font-size:14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 12px 20px}
+#overlay.show{display:flex}
+#panel{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(560px,100%)}
+#panel h2{margin:0 0 4px;font-size:17px}
+#panel label{display:block;font-size:12px;color:var(--muted);margin:6px 0 3px}
+#keyStatus{font-size:13px;margin-top:8px;min-height:18px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));background:#1f3d2b;color:#d6ffe4;border:1px solid #2f6a46;border-radius:10px;padding:10px 16px;font-size:14px;z-index:60;display:none;max-width:90vw;text-align:center}
+#toast.bad{background:#3d1f1f;color:#ffd6d6;border-color:#6a2f2f}
+header h1{cursor:pointer}
+#panel input{width:100%;font:inherit;font-size:14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
 .prov{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 .prov h3{margin:0;font-size:14px;color:var(--c);display:flex;justify-content:space-between;align-items:baseline}
 .prov h3 a{font-size:12px;color:var(--muted);font-weight:400}
@@ -82,14 +87,16 @@ dialog input{width:100%;font:inherit;font-size:14px;background:var(--bg);color:v
   <button class="primary" id="send">Send</button></div>
 </div></footer>
 
-<dialog id="dlg"><form method="dialog" id="setForm">
+<div id="overlay"><div id="panel">
   <h2>Settings</h2>
   <label>OpenRouter API key</label>
-  <input type="password" autocomplete="off" id="keyIn">
-  <div class="note">One key reaches every AI below. Get one at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--text)">openrouter.ai/keys</a>. It's stored only in this browser on this phone. Type <b>demo</b> to try the app with fake answers.</div>
+  <input type="password" autocomplete="off" id="keyIn" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+  <div id="keyStatus"></div>
+  <div class="note">One key reaches every AI below. Get one at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--text)">openrouter.ai/keys</a>. It's stored only in this browser. Type <b>demo</b> to try the app with fake answers.</div>
   <div id="provFields"></div>
-  <div class="dlgbtns"><button value="cancel">Cancel</button><button class="primary" value="save">Save</button></div>
-</form></dialog>
+  <div class="dlgbtns"><button id="cancelSet" type="button">Cancel</button><button class="primary" id="saveSet" type="button">Save</button></div>
+</div></div>
+<div id="toast"></div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -213,7 +220,7 @@ function card(id, r){
 function emptyHTML(){
   return `<div class="empty"><h2>Ask once. Get one answer.</h2>
   <p>Your question goes to every AI you've switched on. They answer on their own, read and critique each other, then the chair writes the answer they settled on.</p>
-  ${settings.key ? `<p class="muted">Debate rounds: 0 is fastest and cheapest, 1 is the default, 2–3 are for hard calls. Tap a name below to switch that AI on or off.</p>`
+  ${settings.key ? `<p style="color:var(--gpt)">✓ Ready. Type your question in the box at the bottom and tap Send.</p><p class="muted">Debate rounds: 0 is fastest and cheapest, 1 is the default, 2–3 are for hard calls. Tap a name below to switch that AI on or off.</p>`
     : `<p><button class="primary" onclick="openSettings()">Add your OpenRouter key</button></p><p class="muted">Or type <b>demo</b> as the key to try it first.</p>`}</div>`;
 }
 function render(forceScroll){
@@ -376,28 +383,72 @@ const touch = matchMedia('(pointer:coarse)').matches;
 $('#input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !touch) { e.preventDefault(); submit(); } });
 function autosize(){ const t = $('#input'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 220) + 'px'; }
 $('#input').addEventListener('input', autosize);
-$('#newBtn').onclick = () => { if (busy) return; state.turns = []; save(); render(); };
+function toast(msg, bad){
+  const t = $('#toast'); t.textContent = msg; t.className = bad ? 'bad' : ''; t.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+function newChat(){
+  if (busy) { toast('Wait for the current answer to finish first.', true); return; }
+  state.turns = []; save(); render(true);
+  toast(settings.key ? 'New chat started. Type your question below.' : 'Add your key in Settings to start.');
+  if (!touch) $('#input').focus();
+}
+$('#newBtn').onclick = newChat;
+document.querySelector('header h1').onclick = newChat;
 
 // ---------- settings ----------
+function keyLabel(){
+  if (!settings.key) return '<span class="errtxt">No key saved yet.</span>';
+  if (DEMO()) return '<span style="color:#e0b341">Demo mode (fake answers).</span>';
+  return '<span style="color:var(--gpt)">✓ Key saved (ends in …' + esc(settings.key.trim().slice(-4)) + '). Leave blank to keep it.</span>';
+}
 function openSettings(){
   $('#keyIn').value = '';
-  $('#keyIn').placeholder = settings.key ? (DEMO() ? 'demo' : 'saved …' + settings.key.trim().slice(-4) + ' (leave blank to keep)') : 'sk-or-…';
+  $('#keyIn').placeholder = settings.key ? 'paste a new key to replace it' : 'paste your key (starts with sk-or-)';
+  $('#keyStatus').innerHTML = keyLabel();
   $('#provFields').innerHTML = PROV().map(p => `<div class="prov" style="--c:${COLORS[p.id]}">
     <h3>${esc(p.name)}</h3>
     <label>OpenRouter model ID</label><input data-model="${p.id}" value="${esc(p.model)}" placeholder="${p.id==='gemini' ? 'optional: find the ID at openrouter.ai/models' : ''}" autocapitalize="off" autocorrect="off" spellcheck="false">
   </div>`).join('');
-  $('#dlg').showModal();
+  $('#overlay').classList.add('show');
 }
-$('#setBtn').onclick = openSettings;
-$('#dlg').addEventListener('close', () => {
-  if ($('#dlg').returnValue !== 'save') return;
-  const k = $('#keyIn').value.trim(); if (k) settings.key = k;
+function closeSettings(){ $('#overlay').classList.remove('show'); }
+async function checkKey(k){
+  if (k.toLowerCase() === 'demo') return {ok:true, msg:'Demo mode on. Ask anything to see how it works.'};
+  try {
+    const r = await fetch('https://openrouter.ai/api/v1/key', {headers:{'Authorization':'Bearer ' + k}});
+    if (r.status === 401 || r.status === 403) return {ok:false, msg:'OpenRouter rejected that key. Copy it again from openrouter.ai/keys.'};
+    if (!r.ok) return {ok:true, msg:'Key saved. (Could not double-check it right now.)'};
+    let left = '';
+    try {
+      const c = await fetch('https://openrouter.ai/api/v1/credits', {headers:{'Authorization':'Bearer ' + k}});
+      if (c.ok) { const d = (await c.json()).data; if (d && d.total_credits != null) left = ` You have $${(d.total_credits - d.total_usage).toFixed(2)} in credit.`; }
+    } catch(e) {}
+    return {ok:true, msg:'✓ Key works.' + left + ' Type your question below.'};
+  } catch(e) { return {ok:true, msg:'Key saved. (Could not reach OpenRouter to check it.)'}; }
+}
+async function saveSettingsClick(){
+  const k = $('#keyIn').value.trim();
+  const btn = $('#saveSet');
+  if (k) {
+    btn.disabled = true; btn.textContent = 'Checking…'; $('#keyStatus').innerHTML = '<span class="spin"></span><span class="muted">checking your key…</span>';
+    const res = await checkKey(k);
+    btn.disabled = false; btn.textContent = 'Save';
+    if (!res.ok) { $('#keyStatus').innerHTML = `<span class="errtxt">${esc(res.msg)}</span>`; return; }
+    settings.key = k; var msg = res.msg;
+  }
   const before = new Set(PROV().filter(p => ready(p.id)).map(p => p.id));
   document.querySelectorAll('[data-model]').forEach(i => { settings.models[i.dataset.model] = i.value.trim(); });
   saveSettings();
   for (const p of PROV()) if (ready(p.id) && !before.has(p.id) && !state.enabled.includes(p.id)) state.enabled.push(p.id);
-  save(); renderControls(); render();
-});
+  save(); renderControls(); render(true); closeSettings();
+  toast(msg || (settings.key ? 'Settings saved.' : 'Saved. Add a key to start.'));
+}
+$('#setBtn').onclick = openSettings;
+$('#cancelSet').onclick = closeSettings;
+$('#saveSet').onclick = saveSettingsClick;
+$('#keyIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveSettingsClick(); } });
+$('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeSettings(); });
 
 renderControls(); render(true);
 </script>
