@@ -44,6 +44,20 @@ button.mini{font-size:12px;padding:2px 8px}
 footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
 footer .wrap{max-width:860px}
 body.home footer{display:none}
+.attlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.attlist:empty{display:none}
+.att{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 8px;font-size:12.5px;max-width:280px}
+.att img{width:28px;height:28px;object-fit:cover;border-radius:5px}
+.att .ic{font-size:15px}
+.att .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.att .st{color:var(--muted);white-space:nowrap}
+.att.err{border-color:#6a2f2f} .att.err .st{color:var(--err)}
+.att .x{background:none;border:0;padding:0 6px;color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
+.iconbtn{width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--line);color:var(--text);flex:none;cursor:pointer}
+.iconbtn:hover{border-color:#6b7590}
+.iconbtn svg{width:18px;height:18px}
+.composer.drag{border-color:var(--gpt);box-shadow:0 0 0 3px rgba(16,163,127,.25)}
+.qfiles{font-size:12.5px;color:var(--muted);margin-top:6px}
 .process{margin:6px 0 4px}
 .process>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 2px;list-style:none;user-select:none}
 .process>summary::-webkit-details-marker{display:none}
@@ -105,8 +119,11 @@ header h1{cursor:pointer}
 <div id="thread"><div class="wrap" id="tw"></div></div>
 <footer><div class="wrap" id="dock">
   <div class="composer" id="composer">
+    <div class="attlist" id="attList"></div>
     <textarea id="input" rows="1" placeholder="Ask the council anything…"></textarea>
+    <input type="file" id="fileIn" multiple hidden accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,.html,.htm,.rtf,.xml,.tsv,.log">
     <div class="cbar">
+      <button class="iconbtn" id="attachBtn" type="button" aria-label="Attach files" title="Attach files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
       <div class="controls">
         <span id="chips"></span>
         <span>Rounds <select id="rounds"><option value="0">0 · quick</option><option value="1">1</option><option value="2">2</option><option value="3">3 · deepest</option></select></span>
@@ -196,14 +213,14 @@ function demoReply(name, stage, user){
     : `**Answer**\nThis is the single agreed answer the council would hand you (demo mode).`
   ), 600 + Math.random()*1200));
 }
-async function callModel(id, system, user, stage){
+async function callModel(id, system, user, stage, parts){
   const p = prov(id);
   if (DEMO()) return {text: await demoReply(p.name, stage, user)};
   try {
     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method:'POST',
       headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + settings.key.trim(), 'X-Title':'Council'},
-      body: JSON.stringify({model:p.model, messages:[{role:'system', content:system}, {role:'user', content:user}]})
+      body: JSON.stringify({model:p.model, messages:[{role:'system', content:system}, {role:'user', content: (parts && parts.length) ? [{type:'text', text:user}, ...parts] : user}]})
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.error) {
@@ -275,7 +292,7 @@ function render(forceScroll){
   }
   document.body.classList.remove('home');
   tw.innerHTML = state.turns.map((t, ti) => {
-    let h = `<div class="q">${esc(t.q)}</div>`;
+    let h = `<div class="q">${esc(t.q)}${t.files && t.files.length ? `<div class="qfiles">📎 ${t.files.map(esc).join(' · ')}</div>` : ''}</div>`;
     const steps = t.rounds.map((r, ri) =>
       `<details class="round" data-t="${ti}" data-r="${ri}" ${r.open?'open':''}><summary>${esc(r.label)}</summary><div class="grid">${Object.entries(r.res).map(([id,x]) => card(id,x)).join('')}</div></details>`).join('');
     let fin = '';
@@ -356,32 +373,41 @@ function contextText(){
   const prior = state.turns.filter(t => t.final && t.final.text).slice(-5);
   if (!prior.length) return '';
   const cut = s => s.length > 1800 ? s.slice(0, 1800) + '…' : s;
-  return 'EARLIER IN THIS CONVERSATION:\n\n' + prior.map(t => `User asked: ${t.q}\nCouncil's final answer: ${cut(t.final.text)}`).join('\n\n');
+  return 'EARLIER IN THIS CONVERSATION:\n\n' + prior.map(t => `User asked: ${t.q}${t.files && t.files.length ? ` (with attached files: ${t.files.join(', ')})` : ''}\nCouncil's final answer: ${cut(t.final.text)}`).join('\n\n');
 }
 
 // ---------- the debate ----------
-async function runRound(rd, list, makeMsg, sys, stage){
+async function runRound(rd, list, makeMsg, sys, stage, parts){
   list.forEach(m => rd.res[m.id] = {pending:true}); render();
   await Promise.all(list.map(async m => {
-    const r = await callModel(m.id, sys(m), makeMsg(m), stage);
+    const r = await callModel(m.id, sys(m), makeMsg(m), stage, parts);
     rd.res[m.id] = r.error ? {err:r.error} : {text:r.text};
     render();
   }));
 }
-async function ask(q){
+async function ask(q, files){
+  files = files || [];
   const mem = members();
   if (!mem.length) { openSettings(); return; }
   busy = true; updateSend();
   const ctx = contextText();
-  const question = ctx ? `${ctx}\n\n---\nNEW QUESTION:\n${q}` : q;
-  const turn = {q, rounds:[], final:null};
+  const docs = files.filter(a => a.kind === 'text');
+  const media = files.filter(a => a.kind === 'image' || a.kind === 'pdf');
+  let fullQ = q;
+  if (docs.length) fullQ += '\n\n---\nATTACHED FILES:\n\n' + docs.map(a => `### File: ${a.name}\n${a.text}`).join('\n\n');
+  if (media.length) fullQ += `\n\n(Also attached for you to look at: ${media.map(a => a.name).join(', ')}.)`;
+  const parts = media.map(a => a.kind === 'image'
+    ? {type:'image_url', image_url:{url:a.dataUrl}}
+    : {type:'file', file:{filename:a.name, file_data:a.dataUrl}});
+  const question = ctx ? `${ctx}\n\n---\nNEW QUESTION:\n${fullQ}` : fullQ;
+  const turn = {q, files: files.map(a => a.name), rounds:[], final:null};
   state.turns.push(turn); render(true);
   const roster = mem.map(m => m.name).join(', ');
   const sys = m => memberSystem(m, roster);
   try {
     const r1 = {label:'Initial answers', open:true, res:{}};
     turn.rounds.push(r1);
-    await runRound(r1, mem, () => question, sys, 'initial');
+    await runRound(r1, mem, () => question, sys, 'initial', parts);
     let latest = {};
     for (const m of mem) if (r1.res[m.id].text) latest[m.id] = r1.res[m.id].text;
 
@@ -392,7 +418,7 @@ async function ask(q){
       turn.rounds.push(rd);
       const active = mem.filter(m => latest[m.id]);
       const snapshot = {...latest};
-      await runRound(rd, active, m => debatePrompt(question, m, snapshot), sys, 'debate');
+      await runRound(rd, active, m => debatePrompt(question, m, snapshot), sys, 'debate', parts);
       for (const m of active) if (rd.res[m.id].text) latest[m.id] = revised(rd.res[m.id].text);
     }
 
@@ -403,7 +429,7 @@ async function ask(q){
       turn.final = {by:chair, pending:true}; render();
       const answers = Object.entries(latest).map(([id,t]) => `### ${nameOf(id)}\n${t}`).join('\n\n');
       const active = mem.filter(m => latest[m.id]);
-      const r = await callModel(chair, CHAIR_SYSTEM, chairPrompt(question, answers, active.length > 1 ? R : 0), 'final');
+      const r = await callModel(chair, CHAIR_SYSTEM, chairPrompt(question, answers, active.length > 1 ? R : 0), 'final', parts);
       if (r.error) {
         turn.final = {by:chair, err:r.error};
       } else {
@@ -414,13 +440,13 @@ async function ask(q){
             const so = {label: pass === 1 ? 'Sign-off vote on the final answer' : 'Sign-off vote on the revised answer', open:true, res:{}};
             turn.rounds.push(so);
             turn.final = {by:chair, pending:true, note:'members are voting on the draft…'};
-            await runRound(so, active, () => signoffPrompt(question, draft, pass > 1), sys, 'signoff');
+            await runRound(so, active, () => signoffPrompt(question, draft, pass > 1), sys, 'signoff', parts);
             const votes = active.map(m => ({id:m.id, text:so.res[m.id].text})).filter(v => v.text);
             total = votes.length; agree = votes.filter(v => isAgree(v.text)).length;
             const objections = votes.filter(v => !isAgree(v.text));
             if (!objections.length || pass === 2) break;
             turn.final = {by:chair, pending:true, note:'revising the answer to address objections…'}; render();
-            const r2 = await callModel(chair, CHAIR_SYSTEM, revisePrompt(question, draft, objections), 'final');
+            const r2 = await callModel(chair, CHAIR_SYSTEM, revisePrompt(question, draft, objections), 'final', parts);
             if (r2.error) break;
             draft = r2.text;
           }
@@ -436,9 +462,100 @@ async function ask(q){
 
 const SEND_ICON = $('#send').innerHTML;
 function updateSend(){ const b = $('#send'); b.disabled = busy; b.innerHTML = busy ? '<span class="spin" style="margin:0;--c:var(--bg)"></span>' : SEND_ICON; }
+// ---------- attachments ----------
+let pending = [], attSeq = 0;
+const MAX_FILES = 10, MAX_TEXT = 60000;
+const LIBS = {
+  pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  mammoth: 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+  xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+};
+const libP = {};
+function lib(k){
+  return libP[k] || (libP[k] = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = LIBS[k]; s.onload = res;
+    s.onerror = () => { delete libP[k]; rej(new Error('Could not load the file reader. Check your connection.')); };
+    document.head.appendChild(s);
+  }));
+}
+const extOf = n => (n.split('.').pop() || '').toLowerCase();
+const readAs = (f, how) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r['readAs' + how](f); });
+const fmtSize = b => b > 1e6 ? (b/1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b/1e3)) + ' KB';
+
+async function shrinkImage(f){
+  const url = await readAs(f, 'DataURL');
+  if (f.size < 1.5e6 && /image\/(png|jpe?g|webp|gif)/.test(f.type)) return url;
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("Couldn't open this image. Try a JPG or PNG.")); i.src = url; });
+  const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+async function processFile(f){
+  const e = extOf(f.name), mime = f.type || '';
+  if (mime.startsWith('image/') || ['heic','heif'].includes(e)) return {kind:'image', dataUrl: await shrinkImage(f), note:'image'};
+  if (e === 'pdf' || mime === 'application/pdf') {
+    await lib('pdf'); pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
+    const doc = await pdfjsLib.getDocument({data: new Uint8Array(await readAs(f, 'ArrayBuffer'))}).promise;
+    const pages = [];
+    for (let i = 1; i <= doc.numPages; i++) { const tc = await (await doc.getPage(i)).getTextContent(); pages.push(tc.items.map(x => x.str).join(' ')); }
+    const text = pages.join('\n\n').replace(/[ \t]+/g, ' ').trim();
+    if (text.length > 200) return {kind:'text', text, note: doc.numPages + ' page' + (doc.numPages > 1 ? 's' : '')};
+    if (f.size > 15e6) throw new Error('Scanned PDF is too large (max 15 MB)');
+    return {kind:'pdf', dataUrl: await readAs(f, 'DataURL'), note:'scanned PDF'};
+  }
+  if (e === 'docx') { await lib('mammoth'); const r = await mammoth.extractRawText({arrayBuffer: await readAs(f, 'ArrayBuffer')}); return {kind:'text', text:r.value.trim(), note:'Word doc'}; }
+  if (['xlsx','xls','xlsm','ods'].includes(e)) {
+    await lib('xlsx'); const wb = XLSX.read(await readAs(f, 'ArrayBuffer'));
+    return {kind:'text', text: wb.SheetNames.map(n => `--- Sheet: ${n} ---\n` + XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\n\n'), note: wb.SheetNames.length + ' sheet' + (wb.SheetNames.length > 1 ? 's' : '')};
+  }
+  if (e === 'doc' || e === 'ppt' || e === 'pptx') throw new Error('Save it as PDF first');
+  const text = await readAs(f, 'Text');
+  if (/\u0000/.test(text.slice(0, 4000))) throw new Error("Can't read this file type");
+  return {kind:'text', text, note: fmtSize(f.size)};
+}
+function addFiles(list){
+  for (const f of Array.from(list || [])) {
+    if (pending.length >= MAX_FILES) { toast(`Up to ${MAX_FILES} files per question.`, true); break; }
+    const a = {id: ++attSeq, name: f.name || 'pasted-image.png', size: f.size, status:'reading'};
+    pending.push(a);
+    processFile(f).then(r => {
+      Object.assign(a, r, {status:'ready'});
+      if (a.text != null) {
+        if (!a.text.trim()) { a.status = 'error'; a.err = 'No readable text found'; }
+        else if (a.text.length > MAX_TEXT) { a.text = a.text.slice(0, MAX_TEXT) + '\n[…file cut off here: too long to send in full]'; a.note += ' · trimmed'; }
+      }
+    }).catch(err => { a.status = 'error'; a.err = err.message || 'Could not read file'; }).finally(renderAtt);
+  }
+  renderAtt();
+}
+function renderAtt(){
+  $('#attList').innerHTML = pending.map(a => `<div class="att ${a.status==='error'?'err':''}">
+    ${a.kind === 'image' && a.dataUrl ? `<img src="${a.dataUrl}" alt="">` : `<span class="ic">${a.status==='error' ? '⚠️' : '📄'}</span>`}
+    <span class="nm" title="${esc(a.name)}">${esc(a.name)}</span>
+    <span class="st">${a.status==='reading' ? '<span class="spin" style="width:10px;height:10px;margin:0"></span>' : a.status==='error' ? esc(a.err) : esc(a.note||'')}</span>
+    <button class="x" type="button" data-rm="${a.id}" aria-label="Remove">×</button></div>`).join('');
+}
+$('#attachBtn').onclick = () => $('#fileIn').click();
+$('#fileIn').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('#attList').addEventListener('click', e => { const id = e.target.dataset && e.target.dataset.rm; if (id) { pending = pending.filter(a => a.id !== +id); renderAtt(); } });
+$('#input').addEventListener('paste', e => { const fs = e.clipboardData && e.clipboardData.files; if (fs && fs.length) { e.preventDefault(); addFiles(fs); } });
+let dragDepth = 0;
+document.addEventListener('dragenter', e => { if (e.dataTransfer && Array.from(e.dataTransfer.types||[]).includes('Files')) { dragDepth++; $('#composer').classList.add('drag'); } });
+document.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; $('#composer').classList.remove('drag'); } });
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; $('#composer').classList.remove('drag'); if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
 function submit(){
-  const q = $('#input').value.trim(); if (!q || busy) return;
-  $('#input').value = ''; autosize(); $('#input').blur(); ask(q);
+  if (busy) return;
+  if (pending.some(a => a.status === 'reading')) { toast('Still reading your files. One moment…'); return; }
+  const files = pending.filter(a => a.status === 'ready');
+  let q = $('#input').value.trim();
+  if (!q && !files.length) return;
+  if (!q) q = 'Please review the attached file' + (files.length > 1 ? 's' : '') + ' and give me the key takeaways and anything I should act on.';
+  pending = []; renderAtt();
+  $('#input').value = ''; autosize(); $('#input').blur(); ask(q, files);
 }
 $('#send').onclick = submit;
 const touch = matchMedia('(pointer:coarse)').matches;
