@@ -20,7 +20,7 @@ button:hover{border-color:#3a4150} button:disabled{opacity:.45;cursor:default}
 button.primary{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:650}
 button.mini{font-size:12px;padding:2px 8px}
 #thread{flex:1;overflow-y:auto;padding:12px 16px 24px}
-.wrap{max-width:1300px;margin:0 auto}
+.wrap{max-width:900px;margin:0 auto}
 .q{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:22px 0 10px auto;max-width:720px;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere}
 .round{margin:6px 0}
 .round>summary{cursor:pointer;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.7px;padding:6px 0;list-style:none;user-select:none}
@@ -41,17 +41,43 @@ button.mini{font-size:12px;padding:2px 8px}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--c,var(--text));border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 .muted{color:var(--muted);font-size:13px}
-footer{border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-footer .wrap{max-width:1000px}
-.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}
+footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
+footer .wrap{max-width:860px}
+body.home footer{display:none}
+.process{margin:6px 0 4px}
+.process>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 2px;list-style:none;user-select:none}
+.process>summary::-webkit-details-marker{display:none}
+.process>summary::before{content:"▸  "} .process[open]>summary::before{content:"▾  "}
+.process .round{margin-left:14px}
+.composer{background:var(--panel);border:1px solid #3a4150;border-radius:18px;padding:12px 12px 10px 16px;box-shadow:0 6px 30px rgba(0,0,0,.35);transition:border-color .15s,box-shadow .15s}
+.composer:focus-within{border-color:#6b7590;box-shadow:0 6px 30px rgba(0,0,0,.35),0 0 0 3px rgba(120,140,190,.15)}
+.composer textarea{width:100%;background:none;border:0;padding:4px 0;min-height:28px;font-size:16px}
+.composer textarea::placeholder{color:#a3abba}
+body.home .composer textarea{min-height:84px;font-size:17px}
+.cbar{display:flex;align-items:center;gap:10px;margin-top:8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--muted);flex:1}
+.sendbtn{width:40px;height:40px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--text);color:var(--bg);border:0;flex:none}
+.sendbtn:disabled{opacity:.35}
+.sendbtn svg{width:18px;height:18px}
+.hero{max-width:860px;margin:0 auto;padding:9vh 0 24px}
+.hero h2{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 10px;text-align:center;font-weight:700;letter-spacing:-.5px}
+.hero .sub{color:var(--muted);text-align:center;margin:0 auto 22px;max-width:600px;font-size:16px}
+.flow{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 26px;font-size:12.5px;color:var(--muted)}
+.flow span.st{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--panel2)}
+.flow span.ar{opacity:.5}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-size:14px;color:var(--text);line-height:1.35}
+.idea:hover{border-color:#4a5368;background:var(--panel2)}
+.idea small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.keycta{text-align:center;margin:0 0 18px;padding:12px;border:1px dashed #4a5368;border-radius:12px;color:var(--muted);font-size:14px}
+@media (max-width:600px){.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
 #chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;user-select:none;color:var(--muted);font-size:13px}
 .chip.on{color:#111;background:var(--c);border-color:var(--c);font-weight:650}
 .chip.nokey{opacity:.4}
 select{font:inherit;font-size:13px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
 .row{display:flex;gap:8px;align-items:flex-end}
-textarea{flex:1;resize:none;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;max-height:220px;outline:none}
-textarea:focus{border-color:#4a5368}
+textarea{resize:none;font:inherit;color:var(--text);outline:none;max-height:240px}
 .empty{color:var(--muted);text-align:center;margin:12vh auto 0;max-width:540px}
 .empty h2{color:var(--text);font-size:20px;margin:0 0 8px}
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 12px 20px}
@@ -77,14 +103,18 @@ header h1{cursor:pointer}
 <header><h1>Council</h1><span id="demoTag"></span><span class="sp"></span>
 <button id="newBtn">New chat</button><button id="setBtn">Settings</button></header>
 <div id="thread"><div class="wrap" id="tw"></div></div>
-<footer><div class="wrap">
-  <div class="controls">
-    <span id="chips"></span>
-    <span>Debate rounds <select id="rounds"><option>0</option><option>1</option><option>2</option><option>3</option></select></span>
-    <span>Chair <select id="chair"></select></span>
+<footer><div class="wrap" id="dock">
+  <div class="composer" id="composer">
+    <textarea id="input" rows="1" placeholder="Ask the council anything…"></textarea>
+    <div class="cbar">
+      <div class="controls">
+        <span id="chips"></span>
+        <span>Rounds <select id="rounds"><option value="0">0 · quick</option><option value="1">1</option><option value="2">2</option><option value="3">3 · deepest</option></select></span>
+        <span>Chair <select id="chair"></select></span>
+      </div>
+      <button class="sendbtn" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
   </div>
-  <div class="row"><textarea id="input" rows="1" placeholder="Ask the council…"></textarea>
-  <button class="primary" id="send">Send</button></div>
 </div></footer>
 
 <div id="overlay"><div id="panel">
@@ -209,7 +239,7 @@ $('#chips').addEventListener('click', e => {
   state.enabled = state.enabled.includes(id) ? state.enabled.filter(x => x !== id) : [...state.enabled, id];
   save(); renderControls();
 });
-$('#rounds').onchange = e => { state.rounds = +e.target.value; save(); };
+$('#rounds').onchange = e => { state.rounds = +e.target.value; save(); if (!state.turns.length) render(); };
 $('#chair').onchange = e => { state.chair = e.target.value; save(); };
 
 function card(id, r){
@@ -217,38 +247,69 @@ function card(id, r){
              : r.err ? `<span class="errtxt">${esc(r.err)}</span>` : md(r.text);
   return `<div class="card" style="--c:${COLORS[id]}"><div class="who">${esc(nameOf(id))}</div><div class="body">${body}</div></div>`;
 }
+const IDEAS = [
+  ['Reply', 'Draft a reply to a client who is pushing back on my price'],
+  ['Decide', 'Help me choose between two options and tell me which to pick'],
+  ['Pressure-test', 'Poke holes in my business idea before I spend money on it'],
+  ['Plan', 'Turn my rough notes into a clear step-by-step plan'],
+];
 function emptyHTML(){
-  return `<div class="empty"><h2>Ask once. Get one answer.</h2>
-  <p>Your question goes to every AI you've switched on. They answer on their own, read and critique each other, then the chair writes the answer they settled on.</p>
-  ${settings.key ? `<p style="color:var(--gpt)">✓ Ready. Type your question in the box at the bottom and tap Send.</p><p class="muted">Debate rounds: 0 is fastest and cheapest, 1 is the default, 2–3 are for hard calls. Tap a name below to switch that AI on or off.</p>`
-    : `<p><button class="primary" onclick="openSettings()">Add your OpenRouter key</button></p><p class="muted">Or type <b>demo</b> as the key to try it first.</p>`}</div>`;
+  return `<div class="hero">
+    <h2>Three AIs. One answer you can trust.</h2>
+    <p class="sub">Claude, GPT and Grok each answer your question, challenge each other's thinking, and agree on the best answer.</p>
+    <div class="flow"><span class="st">Answer</span><span class="ar">→</span><span class="st">Debate ×${state.rounds}</span><span class="ar">→</span><span class="st">Vote</span><span class="ar">→</span><span class="st">One final answer</span></div>
+    ${settings.key ? '' : `<div class="keycta">Add your OpenRouter key to get started. <button class="primary mini" onclick="openSettings()">Add key</button> or type <b>demo</b> as the key to try it.</div>`}
+    <div id="heroSlot"></div>
+    <div class="ideas">${IDEAS.map((x,i) => `<button class="idea" data-idea="${i}"><small>${x[0]}</small>${esc(x[1])}</button>`).join('')}</div>
+  </div>`;
 }
 function render(forceScroll){
   const th = $('#thread'), tw = $('#tw');
   const nearBottom = th.scrollHeight - th.scrollTop - th.clientHeight < 120;
-  if (!state.turns.length) { tw.innerHTML = emptyHTML(); return; }
+  $('#dock').appendChild($('#composer'));
+  if (!state.turns.length) {
+    document.body.classList.add('home');
+    tw.innerHTML = emptyHTML();
+    $('#heroSlot').appendChild($('#composer'));
+    return;
+  }
+  document.body.classList.remove('home');
   tw.innerHTML = state.turns.map((t, ti) => {
     let h = `<div class="q">${esc(t.q)}</div>`;
-    t.rounds.forEach((r, ri) => {
-      h += `<details class="round" data-t="${ti}" data-r="${ri}" ${r.open?'open':''}><summary>${esc(r.label)}</summary><div class="grid">${Object.entries(r.res).map(([id,x]) => card(id,x)).join('')}</div></details>`;
-    });
+    const steps = t.rounds.map((r, ri) =>
+      `<details class="round" data-t="${ti}" data-r="${ri}" ${r.open?'open':''}><summary>${esc(r.label)}</summary><div class="grid">${Object.entries(r.res).map(([id,x]) => card(id,x)).join('')}</div></details>`).join('');
+    let fin = '';
     if (t.final) {
       const f = t.final;
-      h += `<div class="final"><div class="who"><span>Council answer · chaired by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<button class="mini" data-copy="${ti}">Copy</button>` : ''}</div><div class="body">${
+      fin = `<div class="final"><div class="who"><span>Council answer · chaired by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<button class="mini" data-copy="${ti}">Copy</button>` : ''}</div><div class="body">${
         f.pending ? `<span class="spin"></span><span class="muted">${esc(f.note || 'writing the final answer…')}</span>`
         : f.err ? `<span class="errtxt">${esc(f.err)}</span>` : md(f.text)}</div></div>`;
     }
+    const done = t.final && (t.final.text || t.final.err);
+    if (done) {
+      // answer first, the debate tucked underneath
+      h += fin + `<details class="process" data-proc="${ti}" ${t.showProcess?'open':''}><summary>See how they got there · ${t.rounds.length} steps</summary>${steps}</details>`;
+    } else {
+      h += steps + fin;
+    }
     return h;
   }).join('');
+  autosize();
   if (forceScroll || nearBottom) th.scrollTop = th.scrollHeight;
 }
 $('#thread').addEventListener('toggle', e => {
   const d = e.target;
+  if (d.dataset && d.dataset.proc !== undefined) { const t = state.turns[+d.dataset.proc]; if (t) { t.showProcess = d.open; save(); } return; }
   if (d.dataset && d.dataset.r !== undefined) {
     const r = state.turns[+d.dataset.t] && state.turns[+d.dataset.t].rounds[+d.dataset.r];
     if (r) { r.open = d.open; save(); }
   }
 }, true);
+$('#thread').addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-idea]'); if (!b) return;
+  const t = $('#input'); t.value = IDEAS[+b.dataset.idea][1] + ': '; autosize(); t.focus();
+  t.setSelectionRange(t.value.length, t.value.length);
+});
 $('#thread').addEventListener('click', async e => {
   const i = e.target.dataset && e.target.dataset.copy; if (i === undefined) return;
   const t = state.turns[+i].final.text;
@@ -373,7 +434,8 @@ async function ask(q){
   }
 }
 
-function updateSend(){ $('#send').disabled = busy; $('#send').textContent = busy ? 'Working…' : 'Send'; }
+const SEND_ICON = $('#send').innerHTML;
+function updateSend(){ const b = $('#send'); b.disabled = busy; b.innerHTML = busy ? '<span class="spin" style="margin:0;--c:var(--bg)"></span>' : SEND_ICON; }
 function submit(){
   const q = $('#input').value.trim(); if (!q || busy) return;
   $('#input').value = ''; autosize(); $('#input').blur(); ask(q);
@@ -381,7 +443,7 @@ function submit(){
 $('#send').onclick = submit;
 const touch = matchMedia('(pointer:coarse)').matches;
 $('#input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !touch) { e.preventDefault(); submit(); } });
-function autosize(){ const t = $('#input'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 220) + 'px'; }
+function autosize(){ const t = $('#input'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 240) + 'px'; }
 $('#input').addEventListener('input', autosize);
 function toast(msg, bad){
   const t = $('#toast'); t.textContent = msg; t.className = bad ? 'bad' : ''; t.style.display = 'block';
