@@ -65,6 +65,19 @@ button.mini{font-size:12px;padding:2px 8px}
 footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
 footer .wrap{max-width:860px}
 body.home footer{display:none}
+.optsbtn{display:none}
+.opts{display:contents}
+body.nokey .controls{display:none}
+.keycta{display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid #3a4560;border-style:solid;background:linear-gradient(180deg,#1b2230,#171a21);padding:16px}
+.keycta .kt{color:var(--text);font-size:15px}
+.keycta .ks{font-size:12.5px;color:var(--muted)}
+.getstarted{font-size:16px;padding:10px 26px;border-radius:999px}
+.keycta[hidden]{display:none}
+details.adv{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.adv>summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+.keycta{border-style:solid!important}
+ol.setup{margin:10px 0 6px;padding-left:20px;font-size:14px;line-height:1.5;color:#c9ced8}
+ol.setup li{margin:6px 0} ol.setup a{color:var(--text)}
 .demobar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1d2433;border:1px solid #3a4560;border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:14px}
 .demobar .sp{flex:1}
 .watch{display:none;margin:0 auto 18px;text-align:center}
@@ -141,7 +154,15 @@ body.home .composer textarea{min-height:84px;font-size:17px}
 .idea:hover{border-color:#4a5368;background:var(--panel2)}
 .idea small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .keycta{text-align:center;margin:0 0 18px;padding:12px;border:1px dashed #4a5368;border-radius:12px;color:var(--muted);font-size:14px}
-@media (max-width:600px){header{padding-left:12px;padding-right:12px;gap:6px}header .brand{font-size:15px;white-space:nowrap}header button{padding:5px 9px;font-size:13px;white-space:nowrap}.cbar{flex-wrap:wrap;gap:8px}.controls{order:-1;flex-basis:100%;gap:6px 10px}#micBtn{margin-left:auto}.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
+@media (max-width:600px){
+.optsbtn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--panel2);color:var(--muted);font-size:13px}
+.opts{display:none;flex-basis:100%;gap:8px 12px;flex-wrap:wrap}
+.opts.open{display:flex}
+.flow{display:none}
+.hero h1{font-size:25px;margin-bottom:8px}
+.hero .sub{font-size:15px;margin-bottom:16px}
+body.home .composer textarea{min-height:56px}
+header{padding-left:12px;padding-right:12px;gap:6px}header .brand{font-size:15px;white-space:nowrap}header button{padding:5px 9px;font-size:13px;white-space:nowrap}.cbar{flex-wrap:wrap;gap:8px}.controls{order:-1;flex-basis:100%;gap:6px 10px}#micBtn{margin-left:auto}.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
 #chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;user-select:none;color:var(--muted);font-size:13px}
 .chip.on{color:#111;background:var(--c);border-color:var(--c);font-weight:650}
@@ -177,10 +198,10 @@ header .brand{cursor:pointer}
 <div class="home-only">
 <section class="hero" id="hero">
   <h1>Ask ChatGPT, Claude &amp; Grok at once. Get one answer they agree on.</h1>
-  <p class="sub">Your question goes to the world's leading AIs. They answer, challenge each other's thinking, and vote on one final answer, so you never copy and paste between chatbots again.</p>
+  <p class="sub">They answer, challenge each other, and vote on one final answer. No more copying and pasting between chatbots.</p>
   <div class="flow"><span class="st">Answer</span><span class="ar">→</span><span class="st">Debate ×<span id="flowN">3</span></span><span class="ar">→</span><span class="st">Vote</span><span class="ar">→</span><span class="st">One final answer</span></div>
   <div class="watch" id="watchDemo"><button type="button" id="watchBtn">▶ Watch the AIs debate a real question</button><small>About 45 seconds. A real recorded debate, free to watch.</small></div>
-  <div class="keycta" id="keyCta" hidden>Add your OpenRouter key to get started. <button class="primary mini" onclick="openSettings()">Add key</button> or type <b>demo</b> as the key to try it.</div>
+  <div class="keycta" id="keyCta" hidden><b class="kt">New here? One quick setup and you're in.</b><button class="primary getstarted" type="button" onclick="openSettings()">Get started →</button><span class="ks">Takes about 2 minutes</span></div>
   <noscript><p class="keycta">Ask Your Council runs in your browser. Please turn on JavaScript to use it.</p></noscript>
   <div id="heroSlot"></div>
   <div class="ideas"><button class="idea" data-idea="0"><small>Reply</small>Draft a reply to a client who is pushing back on my price</button><button class="idea" data-idea="1"><small>Decide</small>Help me choose between two options and tell me which to pick</button><button class="idea" data-idea="2"><small>Pressure-test</small>Poke holes in my business idea before I spend money on it</button><button class="idea" data-idea="3"><small>Plan</small>Turn my rough notes into a clear step-by-step plan</button></div>
@@ -257,8 +278,9 @@ header .brand{cursor:pointer}
       <button class="iconbtn" id="attachBtn" type="button" aria-label="Attach files" title="Attach files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
       <div class="controls">
         <span id="chips" title="Tap an AI to switch it on or off"></span>
-        <span title="How many times the AIs critique each other and improve their answers">Rounds <select id="rounds"><option value="0">0 · quick</option><option value="1">1</option><option value="2">2</option><option value="3">3 · recommended</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></span>
-        <span title="Which AI combines everyone's answers into the final answer the others vote on">Final answer by <select id="chair"></select></span>
+        <button type="button" class="optsbtn" id="optsBtn" aria-expanded="false"></button>
+        <span class="opts" id="opts"><span title="How many times the AIs critique each other and improve their answers">Rounds <select id="rounds"><option value="0">0 · quick</option><option value="1">1</option><option value="2">2</option><option value="3">3 · recommended</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></span>
+        <span title="Which AI combines everyone's answers into the final answer the others vote on">Final answer by <select id="chair"></select></span></span>
       </div>
       <button class="iconbtn" id="micBtn" type="button" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg></button>
       <button class="sendbtn" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -269,13 +291,18 @@ header .brand{cursor:pointer}
 
 <div id="overlay"><div id="panel">
   <h2>Settings</h2>
+  <ol class="setup" id="setupSteps">
+    <li>Create a free account at <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a>. One account covers ChatGPT, Claude and Grok.</li>
+    <li>Add credit at <a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Credits</a>. $10 lasts most people a long time.</li>
+    <li>Go to <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Keys</a>, tap <b>Create</b>, copy the key and paste it below.</li>
+  </ol>
   <label>OpenRouter API key</label>
   <input type="password" autocomplete="off" id="keyIn" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
   <div id="keyStatus"></div>
   <div class="note">One key reaches every AI below. Get one at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--text)">openrouter.ai/keys</a>. It's stored only in this browser. Type <b>demo</b> to try the app with fake answers.</div>
-  <div id="provFields"></div>
+  <details class="adv"><summary>Advanced: choose AI models, replay saved debates</summary><div id="provFields"></div>
   <div class="prov"><h3 style="color:var(--text)">Replay a saved debate</h3><div class="note">Open a debate you saved with the Save button to watch it play back.</div>
-  <input type="file" id="replayIn" accept=".json,application/json" style="margin-top:8px"></div>
+  <input type="file" id="replayIn" accept=".json,application/json" style="margin-top:8px"></div></details>
   <div class="dlgbtns"><button id="cancelSet" type="button">Cancel</button><button class="primary" id="saveSet" type="button">Save</button></div>
 </div></div>
 <div id="toast"></div>
@@ -387,7 +414,9 @@ async function callModel(id, system, user, stage, parts){
 
 // ---------- UI ----------
 function renderControls(){
+  document.body.classList.toggle('nokey', !settings.key);
   $('#demoTag').innerHTML = DEMO() ? '<span class="tag">DEMO</span>' : '';
+  setTimeout(() => { $('#optsBtn').textContent = `${state.rounds} round${state.rounds==1?'':'s'} · ${ready(state.chair) ? nameOf(state.chair) : '-'} ▾`; });
   $('#chips').innerHTML = PROV().map(p => {
     const on = ready(p.id) && state.enabled.includes(p.id);
     return `<span class="chip ${on?'on':''} ${ready(p.id)?'':'nokey'}" style="--c:${COLORS[p.id]}" data-id="${p.id}" title="${on ? 'On. Tap to leave this AI out' : ready(p.id) ? 'Off. Tap to include this AI' : 'Needs a key or model in Settings'}">${on ? '✓ ' : ''}${esc(p.name)}</span>`;
@@ -403,8 +432,9 @@ $('#chips').addEventListener('click', e => {
   state.enabled = state.enabled.includes(id) ? state.enabled.filter(x => x !== id) : [...state.enabled, id];
   save(); renderControls();
 });
-$('#rounds').onchange = e => { state.rounds = +e.target.value; save(); if (!state.turns.length) render(); if (state.rounds > 5) toast(`${state.rounds} rounds: slower and costs more per question. 3 is usually plenty.`); };
-$('#chair').onchange = e => { state.chair = e.target.value; save(); };
+$('#optsBtn').onclick = () => { const o = $('#opts'); o.classList.toggle('open'); $('#optsBtn').setAttribute('aria-expanded', o.classList.contains('open')); };
+$('#rounds').onchange = e => { renderControls(); state.rounds = +e.target.value; save(); if (!state.turns.length) render(); if (state.rounds > 5) toast(`${state.rounds} rounds: slower and costs more per question. 3 is usually plenty.`); };
+$('#chair').onchange = e => { state.chair = e.target.value; save(); renderControls(); };
 
 function card(id, r){
   const body = r.pending ? '<span class="spin"></span><span class="muted">thinking…</span>'
@@ -849,6 +879,7 @@ function keyLabel(){
   return '<span style="color:var(--gpt)">✓ Key saved (ends in …' + esc(settings.key.trim().slice(-4)) + '). Leave blank to keep it.</span>';
 }
 function openSettings(){
+  $('#setupSteps').hidden = !!settings.key;
   $('#keyIn').value = '';
   $('#keyIn').placeholder = settings.key ? 'paste a new key to replace it' : 'paste your key (starts with sk-or-)';
   $('#keyStatus').innerHTML = keyLabel();
