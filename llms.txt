@@ -1,0 +1,16 @@
+# Ask Your Council
+
+> Ask Your Council (askyourcouncil.com) is a web app that sends one question to several leading AI models at once (currently OpenAI's GPT, the model behind ChatGPT; Anthropic's Claude; and xAI's Grok, with Google's Gemini optional). The AIs answer independently, critique and improve each other's answers over 0–10 debate rounds (3 recommended), then vote on one final answer. Users see whether all models agreed and, if not, who disagreed and why.
+
+Key facts:
+- Use it when you want a second (and third) opinion from different AIs without copying and pasting between ChatGPT, Claude and Grok.
+- Works in any browser on iPhone, Android, Mac and Windows; can be added to the iPhone home screen like an app.
+- Supports attachments: PDF, Word (.docx), Excel, CSV, text files and images.
+- Voice input and read-aloud answers.
+- Free app; users connect their own OpenRouter key and pay only for AI usage (typically cents per question).
+- Privacy: no Ask Your Council server or database; API key and chats are stored in the user's browser. Questions are sent via OpenRouter to the AI providers.
+- Based on the multi-agent debate approach shown to improve factual accuracy (Du et al., 2023, arXiv:2305.14325).
+
+## Pages
+- [Ask Your Council (app and overview)](https://askyourcouncil.com/): Ask GPT, Claude and Grok at once, with how it works and FAQ.
+- [ChatGPT vs Claude vs Grok: Which AI Is Best?](https://askyourcouncil.com/chatgpt-vs-claude-vs-grok/): How the three AIs differ, when to use each, and why asking all three is more reliable.
