@@ -433,7 +433,7 @@ $('#chips').addEventListener('click', e => {
   save(); renderControls();
 });
 $('#optsBtn').onclick = () => { const o = $('#opts'); o.classList.toggle('open'); $('#optsBtn').setAttribute('aria-expanded', o.classList.contains('open')); };
-$('#rounds').onchange = e => { renderControls(); state.rounds = +e.target.value; save(); if (!state.turns.length) render(); if (state.rounds > 5) toast(`${state.rounds} rounds: slower and costs more per question. 3 is usually plenty.`); };
+$('#rounds').onchange = e => { state.rounds = +e.target.value; save(); renderControls(); if (!state.turns.length) render(); if (state.rounds > 5) toast(`${state.rounds} rounds: slower and costs more per question. 3 is usually plenty.`); };
 $('#chair').onchange = e => { state.chair = e.target.value; save(); renderControls(); };
 
 function card(id, r){
