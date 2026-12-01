@@ -65,6 +65,12 @@ button.mini{font-size:12px;padding:2px 8px}
 footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
 footer .wrap{max-width:860px}
 body.home footer{display:none}
+.demobar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1d2433;border:1px solid #3a4560;border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:14px}
+.demobar .sp{flex:1}
+.watch{display:none;margin:0 auto 18px;text-align:center}
+.watch.show{display:block}
+.watch button{font-size:15px;padding:10px 20px;border-radius:999px;background:linear-gradient(180deg,#2a3350,#1d2433);border:1px solid #4a5a85;font-weight:650}
+.watch small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
 body:not(.home) .home-only{display:none}
 .seo{max-width:860px;margin:40px auto 0;padding:0 2px 40px;color:#c9ced8;font-size:15.5px;line-height:1.65}
 .seo section{border-top:1px solid var(--line);padding:28px 0 6px}
@@ -135,7 +141,7 @@ body.home .composer textarea{min-height:84px;font-size:17px}
 .idea:hover{border-color:#4a5368;background:var(--panel2)}
 .idea small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
 .keycta{text-align:center;margin:0 0 18px;padding:12px;border:1px dashed #4a5368;border-radius:12px;color:var(--muted);font-size:14px}
-@media (max-width:600px){.cbar{flex-wrap:wrap;gap:8px}.controls{order:-1;flex-basis:100%;gap:6px 10px}#micBtn{margin-left:auto}.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
+@media (max-width:600px){header{padding-left:12px;padding-right:12px;gap:6px}header .brand{font-size:15px;white-space:nowrap}header button{padding:5px 9px;font-size:13px;white-space:nowrap}.cbar{flex-wrap:wrap;gap:8px}.controls{order:-1;flex-basis:100%;gap:6px 10px}#micBtn{margin-left:auto}.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
 #chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;user-select:none;color:var(--muted);font-size:13px}
 .chip.on{color:#111;background:var(--c);border-color:var(--c);font-weight:650}
@@ -173,6 +179,7 @@ header .brand{cursor:pointer}
   <h1>Ask ChatGPT, Claude &amp; Grok at once. Get one answer they agree on.</h1>
   <p class="sub">Your question goes to the world's leading AIs. They answer, challenge each other's thinking, and vote on one final answer, so you never copy and paste between chatbots again.</p>
   <div class="flow"><span class="st">Answer</span><span class="ar">→</span><span class="st">Debate ×<span id="flowN">3</span></span><span class="ar">→</span><span class="st">Vote</span><span class="ar">→</span><span class="st">One final answer</span></div>
+  <div class="watch" id="watchDemo"><button type="button" id="watchBtn">▶ Watch the AIs debate a real question</button><small>About 45 seconds. A real recorded debate, free to watch.</small></div>
   <div class="keycta" id="keyCta" hidden>Add your OpenRouter key to get started. <button class="primary mini" onclick="openSettings()">Add key</button> or type <b>demo</b> as the key to try it.</div>
   <noscript><p class="keycta">Ask Your Council runs in your browser. Please turn on JavaScript to use it.</p></noscript>
   <div id="heroSlot"></div>
@@ -267,6 +274,8 @@ header .brand{cursor:pointer}
   <div id="keyStatus"></div>
   <div class="note">One key reaches every AI below. Get one at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color:var(--text)">openrouter.ai/keys</a>. It's stored only in this browser. Type <b>demo</b> to try the app with fake answers.</div>
   <div id="provFields"></div>
+  <div class="prov"><h3 style="color:var(--text)">Replay a saved debate</h3><div class="note">Open a debate you saved with the Save button to watch it play back.</div>
+  <input type="file" id="replayIn" accept=".json,application/json" style="margin-top:8px"></div>
   <div class="dlgbtns"><button id="cancelSet" type="button">Cancel</button><button class="primary" id="saveSet" type="button">Save</button></div>
 </div></div>
 <div id="toast"></div>
@@ -313,7 +322,8 @@ function loadState(){
   }
   return s;
 }
-function save(){ store('council.state', JSON.stringify(state)); }
+let demoActive = false, demoBackup = null, demoRun = 0, demoFast = false;
+function save(){ if (demoActive) return; store('council.state', JSON.stringify(state)); }
 function saveSettings(){ store('council.settings', JSON.stringify(settings)); }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -417,13 +427,14 @@ function render(forceScroll){
   }
   document.body.classList.remove('home');
   tw.innerHTML = state.turns.map((t, ti) => {
-    let h = `<div class="q">${esc(t.q)}${t.files && t.files.length ? `<div class="qfiles">📎 ${t.files.map(esc).join(' · ')}</div>` : ''}</div>`;
+    let h = t.demo ? `<div class="demobar"><span>▶ <b>Demo replay</b> of a real council debate</span><span class="sp"></span>${t.final && (t.final.text || t.final.err) ? '' : '<button class="mini" data-demo="skip">Skip to answer</button>'}<button class="mini" data-demo="exit">Ask your own question</button></div>` : '';
+    h += `<div class="q">${esc(t.q)}${t.files && t.files.length ? `<div class="qfiles">📎 ${t.files.map(esc).join(' · ')}</div>` : ''}</div>`;
     const steps = t.rounds.map((r, ri) =>
       `<details class="round" data-t="${ti}" data-r="${ri}" ${r.open?'open':''}><summary>${esc(r.label)}</summary><div class="grid">${Object.entries(r.res).map(([id,x]) => card(id,x)).join('')}</div></details>`).join('');
     let fin = '';
     if (t.final) {
       const f = t.final;
-      fin = `<div class="final"><div class="who"><span>Council answer · written by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<span style="display:flex;gap:6px">${'speechSynthesis' in window ? `<button class="mini" data-speak="${ti}">${speakingTurn===ti ? 'Stop' : 'Listen'}</button>` : ''}<button class="mini" data-copy="${ti}">Copy</button></span>` : ''}</div><div class="body">${
+      fin = `<div class="final"><div class="who"><span>Council answer · written by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<span style="display:flex;gap:6px">${'speechSynthesis' in window ? `<button class="mini" data-speak="${ti}">${speakingTurn===ti ? 'Stop' : 'Listen'}</button>` : ''}<button class="mini" data-copy="${ti}">Copy</button>${t.demo ? '' : `<button class="mini" data-save="${ti}" title="Download this whole debate as a file">Save</button>`}</span>` : ''}</div><div class="body">${
         f.pending ? `<span class="spin"></span><span class="muted">${esc(f.note || 'writing the final answer…')}</span>`
         : f.err ? `<span class="errtxt">${esc(f.err)}</span>` : md(f.text)}</div></div>`;
     }
@@ -715,6 +726,7 @@ $('#micBtn').onclick = () => {
 };
 
 function submit(){
+  if (demoActive) exitDemo(true);
   if (busy) return;
   stopListening();
   if (pending.some(a => a.status === 'reading')) { toast('Still reading your files. One moment…'); return; }
@@ -735,12 +747,99 @@ function toast(msg, bad){
   clearTimeout(toast._t); toast._t = setTimeout(() => { t.style.display = 'none'; }, 3500);
 }
 function newChat(){
+  if (demoActive) { exitDemo(); return; }
   if (busy) { toast('Wait for the current answer to finish first.', true); return; }
   state.turns = []; save(); render(true);
   toast(settings.key ? 'New chat started. Type your question below.' : 'Add your key in Settings to start.');
   if (!touch) $('#input').focus();
 }
 $('#newBtn').onclick = newChat;
+
+// ---------- save a debate ----------
+function exportTurn(ti){
+  const t = state.turns[ti];
+  const data = {
+    app: 'askyourcouncil', version: 1, saved: new Date().toISOString(),
+    question: t.q, files: t.files || [],
+    members: Object.fromEntries(PROV().map(p => [p.id, {name: p.name, model: p.model}])),
+    rounds: t.rounds.map(r => ({label: r.label, res: r.res})),
+    final: {by: t.final.by, text: t.final.text, agree: t.final.agree || 0, total: t.final.total || 0},
+  };
+  const slug = t.q.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'debate';
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `council-${slug}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Debate saved as a file. Send it over to use it as a demo.');
+}
+
+// ---------- demo replay ----------
+let DEMOS = [];
+fetch('/demos/index.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : []).then(list => {
+  DEMOS = Array.isArray(list) ? list : [];
+  if (DEMOS.length) $('#watchDemo').classList.add('show');
+}).catch(() => {});
+$('#watchBtn').onclick = async () => {
+  try {
+    const d = DEMOS[Math.floor(Math.random() * DEMOS.length)];
+    const data = await (await fetch('/demos/' + d.file, {cache: 'no-store'})).json();
+    playDemo(data);
+  } catch(e) { toast('Could not load the demo. Try again.', true); }
+};
+$('#replayIn').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const data = JSON.parse(await f.text()); if (!data.rounds || !data.final) throw 0; closeSettings(); playDemo(data); }
+  catch(err) { toast("That file isn't a saved council debate.", true); }
+};
+const wait = ms => new Promise(r => setTimeout(r, demoFast ? 0 : ms));
+async function playDemo(data){
+  if (busy) { toast('Wait for the current answer to finish first.', true); return; }
+  if (!demoActive) { demoBackup = state.turns; demoActive = true; }
+  const run = ++demoRun; demoFast = false;
+  const t = {q: data.question, files: data.files || [], rounds: [], final: null, demo: true};
+  state.turns = [t]; render(true);
+  const alive = () => demoActive && run === demoRun;
+  for (const r of data.rounds) {
+    if (!alive()) return;
+    t.rounds.forEach(x => x.open = false);
+    const rd = {label: r.label, open: true, res: {}};
+    const ids = Object.keys(r.res);
+    ids.forEach(id => rd.res[id] = {pending: true});
+    const isVote = /sign-off|vote/i.test(r.label);
+    if (isVote) t.final = {by: data.final.by, pending: true, note: 'members are voting on the draft…'};
+    t.rounds.push(rd); render();
+    await wait(isVote ? 900 : 1300);
+    for (const id of ids.sort(() => Math.random() - .5)) {
+      if (!alive()) return;
+      await wait(350 + Math.random() * 650);
+      rd.res[id] = r.res[id]; render();
+    }
+    await wait(700);
+    const nxt = data.rounds[data.rounds.indexOf(r) + 1];
+    if (isVote && nxt && /sign-off|vote/i.test(nxt.label)) { t.final = {by: data.final.by, pending: true, note: 'revising the answer to address objections…'}; render(); await wait(1500); }
+    if (!isVote && data.rounds.indexOf(r) === data.rounds.length - 1) break;
+    if (!isVote && /sign-off|vote/i.test((data.rounds[data.rounds.indexOf(r) + 1] || {}).label || '')) {
+      t.final = {by: data.final.by, pending: true}; render(); await wait(1500);
+    }
+  }
+  if (!alive()) return;
+  t.rounds.forEach(x => x.open = false);
+  t.final = {by: data.final.by, text: data.final.text, agree: data.final.agree, total: data.final.total};
+  render(true);
+}
+function exitDemo(keepInput){
+  demoRun++; demoActive = false;
+  state.turns = demoBackup || []; demoBackup = null;
+  render(true);
+  if (!keepInput) toast('Your turn. Ask the council anything.');
+  if (!touch) $('#input').focus();
+}
+document.addEventListener('click', e => {
+  const d = e.target.dataset || {};
+  if (d.save !== undefined) exportTurn(+d.save);
+  if (d.demo === 'exit') exitDemo();
+  if (d.demo === 'skip') demoFast = true;
+});
 document.querySelector('header .brand').onclick = e => { e.preventDefault(); newChat(); };
 
 // ---------- settings ----------
