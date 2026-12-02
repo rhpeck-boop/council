@@ -64,12 +64,27 @@ button.mini{font-size:12px;padding:2px 8px}
 .muted{color:var(--muted);font-size:13px}
 footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
 footer .wrap{max-width:860px}
-body.home footer{display:none}
+body.home.nokey footer{display:none}
 .hero h1 .mem{display:none}
 body:not(.nokey) .hero h1 .mkt, body:not(.nokey) .hero .sub, body:not(.nokey) .hero .flow, body:not(.nokey) .seo{display:none}
 body:not(.nokey) .hero h1 .mem{display:inline}
-body:not(.nokey) .hero{padding-top:12vh}
-body:not(.nokey) .hero h1{margin-bottom:22px}
+/* signed-in home: ChatGPT-style */
+body.home:not(.nokey) #thread{display:flex;flex-direction:column}
+body.home:not(.nokey) .home-only{flex:1;display:flex;flex-direction:column}
+body.home:not(.nokey) .hero{flex:1;display:flex;flex-direction:column;padding:0;width:100%;max-width:760px}
+body.home:not(.nokey) .hero h1{margin:auto 0;font-size:26px;padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+body.home:not(.nokey) .hero h1::before{content:"";width:52px;height:50px;background:url(/logo-mark.svg) center/contain no-repeat}
+body:not(.nokey) #heroSlot, body:not(.nokey) .hero .legal, body:not(.nokey) #watchDemo{display:none!important}
+body:not(.nokey) .ideas{display:flex;flex-direction:column;gap:0;margin:0 0 6px}
+body:not(.nokey) .idea{background:none;border:0;border-radius:10px;padding:11px 8px;font-size:15.5px;color:#c9ced8;display:flex;align-items:center;gap:14px}
+body:not(.nokey) .idea:hover{background:var(--panel)}
+body:not(.nokey) .idea small{display:none}
+body:not(.nokey) .idea::before{font-size:20px;flex:none;width:26px;text-align:center}
+body:not(.nokey) .idea[data-idea="0"]::before{content:"💬"}
+body:not(.nokey) .idea[data-idea="1"]::before{content:"⚖️"}
+body:not(.nokey) .idea[data-idea="2"]::before{content:"🔍"}
+body:not(.nokey) .idea[data-idea="3"]::before{content:"🗺️"}
+@media (max-width:600px){body:not(.nokey) .idea[data-idea="3"]{display:none}body.home:not(.nokey) footer .legal{display:none}body.home:not(.nokey) .hero h1{font-size:24px}}
 @media (max-width:800px){input,select,textarea{font-size:16px!important}}
 #pricing .soon{display:inline-block;font-size:12px;color:#0f1115;background:#e0b341;border-radius:999px;padding:1px 9px;font-weight:700;margin-left:4px;vertical-align:2px}
 .billtoggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;margin:6px 0 22px}
@@ -205,7 +220,7 @@ footer.site a{color:var(--muted);cursor:pointer}
 .composer:focus-within{border-color:#6b7590;box-shadow:0 6px 30px rgba(0,0,0,.35),0 0 0 3px rgba(120,140,190,.15)}
 .composer textarea{width:100%;background:none;border:0;padding:4px 0;min-height:28px;font-size:16px}
 .composer textarea::placeholder{color:#a3abba}
-body.home .composer textarea{min-height:84px;font-size:17px}
+body.home.nokey .composer textarea{min-height:84px;font-size:17px}
 .cbar{display:flex;align-items:center;gap:10px;margin-top:8px}
 .controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--muted);flex:1}
 .sendbtn{width:40px;height:40px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--text);color:var(--bg);border:0;flex:none}
@@ -231,7 +246,7 @@ body.home .composer textarea{min-height:84px;font-size:17px}
 .flow{display:none}
 .hero h1{font-size:25px;margin-bottom:8px}
 .hero .sub{font-size:15px;margin-bottom:16px}
-body.home .composer textarea{min-height:56px}
+body.home.nokey .composer textarea{min-height:56px}
 header{padding-left:12px;padding-right:12px;gap:6px}header .brand{font-size:15px;white-space:nowrap}header button{padding:5px 9px;font-size:13px;white-space:nowrap}.cbar{flex-wrap:wrap;gap:8px}.controls{order:-1;flex-basis:100%;gap:6px 10px}#micBtn{margin-left:auto}.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
 #chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;user-select:none;color:var(--muted);font-size:13px}
@@ -623,7 +638,7 @@ function render(forceScroll){
     tw.innerHTML = '';
     $('#flowN').textContent = state.rounds;
     $('#keyCta').hidden = !!settings.key;
-    $('#heroSlot').appendChild($('#composer'));
+    if (!settings.key) $('#heroSlot').appendChild($('#composer'));
     if (forceScroll) th.scrollTop = 0;
     return;
   }
