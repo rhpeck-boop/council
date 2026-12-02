@@ -638,6 +638,11 @@ function demoReply(name, stage, user){
   ), 600 + Math.random()*1200));
 }
 async function callModel(id, system, user, stage, parts){
+  const r = await callModelOnce(id, system, user, stage, parts);
+  if (r.error && r.retry) { await new Promise(res => setTimeout(res, 1500)); return callModelOnce(id, system, user, stage, parts); }
+  return r;
+}
+async function callModelOnce(id, system, user, stage, parts){
   const p = prov(id);
   if (DEMO()) return {text: await demoReply(p.name, stage, user)};
   try {
@@ -651,11 +656,14 @@ async function callModel(id, system, user, stage, parts){
       const msg = (j.error && (j.error.message || JSON.stringify(j.error))) || ('HTTP ' + r.status);
       if (r.status === 401) return {error:'OpenRouter rejected the key. Check it in Settings.'};
       if (r.status === 402) return {error:'This key is out of credit or has hit its spending limit. If someone gave you this key, ask them to top it up. If it is yours, add credit at openrouter.ai/credits.'};
-      return {error: `${p.name} (${modelFor(p, stage)}): ${msg}`};
+      return {error: `${p.name} (${modelFor(p, stage)}): ${msg}`, retry: r.status >= 500 || r.status === 429};
     }
     let c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
     if (Array.isArray(c)) c = c.map(x => x.text || '').join('');
-    if (!c || !String(c).trim()) return {error:`${p.name} returned an empty reply.`};
+    if (!c || !String(c).trim()) {
+      const fr = j.choices && j.choices[0] && (j.choices[0].finish_reason || j.choices[0].native_finish_reason);
+      return {error: fr === 'length' ? `${p.name} ran out of room before finishing` : `${p.name} returned an empty reply${fr ? ' (' + fr + ')' : ''}`, retry: true};
+    }
     const cost = j.usage && Number(j.usage.cost);
     if (cost > 0) costAcc += cost;
     return {text:String(c)};
@@ -948,14 +956,23 @@ async function ask(q, files){
       for (const m of active) if (rd.res[m.id].text) latest[m.id] = revised(rd.res[m.id].text);
     }
 
-    const chair = ready(state.chair) ? state.chair : mem[0].id;
+    let chair = ready(state.chair) ? state.chair : mem[0].id;
     if (!Object.keys(latest).length) {
       turn.final = {by:chair, err:'No AI answered. Check the errors above and your key in Settings.'};
     } else {
       turn.final = {by:chair, pending:true}; render();
       const answers = Object.entries(latest).map(([id,t]) => `### ${nameOf(id)}\n${t}`).join('\n\n');
       const active = mem.filter(m => latest[m.id]);
-      const r = await callModel(chair, CHAIR_SYSTEM, chairPrompt(question, answers, active.length > 1 ? R : 0), 'final', parts);
+      let r = await callModel(chair, CHAIR_SYSTEM, chairPrompt(question, answers, active.length > 1 ? R : 0), 'final', parts);
+      // if the chosen writer fails, let another member write the final answer instead of showing an error
+      for (const alt of active.map(m => m.id).filter(id => id !== chair)) {
+        if (!r.error) break;
+        const why = r.error;
+        turn.final = {by:alt, pending:true, note:`${nameOf(chair)} could not finish, so ${nameOf(alt)} is writing it…`}; render();
+        const r2 = await callModel(alt, CHAIR_SYSTEM, chairPrompt(question, answers, active.length > 1 ? R : 0), 'final', parts);
+        if (!r2.error) { chair = alt; r = r2; toast(`${nameOf(alt)} wrote the final answer because ${why.replace(/\.$/, '').toLowerCase()}.`, false); }
+        else r = r2;
+      }
       if (r.error) {
         turn.final = {by:chair, err:r.error};
       } else {
