@@ -903,8 +903,15 @@ async function ask(q, files){
   const ctx = contextText();
   const docs = files.filter(a => a.kind === 'text');
   const media = files.filter(a => a.kind === 'image' || a.kind === 'pdf');
-  let fullQ = q;
-  if (/\b(web ?site|landing ?page|web ?page|home ?page|site|mock-?up|html|link|storefront|store ?front)\b/i.test(q))
+  // very long pasted text (e.g. a whole old debate) gets trimmed: keep the start (the instruction) and the most recent part
+  const MAX_Q = 24000;
+  let qSend = q;
+  if (q.length > MAX_Q) {
+    qSend = q.slice(0, 3000) + '\n\n[…the middle of this very long message was left out to keep the debate fast and affordable…]\n\n' + q.slice(-(MAX_Q - 3000));
+    toast('That message was very long, so the council is reading the beginning and the most recent part.');
+  }
+  let fullQ = qSend;
+  if (/\b(web ?site|landing ?page|web ?page|home ?page|site|mock-?up|html|link|storefront|store ?front)\b/i.test(q.slice(0, 3000)))
     fullQ += '\n\n[APP NOTE, not from the user: if this asks for a website or page, the chair must deliver one complete, self-contained HTML file in a single ```html code block. The app turns it into a live preview and a real shareable link automatically, so do not say a link cannot be created and do not mention Netlify or other hosting. Uploaded photos cannot be placed inside the page yet: use tasteful CSS shapes or illustrations where photos would go.]';
   if (docs.length) {
     let room = MAX_TOTAL_TEXT;
@@ -1136,13 +1143,15 @@ function transcriptText(full){
     out.push(`QUESTION${state.turns.length > 1 ? ' ' + (i + 1) : ''}: ${t.q}`);
     if (t.files && t.files.length) out.push(`(Attached: ${t.files.join(', ')})`);
     out.push('');
+    if (t.final && t.final.err) out.push(`COUNCIL ANSWER: not finished (${t.final.err})`, '');
+    else if (t.final && t.final.pending) out.push('COUNCIL ANSWER: still being written…', '');
     if (t.final && t.final.text) {
       const agree = t.final.total ? (t.final.agree === t.final.total ? `All ${t.final.total} agree` : `${t.final.agree} of ${t.final.total} agree`) : '';
       out.push(`COUNCIL ANSWER (written by ${nameOf(t.final.by)}${agree ? ', ' + agree : ''}):`, plainMd(t.final.text), '');
     }
     if (full) for (const r of t.rounds) {
       out.push(`--- ${r.label} ---`);
-      for (const id in r.res) if (r.res[id].text) out.push(`[${nameOf(id)}]`, plainMd(r.res[id].text), '');
+      for (const id in r.res) { if (r.res[id].text) out.push(`[${nameOf(id)}]`, plainMd(r.res[id].text), ''); else if (r.res[id].err) out.push(`[${nameOf(id)}] (did not answer: ${r.res[id].err})`, ''); else if (r.res[id].pending) out.push(`[${nameOf(id)}] (still thinking…)`, ''); }
     }
     out.push('');
   });
