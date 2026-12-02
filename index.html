@@ -66,6 +66,9 @@ footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:line
 footer .wrap{max-width:860px}
 body.home.nokey footer{display:none}
 #cOpts{display:none}
+#shareBtn,#newBtn{display:inline-flex;align-items:center;gap:6px}
+body.home #shareBtn, body.nokey #shareBtn{display:none}
+@media (max-width:600px){#shareBtn,#newBtn{padding:6px 8px!important}#shareBtn .setlbl,#newBtn .setlbl{display:none}}
 /* compact one-row composer during a debate */
 body:not(.home) .composer{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;padding:6px 6px 6px 8px;border-radius:26px}
 body:not(.home) .composer .cbar{display:contents}
@@ -292,7 +295,7 @@ header .brand{cursor:pointer}
 </style></head>
 <body class="home nokey">
 <header><button id="menuBtn" class="menubtn" type="button" aria-label="Your debates" title="Your debates"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="brand" href="/"><img src="/logo-mark.svg" width="27" height="26" alt="" class="logo">Ask Your Council</a><span id="demoTag"></span><span class="sp"></span>
-<button id="hdrCta" class="primary hdrcta" type="button" data-join="1">Get started</button><button id="newBtn">New debate</button><button id="setBtn" aria-label="Settings" title="Settings"><svg class="gear" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="setlbl">Settings</span></button></header>
+<button id="hdrCta" class="primary hdrcta" type="button" data-join="1">Get started</button><button id="shareBtn" type="button" aria-label="Share this debate" title="Share this debate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="setlbl">Share</span></button><button id="newBtn" aria-label="New debate" title="New debate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="setlbl">New debate</span></button><button id="setBtn" aria-label="Settings" title="Settings"><svg class="gear" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="setlbl">Settings</span></button></header>
 <div id="app">
 <aside id="sidebar" aria-label="Your debates">
   <button id="sbNew" class="sbnew" type="button">＋ New debate</button>
@@ -1029,6 +1032,41 @@ function newChat(){
   if (!touch) $('#input').focus();
 }
 $('#newBtn').onclick = newChat;
+
+// ---------- share a debate ----------
+const plainMd = s => String(s || '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/```[^\n]*\n?/g, '').trim();
+function transcriptText(full){
+  const out = ['ASK YOUR COUNCIL DEBATE', 'askyourcouncil.com', ''];
+  state.turns.forEach((t, i) => {
+    out.push(`QUESTION${state.turns.length > 1 ? ' ' + (i + 1) : ''}: ${t.q}`);
+    if (t.files && t.files.length) out.push(`(Attached: ${t.files.join(', ')})`);
+    out.push('');
+    if (t.final && t.final.text) {
+      const agree = t.final.total ? (t.final.agree === t.final.total ? `All ${t.final.total} agree` : `${t.final.agree} of ${t.final.total} agree`) : '';
+      out.push(`COUNCIL ANSWER (written by ${nameOf(t.final.by)}${agree ? ', ' + agree : ''}):`, plainMd(t.final.text), '');
+    }
+    if (full) for (const r of t.rounds) {
+      out.push(`--- ${r.label} ---`);
+      for (const id in r.res) if (r.res[id].text) out.push(`[${nameOf(id)}]`, plainMd(r.res[id].text), '');
+    }
+    out.push('');
+  });
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+async function copyPlain(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch(e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch(x) {} ta.remove(); return ok; }
+}
+$('#shareBtn').onclick = async () => {
+  if (!state.turns.length) return;
+  const text = transcriptText(true);
+  const title = 'Ask Your Council: ' + state.turns[0].q.slice(0, 60);
+  if (navigator.share && touch) {
+    try { await navigator.share({title, text}); return; }
+    catch(e) { if (e && e.name === 'AbortError') return; }
+  }
+  toast(await copyPlain(text) ? 'Whole debate copied. Paste it anywhere.' : 'Could not copy. Try the Save button instead.', false);
+};
 
 // ---------- pricing + join ----------
 function openJoin(plan){
