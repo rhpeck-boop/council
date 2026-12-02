@@ -598,6 +598,8 @@ const isPage = b => /^(html?)$/.test(b.lang) || (!b.lang && /<(!doctype html|htm
 function keepSite(html){ let h = 0; for (let i = 0; i < html.length; i++) h = (h * 31 + html.charCodeAt(i)) | 0; const k = 's' + (h >>> 0).toString(36) + html.length; SITES.set(k, html); return k; }
 function md(src){
   const blocks = [];
+  src = String(src||'');
+  if (!/```/.test(src)) src = src.replace(/(<!doctype html[\s\S]*?<\/html>|<html[\s>][\s\S]*?<\/html>)/i, m => '\n```html\n' + m + '\n```\n');
   src = String(src||'').replace(/```([^\n]*)\n?([\s\S]*?)```/g, (m, lang, c) => { blocks.push({lang: lang.trim().toLowerCase(), c}); return '\u0000' + (blocks.length-1) + '\u0000'; });
   // an unfinished html block (still streaming or cut off) still counts as a page
   src = src.replace(/```html\s*\n([\s\S]*)$/i, (m, c) => { blocks.push({lang:'html', c}); return '\u0000' + (blocks.length-1) + '\u0000'; });
@@ -780,9 +782,9 @@ function memberSystem(m, roster){
   return `You are ${m.name}, one of the advisors on an AI council (members: ${roster}). The user asks one question; every member answers independently, then members read each other's answers, debate, and converge on the best answer.
 Be direct, specific and practical. Keep it tight: under about 250 words unless the task truly needs more (for example, a full draft the user asked for).
 When you disagree with another member, say so plainly and why. When another member is right, concede and adopt their point. Don't flatter each other.
-This app can turn a complete single-file HTML page into a live preview and a shareable link. If the user asks for a website, landing page, web page or page design, never say you can't build or host it. During the debate, argue the design itself (audience, sections, headline and copy, layout, colors, call to action) in words, not code; the chair writes the final page.`;
+WEBSITES: This app (Ask Your Council) hosts pages itself. When the final answer contains a complete HTML page in a \`\`\`html code block, the app shows the user "Preview" and "Get shareable link" buttons and creates a real link anyone can open. So when the user asks for a website, landing page, mockup or a link to one, the answer is yes: never say you can't host it or create a link, and never send them to Netlify, GitHub Pages or any other host. If you said otherwise earlier in this conversation, that was wrong; correct it. During the debate, argue the design (audience, sections, headline and copy, layout, colors, call to action) in words, not code; the chair writes the final page.`;
 }
-const CHAIR_SYSTEM = `You chair an AI council. You receive the user's question and each member's final position after debate. Produce the single best answer the user should act on, written as a short decision memo, not a summary of who said what. Use the strongest reasoning from any member and drop anything that was refuted. Be decisive and concise. If background about the user is provided, tailor the answer to it.`;
+const CHAIR_SYSTEM = `You chair an AI council. You receive the user's question and each member's final position after debate. Produce the single best answer the user should act on, written as a short decision memo, not a summary of who said what. Use the strongest reasoning from any member and drop anything that was refuted. Be decisive and concise. If background about the user is provided, tailor the answer to it. This app hosts web pages: a complete HTML page in a \`\`\`html code block becomes a live preview and shareable link for the user, so never say you can't host a site or create a link, and never send the user to Netlify or another host.`;
 function debatePrompt(question, m, latest){
   const others = Object.entries(latest).filter(([id]) => id !== m.id).map(([id,t]) => `### ${nameOf(id)}\n${t}`).join('\n\n');
   return `QUESTION:\n${question}\n\n---\nYOUR CURRENT ANSWER:\n${latest[m.id]}\n\n---\nTHE OTHER MEMBERS' CURRENT ANSWERS:\n\n${others}\n\n---\nReview the other answers critically.
@@ -902,6 +904,8 @@ async function ask(q, files){
   const docs = files.filter(a => a.kind === 'text');
   const media = files.filter(a => a.kind === 'image' || a.kind === 'pdf');
   let fullQ = q;
+  if (/\b(web ?site|landing ?page|web ?page|home ?page|site|mock-?up|html|link|storefront|store ?front)\b/i.test(q))
+    fullQ += '\n\n[APP NOTE, not from the user: if this asks for a website or page, the chair must deliver one complete, self-contained HTML file in a single ```html code block. The app turns it into a live preview and a real shareable link automatically, so do not say a link cannot be created and do not mention Netlify or other hosting. Uploaded photos cannot be placed inside the page yet: use tasteful CSS shapes or illustrations where photos would go.]';
   if (docs.length) {
     let room = MAX_TOTAL_TEXT;
     const blocks = docs.map(a => { const t = a.text.length > room ? a.text.slice(0, Math.max(0, room)) + '\n[…cut off: the attachments together were too long to send in full]' : a.text; room -= t.length; return `### File: ${a.name}\n${t}`; });
