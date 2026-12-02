@@ -66,25 +66,25 @@ footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:line
 footer .wrap{max-width:860px}
 body.home.nokey footer{display:none}
 .hero h1 .mem{display:none}
-body:not(.nokey) .hero h1 .mkt, body:not(.nokey) .hero .sub, body:not(.nokey) .hero .flow, body:not(.nokey) .seo{display:none}
-body:not(.nokey) .hero h1 .mem{display:inline}
+body.member .hero h1 .mkt, body.member .hero .sub, body.member .hero .flow, body.member .seo{display:none}
+body.member .hero h1 .mem{display:inline}
 /* signed-in home: ChatGPT-style */
-body.home:not(.nokey) #thread{display:flex;flex-direction:column}
-body.home:not(.nokey) .home-only{flex:1;display:flex;flex-direction:column}
-body.home:not(.nokey) .hero{flex:1;display:flex;flex-direction:column;padding:0;width:100%;max-width:760px}
-body.home:not(.nokey) .hero h1{margin:auto 0;font-size:26px;padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
-body.home:not(.nokey) .hero h1::before{content:"";width:52px;height:50px;background:url(/logo-mark.svg) center/contain no-repeat}
-body:not(.nokey) #heroSlot, body:not(.nokey) .hero .legal, body:not(.nokey) #watchDemo{display:none!important}
-body:not(.nokey) .ideas{display:flex;flex-direction:column;gap:0;margin:0 0 6px}
-body:not(.nokey) .idea{background:none;border:0;border-radius:10px;padding:11px 8px;font-size:15.5px;color:#c9ced8;display:flex;align-items:center;gap:14px}
-body:not(.nokey) .idea:hover{background:var(--panel)}
-body:not(.nokey) .idea small{display:none}
-body:not(.nokey) .idea::before{font-size:20px;flex:none;width:26px;text-align:center}
-body:not(.nokey) .idea[data-idea="0"]::before{content:"💬"}
-body:not(.nokey) .idea[data-idea="1"]::before{content:"⚖️"}
-body:not(.nokey) .idea[data-idea="2"]::before{content:"🔍"}
-body:not(.nokey) .idea[data-idea="3"]::before{content:"🗺️"}
-@media (max-width:600px){body:not(.nokey) .idea[data-idea="3"]{display:none}body.home:not(.nokey) footer .legal{display:none}body.home:not(.nokey) .hero h1{font-size:24px}}
+body.home.member #thread{display:flex;flex-direction:column}
+body.home.member .home-only{flex:1;display:flex;flex-direction:column}
+body.home.member .hero{flex:1;display:flex;flex-direction:column;padding:0;width:100%;max-width:760px}
+body.home.member .hero h1{margin:auto 0;font-size:26px;padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+body.home.member .hero h1::before{content:"";width:52px;height:50px;background:url(/logo-mark.svg) center/contain no-repeat}
+body.member #heroSlot, body.member .hero .legal, body.member #watchDemo{display:none!important}
+body.member .ideas{display:flex;flex-direction:column;gap:0;margin:0 0 6px}
+body.member .idea{background:none;border:0;border-radius:10px;padding:11px 8px;font-size:15.5px;color:#c9ced8;display:flex;align-items:center;gap:14px}
+body.member .idea:hover{background:var(--panel)}
+body.member .idea small{display:none}
+body.member .idea::before{font-size:20px;flex:none;width:26px;text-align:center}
+body.member .idea[data-idea="0"]::before{content:"💬"}
+body.member .idea[data-idea="1"]::before{content:"⚖️"}
+body.member .idea[data-idea="2"]::before{content:"🔍"}
+body.member .idea[data-idea="3"]::before{content:"🗺️"}
+@media (max-width:600px){body.member .idea[data-idea="3"]{display:none}body.home.member footer .legal{display:none}body.home.member .hero h1{font-size:24px}}
 @media (max-width:800px){input,select,textarea{font-size:16px!important}}
 #pricing .soon{display:inline-block;font-size:12px;color:#0f1115;background:#e0b341;border-radius:999px;padding:1px 9px;font-weight:700;margin-left:4px;vertical-align:2px}
 .billtoggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;margin:6px 0 22px}
@@ -276,7 +276,7 @@ header .brand{cursor:pointer}
 .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:6px}.chk input{width:auto}
 .note{font-size:12px;color:var(--muted);margin-top:4px}
 </style></head>
-<body class="home">
+<body class="home nokey">
 <header><button id="menuBtn" class="menubtn" type="button" aria-label="Your debates" title="Your debates"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="brand" href="/"><img src="/logo-mark.svg" width="27" height="26" alt="" class="logo">Ask Your Council</a><span id="demoTag"></span><span class="sp"></span>
 <button id="hdrCta" class="primary hdrcta" type="button" data-join="1">Get started</button><button id="newBtn">New debate</button><button id="setBtn" aria-label="Settings" title="Settings"><svg class="gear" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="setlbl">Settings</span></button></header>
 <div id="app">
@@ -602,6 +602,7 @@ async function callModel(id, system, user, stage, parts){
 // ---------- UI ----------
 function renderControls(){
   document.body.classList.toggle('nokey', !settings.key);
+  document.body.classList.toggle('member', !!settings.key);
   $('#demoTag').innerHTML = DEMO() ? '<span class="tag">DEMO</span>' : '';
   setTimeout(() => { $('#optsBtn').textContent = `${state.rounds} round${state.rounds==1?'':'s'} · ${ready(state.chair) ? nameOf(state.chair) : '-'} ▾`; });
   $('#chips').innerHTML = PROV().map(p => {
