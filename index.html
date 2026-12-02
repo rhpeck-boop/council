@@ -446,7 +446,7 @@ header .brand{cursor:pointer}
   <label for="profileIn" style="margin-top:16px">About you &amp; your business <span class="muted">(optional)</span></label>
   <textarea id="profileIn" rows="4" maxlength="2000" placeholder="e.g. I'm an independent consultant who helps small service businesses with pricing. Clients are 5–50 employees. I prefer direct, practical advice."></textarea>
   <div class="note">The council reads this with every question so answers fit your situation. Saved only in this browser.</div>
-  <details class="adv" id="costBox"><summary>Cost tracker: what your debates cost</summary><div id="costReport"></div>
+  <details class="adv" id="costBox" hidden><summary>Cost tracker: what your debates cost</summary><div id="costReport"></div>
   <button type="button" class="mini" id="costReset" style="margin-top:8px">Reset tracker</button></details>
   <details class="adv"><summary>Advanced: choose AI models, replay saved debates</summary><div id="provFields"></div>
   <div class="prov"><h3 style="color:var(--text)">Replay a saved debate</h3><div class="note">Open a debate you saved with the Save button to watch it play back.</div>
@@ -494,6 +494,8 @@ const DEFAULT_PROV = [
   {id:'gemini', name:'Gemini', model:'',                          std:''},
 ];
 let busy = false, costAcc = 0;
+// Owner-only tools (cost tracker): open askyourcouncil.com/?owner=1 once on your own device; ?owner=0 turns it off.
+(() => { try { const o = new URLSearchParams(location.search).get('owner'); if (o === '1' || o === '0') { localStorage.setItem('council.owner', o); history.replaceState(null, '', location.pathname + location.hash); } } catch(e) {} })();
 
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
 let settings = (() => { try { return JSON.parse(store('council.settings') || 'null'); } catch(e) { return null; } })() || {key:'', models:{}};
@@ -1401,6 +1403,7 @@ function openSettings(){
   $('#keyIn').placeholder = settings.key ? 'paste a new key to replace it' : 'paste your access key';
   $('#keyStatus').innerHTML = keyLabel();
   $('#profileIn').value = settings.profile || '';
+  $('#costBox').hidden = store('council.owner') !== '1';
   $('#costReport').innerHTML = costReport();
   $('#provFields').innerHTML = PROV().map(p => `<div class="prov" style="--c:${COLORS[p.id]}">
     <h3>${esc(p.name)}</h3>
