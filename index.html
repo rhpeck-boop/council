@@ -486,7 +486,7 @@ async function callModel(id, system, user, stage, parts){
     if (!r.ok || j.error) {
       const msg = (j.error && (j.error.message || JSON.stringify(j.error))) || ('HTTP ' + r.status);
       if (r.status === 401) return {error:'OpenRouter rejected the key. Check it in Settings.'};
-      if (r.status === 402) return {error:'Out of OpenRouter credits. Top up at openrouter.ai/credits.'};
+      if (r.status === 402) return {error:'This key is out of credit or has hit its spending limit. If someone gave you this key, ask them to top it up. If it is yours, add credit at openrouter.ai/credits.'};
       return {error: `${p.name} (${p.model}): ${msg}`};
     }
     let c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
@@ -1032,8 +1032,12 @@ async function checkKey(k){
     if (!r.ok) return {ok:true, msg:'Key saved. (Could not double-check it right now.)'};
     let left = '';
     try {
-      const c = await fetch('https://openrouter.ai/api/v1/credits', {headers:{'Authorization':'Bearer ' + k}});
-      if (c.ok) { const d = (await c.json()).data; if (d && d.total_credits != null) left = ` You have $${(d.total_credits - d.total_usage).toFixed(2)} in credit.`; }
+      const kd = (await r.json()).data || {};
+      if (kd.limit != null && kd.limit_remaining != null) left = ` $${Number(kd.limit_remaining).toFixed(2)} left on this key.`;
+      else {
+        const c = await fetch('https://openrouter.ai/api/v1/credits', {headers:{'Authorization':'Bearer ' + k}});
+        if (c.ok) { const d = (await c.json()).data; if (d && d.total_credits != null) left = ` You have $${(d.total_credits - d.total_usage).toFixed(2)} in credit.`; }
+      }
     } catch(e) {}
     return {ok:true, msg:'✓ Key works.' + left + ' Type your question below.'};
   } catch(e) { return {ok:true, msg:'Key saved. (Could not reach OpenRouter to check it.)'}; }
