@@ -126,6 +126,14 @@ body.member .idea[data-idea="3"]::before{content:"🗺️"}
 #join.show{display:flex}
 #shareDlg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:57;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top)) 14px 20px}
 #shareDlg.show{display:flex}
+.sitecard{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)}
+.sc-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px} .sc-h .muted{font-size:13px}
+.sc-b{display:flex;gap:8px;flex-wrap:wrap} .sc-b button{padding:8px 12px}
+#sitePrev{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column}
+#sitePrev.show{display:flex}
+.sp-bar{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sp-t{flex:1;text-align:center;color:var(--muted);font-size:13px}
+#spFrame{flex:1;width:100%;border:0;background:#fff}
 .ctab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px} .ctab td{padding:6px 0;border-bottom:1px solid var(--line)} .ctab td:last-child{text-align:right;color:var(--text)}
 .cnote{font-size:13.5px;margin:10px 0 0;color:#c9ced8}
 #shareDlg .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(440px,100%);text-align:center;color:#c9ced8;font-size:14px}
@@ -454,6 +462,10 @@ header .brand{cursor:pointer}
   <div class="dlgbtns"><button id="cancelSet" type="button">Cancel</button><button class="primary" id="saveSet" type="button">Save</button></div>
 </div></div>
 <div id="toast"></div>
+<div id="sitePrev" role="dialog" aria-modal="true" aria-label="Website preview">
+  <div class="sp-bar"><button type="button" class="mini" id="spClose">✕ Close</button><span class="sp-t">Preview</span><button type="button" class="primary mini" id="spLink">Get shareable link</button></div>
+  <iframe id="spFrame" title="Website preview" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+</div>
 <div id="shareDlg" role="dialog" aria-modal="true" aria-label="Share this debate"><div class="box">
   <h2>Share this debate</h2>
   <img id="shareImg" alt="Preview of the share image">
@@ -581,9 +593,14 @@ function save(){
 function saveSettings(){ store('council.settings', JSON.stringify(settings)); }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
+const SITES = new Map();
+const isPage = b => /^(html?)$/.test(b.lang) || (!b.lang && /<(!doctype html|html|body)[\s>]/i.test(b.c));
+function keepSite(html){ let h = 0; for (let i = 0; i < html.length; i++) h = (h * 31 + html.charCodeAt(i)) | 0; const k = 's' + (h >>> 0).toString(36) + html.length; SITES.set(k, html); return k; }
 function md(src){
   const blocks = [];
-  src = String(src||'').replace(/```[^\n]*\n?([\s\S]*?)```/g, (m, c) => { blocks.push(c); return '\u0000' + (blocks.length-1) + '\u0000'; });
+  src = String(src||'').replace(/```([^\n]*)\n?([\s\S]*?)```/g, (m, lang, c) => { blocks.push({lang: lang.trim().toLowerCase(), c}); return '\u0000' + (blocks.length-1) + '\u0000'; });
+  // an unfinished html block (still streaming or cut off) still counts as a page
+  src = src.replace(/```html\s*\n([\s\S]*)$/i, (m, c) => { blocks.push({lang:'html', c}); return '\u0000' + (blocks.length-1) + '\u0000'; });
   let h = esc(src)
     .replace(/`([^`\n]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
@@ -602,7 +619,11 @@ function md(src){
     if (line.trim()) out.push('<p>'+line+'</p>');
   }
   if (list) out.push('</'+list+'>');
-  return out.join('').replace(/\u0000(\d+)\u0000/g, (m, i) => '<pre><code>'+esc(blocks[+i])+'</code></pre>');
+  return out.join('').replace(/\u0000(\d+)\u0000/g, (m, i) => {
+    const b = blocks[+i];
+    if (isPage(b)) { const k = keepSite(b.c); return `<div class="sitecard"><div class="sc-h">🌐 <b>Website ready</b><span class="muted">Built by the council</span></div><div class="sc-b"><button class="primary mini" data-site="${k}" data-sact="view">Preview</button><button class="mini" data-site="${k}" data-sact="link">Get shareable link</button><button class="mini" data-site="${k}" data-sact="copy">Copy code</button></div></div>`; }
+    return '<pre><code>'+esc(b.c)+'</code></pre>';
+  });
 }
 
 // ---------- calling the AIs (via OpenRouter, straight from the phone) ----------
@@ -758,7 +779,8 @@ $('#thread').addEventListener('click', async e => {
 function memberSystem(m, roster){
   return `You are ${m.name}, one of the advisors on an AI council (members: ${roster}). The user asks one question; every member answers independently, then members read each other's answers, debate, and converge on the best answer.
 Be direct, specific and practical. Keep it tight: under about 250 words unless the task truly needs more (for example, a full draft the user asked for).
-When you disagree with another member, say so plainly and why. When another member is right, concede and adopt their point. Don't flatter each other.`;
+When you disagree with another member, say so plainly and why. When another member is right, concede and adopt their point. Don't flatter each other.
+This app can turn a complete single-file HTML page into a live preview and a shareable link. If the user asks for a website, landing page, web page or page design, never say you can't build or host it. During the debate, argue the design itself (audience, sections, headline and copy, layout, colors, call to action) in words, not code; the chair writes the final page.`;
 }
 const CHAIR_SYSTEM = `You chair an AI council. You receive the user's question and each member's final position after debate. Produce the single best answer the user should act on, written as a short decision memo, not a summary of who said what. Use the strongest reasoning from any member and drop anything that was refuted. Be decisive and concise. If background about the user is provided, tailor the answer to it.`;
 function debatePrompt(question, m, latest){
@@ -773,6 +795,7 @@ function chairPrompt(question, answers, R){
 **Verdict:** the bottom line in one or two sentences: what the user should do or believe.
 
 **Draft** or **Why** — if the user asked for a draft, reply, plan or other deliverable, put the full, ready-to-use version under **Draft**. Otherwise give the key reasoning in 2–5 short bullets under **Why**.
+If the user asked for a website, landing page, web page or page design (or changes to one from earlier in this conversation), the **Draft** must be ONE complete, self-contained HTML file in a single \`\`\`html code block. The app turns it into a live preview and shareable link, so never say you can't build or host it. Requirements: inline CSS (and a little inline JS only if truly needed); looks polished and modern on an iPhone first, then desktop; real, specific copy (no lorem ipsum); no external images (use CSS gradients, shapes, emoji or inline SVG); no external scripts; Google Fonts are fine. Keep the other memo sections short when you write a page.
 
 **Where they disagreed:** 1–3 bullets naming which member held which view and how it was settled. If there was no real disagreement, write "No real disagreement."
 
@@ -786,7 +809,7 @@ function signoffPrompt(question, draft, isRevision){
 - OBJECT only for something substantive: a factual error, a missing point that would change the decision, or advice you think is wrong. Then say exactly what to change, in under 80 words.`;
 }
 function revisePrompt(question, draft, objections){
-  return `QUESTION:\n${question}\n\n---\nYOUR DRAFT FINAL ANSWER:\n\n${draft}\n\n---\nOBJECTIONS FROM COUNCIL MEMBERS:\n\n${objections.map(o => `### ${nameOf(o.id)}\n${o.text}`).join('\n\n')}\n\n---\nRevise the answer to fix every valid objection. If you think an objection is wrong, keep your position and add a bullet under **Where they disagreed** naming who disagrees and why. Keep the same format and return only the revised answer.`;
+  return `QUESTION:\n${question}\n\n---\nYOUR DRAFT FINAL ANSWER:\n\n${draft}\n\n---\nOBJECTIONS FROM COUNCIL MEMBERS:\n\n${objections.map(o => `### ${nameOf(o.id)}\n${o.text}`).join('\n\n')}\n\n---\nRevise the answer to fix every valid objection. If you think an objection is wrong, keep your position and add a bullet under **Where they disagreed** naming who disagrees and why. Keep the same format and return only the revised answer. If the answer contains an HTML page, return the complete revised file, not just the changes.`;
 }
 const isAgree = t => /^[\s*_#>"'`-]*agree\b/i.test(t || '');
 function revised(t){
@@ -797,7 +820,9 @@ function contextText(){
   const prior = state.turns.filter(t => t.final && t.final.text).slice(-5);
   if (!prior.length) return '';
   const cut = s => s.length > 1800 ? s.slice(0, 1800) + '…' : s;
-  return 'EARLIER IN THIS CONVERSATION:\n\n' + prior.map(t => `User asked: ${t.q}${t.files && t.files.length ? ` (with attached files: ${t.files.join(', ')})` : ''}\nCouncil's final answer: ${cut(t.final.text)}`).join('\n\n');
+  let lastPage = -1; prior.forEach((t, i) => { if (/```html/i.test(t.final.text)) lastPage = i; });
+  const keep = (t, i) => i === lastPage ? (t.final.text.length > 60000 ? t.final.text.slice(0, 60000) : t.final.text) : cut(t.final.text);
+  return 'EARLIER IN THIS CONVERSATION:\n\n' + prior.map((t, i) => `User asked: ${t.q}${t.files && t.files.length ? ` (with attached files: ${t.files.join(', ')})` : ''}\nCouncil's final answer: ${keep(t, i)}`).join('\n\n');
 }
 
 // ---------- the debate ----------
@@ -1232,6 +1257,40 @@ $('#shareImgBtn').onclick = async () => {
   toast(await copyPlain(text) ? 'Image downloaded and caption copied. Paste the caption into your post.' : 'Image downloaded.', false);
 };
 $('#shareTxtBtn').onclick = () => { $('#shareDlg').classList.remove('show'); shareFullText(); };
+// ---------- websites the council builds: preview + link ----------
+let curSite = null;
+function sitePrepared(html){
+  // links open in a new tab instead of inside the preview
+  return /<base\s/i.test(html) ? html : html.replace(/<head([^>]*)>/i, '<head$1><base target="_blank">') || html;
+}
+async function siteLink(html){
+  const bytes = new TextEncoder().encode(html);
+  const cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  const buf = new Uint8Array(await new Response(cs).arrayBuffer());
+  let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+  return location.origin + '/view/#v1.' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function shareSite(html){
+  let url;
+  try { url = await siteLink(html); } catch(e) { toast('This browser cannot make links. Update iOS or try Chrome.', false); return; }
+  if (navigator.share && touch) {
+    try { await navigator.share({title: 'Website draft from Ask Your Council', url}); return; }
+    catch(e) { if (e && e.name === 'AbortError') return; }
+  }
+  toast(await copyPlain(url) ? 'Link copied. Paste it anywhere: anyone can open it.' : 'Could not copy the link.', false);
+}
+function openSite(html){
+  curSite = html; $('#spFrame').srcdoc = sitePrepared(html); $('#sitePrev').classList.add('show');
+}
+$('#spClose').onclick = () => { $('#sitePrev').classList.remove('show'); $('#spFrame').srcdoc = ''; };
+$('#spLink').onclick = () => curSite && shareSite(curSite);
+$('#thread').addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-site]'); if (!b) return;
+  const html = SITES.get(b.dataset.site); if (!html) return;
+  if (b.dataset.sact === 'view') openSite(html);
+  else if (b.dataset.sact === 'link') shareSite(html);
+  else toast(await copyPlain(html) ? 'Website code copied.' : 'Could not copy.', false);
+});
 $('#shareClose').onclick = () => $('#shareDlg').classList.remove('show');
 $('#shareDlg').addEventListener('click', e => { if (e.target.id === 'shareDlg') $('#shareDlg').classList.remove('show'); });
 
