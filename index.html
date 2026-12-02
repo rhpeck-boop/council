@@ -65,6 +65,29 @@ button.mini{font-size:12px;padding:2px 8px}
 footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
 footer .wrap{max-width:860px}
 body.home footer{display:none}
+#app{flex:1;display:flex;min-height:0}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+#sidebar{width:270px;flex:none;border-right:1px solid var(--line);background:#0c0e12;display:flex;flex-direction:column;padding:12px 10px;gap:8px;min-height:0}
+body:not(.haschats) #sidebar, body.sbhidden #sidebar{display:none}
+.menubtn{display:none;background:none!important;border:0!important;padding:4px 6px!important;color:var(--text)}
+body.haschats .menubtn{display:inline-flex}
+.sbnew{width:100%;text-align:left;font-weight:650;padding:9px 12px;border-radius:10px}
+#sbSearch{width:100%;font:inherit;font-size:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;outline:none}
+#sbList{overflow-y:auto;flex:1;min-height:0;margin:0 -4px;padding:0 4px}
+.sbgroup{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:14px 8px 4px}
+.sbitem{display:flex;align-items:center;gap:2px;border-radius:8px;padding:7px 6px 7px 10px;cursor:pointer;color:#c9ced8;font-size:14px}
+.sbitem:hover{background:var(--panel)} .sbitem.active{background:var(--panel2);color:var(--text)}
+.sbitem .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbitem .a{display:none;background:none;border:0;padding:2px 5px;color:var(--muted);font-size:13px;line-height:1}
+.sbitem:hover .a,.sbitem.active .a{display:inline}
+.sbempty{color:var(--muted);font-size:13px;padding:12px 8px}
+#sbBack{display:none}
+@media (max-width:800px){
+#sidebar{position:fixed;top:0;bottom:0;left:0;z-index:45;width:84vw;max-width:320px;transform:translateX(-105%);transition:transform .2s ease;display:flex!important;padding-top:calc(14px + env(safe-area-inset-top))}
+body.sbopen #sidebar{transform:none;box-shadow:0 0 40px rgba(0,0,0,.6)}
+body.sbopen #sbBack{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:44}
+.sbitem .a{display:inline}
+}
 .optsbtn{display:none}
 .opts{display:contents}
 body.nokey .controls{display:none}
@@ -192,8 +215,16 @@ header .brand{cursor:pointer}
 .note{font-size:12px;color:var(--muted);margin-top:4px}
 </style></head>
 <body class="home">
-<header><a class="brand" href="/">Ask Your Council</a><span id="demoTag"></span><span class="sp"></span>
-<button id="newBtn">New chat</button><button id="setBtn">Settings</button></header>
+<header><button id="menuBtn" class="menubtn" type="button" aria-label="Your debates" title="Your debates"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="brand" href="/">Ask Your Council</a><span id="demoTag"></span><span class="sp"></span>
+<button id="newBtn">New debate</button><button id="setBtn">Settings</button></header>
+<div id="app">
+<aside id="sidebar" aria-label="Your debates">
+  <button id="sbNew" class="sbnew" type="button">＋ New debate</button>
+  <input id="sbSearch" type="search" placeholder="Search your debates" autocomplete="off">
+  <nav id="sbList"></nav>
+</aside>
+<div id="sbBack"></div>
+<div id="main">
 <div id="thread">
 <div class="home-only">
 <section class="hero" id="hero">
@@ -289,6 +320,7 @@ header .brand{cursor:pointer}
   </div>
   <div class="legal">Ask Your Council uses AI and can make mistakes. Check important info. <a data-info="1">How your data is handled</a></div>
 </div></footer>
+</div></div>
 
 <div id="overlay"><div id="panel">
   <h2>Settings</h2>
@@ -332,6 +364,38 @@ let busy = false;
 
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
 let settings = (() => { try { return JSON.parse(store('council.settings') || 'null'); } catch(e) { return null; } })() || {key:'', models:{}};
+// ---------- saved debates (browser storage) ----------
+const CHAT_INDEX = 'council.chats';
+let chatIndex = (() => { try { return JSON.parse(store(CHAT_INDEX) || '[]') || []; } catch(e) { return []; } })();
+let lastSig = '';
+function saveIndex(){ store(CHAT_INDEX, JSON.stringify(chatIndex)); }
+const idb = (() => {
+  let dbp = null;
+  function open(){
+    if (!dbp) dbp = new Promise((res, rej) => {
+      try { const r = indexedDB.open('askyourcouncil', 1); r.onupgradeneeded = () => r.result.createObjectStore('chats', {keyPath:'id'}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }
+      catch(e) { rej(e); }
+    });
+    return dbp;
+  }
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction('chats', mode); const req = fn(t.objectStore('chats'));
+    t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error);
+  }));
+  return {
+    get: id => tx('readonly', s => s.get(id)).catch(() => { try { return JSON.parse(localStorage.getItem('council.chat.' + id)); } catch(e) { return null; } }),
+    put: obj => tx('readwrite', s => s.put(obj)).catch(() => { try { localStorage.setItem('council.chat.' + obj.id, JSON.stringify(obj)); } catch(e) { toast('Storage is full. Delete some old debates.', true); } }),
+    del: id => tx('readwrite', s => s.delete(id)).catch(() => { try { localStorage.removeItem('council.chat.' + id); } catch(e) {} }),
+  };
+})();
+const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function sanitize(turns){
+  for (const t of turns) {
+    for (const r of t.rounds || []) for (const id in r.res) if (r.res[id].pending) r.res[id] = {err:'Interrupted (the page was closed)'};
+    if (t.final && t.final.pending) t.final = {by:t.final.by, err:'Interrupted (the page was closed)'};
+  }
+  return turns;
+}
 let state = loadState();
 const PROV = () => DEFAULT_PROV.map(p => ({...p, model: (settings.models[p.id] ?? p.model) || ''}));
 const prov = id => PROV().find(p => p.id === id);
@@ -343,15 +407,36 @@ const members = () => PROV().filter(p => ready(p.id) && state.enabled.includes(p
 function loadState(){
   let s = null;
   try { s = JSON.parse(store('council.state') || 'null'); } catch(e) {}
-  s = s || {turns:[], enabled:['claude','gpt','grok'], rounds:3, chair:'claude'};
-  for (const t of s.turns) {
-    for (const r of t.rounds) for (const id in r.res) if (r.res[id].pending) r.res[id] = {err:'Interrupted (the page was closed)'};
-    if (t.final && t.final.pending) t.final = {by:t.final.by, err:'Interrupted (the page was closed)'};
+  s = s || {enabled:['claude','gpt','grok'], rounds:3, chair:'claude'};
+  const old = s.turns;
+  if (old && old.length) {
+    const id = newId(), now = Date.now();
+    chatIndex.unshift({id, title: (old[0].q || 'Untitled debate').split('\n')[0].slice(0, 80), created: now, updated: now, count: old.length});
+    saveIndex(); idb.put({id, turns: sanitize(old)});
   }
+  s.turns = []; s.current = null;
   return s;
 }
 let demoActive = false, demoBackup = null, demoRun = 0, demoFast = false;
-function save(){ if (demoActive) return; store('council.state', JSON.stringify(state)); }
+function save(){
+  if (demoActive) return;
+  const {turns, current, ...prefs} = state;
+  store('council.state', JSON.stringify(prefs));
+  if (!state.turns.length) return;
+  const sig = JSON.stringify(state.turns);
+  if (sig === lastSig) return;
+  lastSig = sig;
+  if (!state.current) state.current = newId();
+  let e = chatIndex.find(c => c.id === state.current);
+  const now = Date.now();
+  if (!e) { e = {id: state.current, title: '', created: now}; chatIndex.unshift(e); }
+  if (!e.custom) e.title = (state.turns[0].q.split('\n')[0] || 'Untitled debate').slice(0, 80);
+  e.updated = now; e.count = state.turns.length;
+  chatIndex.sort((a, b) => b.updated - a.updated);
+  saveIndex();
+  idb.put({id: state.current, turns: state.turns});
+  renderSidebar();
+}
 function saveSettings(){ store('council.settings', JSON.stringify(settings)); }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -586,7 +671,7 @@ async function ask(q, files){
     : {type:'file', file:{filename:a.name, file_data:a.dataUrl}});
   const question = ctx ? `${ctx}\n\n---\nNEW QUESTION:\n${fullQ}` : fullQ;
   const turn = {q, files: files.map(a => a.name), rounds:[], final:null};
-  state.turns.push(turn); render(true);
+  state.turns.push(turn); render(true); save();
   const roster = mem.map(m => m.name).join(', ');
   const sys = m => memberSystem(m, roster);
   try {
@@ -780,11 +865,59 @@ function toast(msg, bad){
 function newChat(){
   if (demoActive) { exitDemo(); return; }
   if (busy) { toast('Wait for the current answer to finish first.', true); return; }
-  state.turns = []; save(); render(true);
-  toast(settings.key ? 'New chat started. Type your question below.' : 'Add your key in Settings to start.');
+  state.turns = []; state.current = null; lastSig = ''; save(); render(true); renderSidebar(); closeDrawer();
+  toast(settings.key ? 'New debate started. Type your question below.' : 'Tap Get started to set up.');
   if (!touch) $('#input').focus();
 }
 $('#newBtn').onclick = newChat;
+
+// ---------- sidebar ----------
+const isNarrow = () => matchMedia('(max-width:800px)').matches;
+function closeDrawer(){ document.body.classList.remove('sbopen'); }
+$('#menuBtn').onclick = () => { if (isNarrow()) document.body.classList.toggle('sbopen'); else document.body.classList.toggle('sbhidden'); };
+$('#sbBack').onclick = closeDrawer;
+$('#sbNew').onclick = newChat;
+$('#sbSearch').oninput = () => renderSidebar();
+function renderSidebar(){
+  document.body.classList.toggle('haschats', chatIndex.length > 0);
+  const q = ($('#sbSearch').value || '').toLowerCase().trim();
+  const list = chatIndex.filter(c => !q || (c.title || '').toLowerCase().includes(q));
+  const day = 864e5, d = new Date(); d.setHours(0, 0, 0, 0); const t0 = d.getTime();
+  const group = u => u >= t0 ? 'Today' : u >= t0 - day ? 'Yesterday' : u >= t0 - 7 * day ? 'Previous 7 days' : u >= t0 - 30 * day ? 'Previous 30 days' : 'Older';
+  let html = '', last = '';
+  for (const c of list) {
+    const g = group(c.updated);
+    if (g !== last) { html += `<div class="sbgroup">${g}</div>`; last = g; }
+    html += `<div class="sbitem ${c.id === state.current ? 'active' : ''}" data-open="${c.id}"><span class="t" title="${esc(c.title)}">${esc(c.title)}</span><button class="a" type="button" data-ren="${c.id}" title="Rename" aria-label="Rename">✎</button><button class="a" type="button" data-del="${c.id}" title="Delete" aria-label="Delete">✕</button></div>`;
+  }
+  $('#sbList').innerHTML = html || `<div class="sbempty">${q ? 'No debates match.' : 'Your debates will appear here.'}</div>`;
+}
+async function openChat(id){
+  if (id === state.current && !demoActive) { closeDrawer(); return; }
+  if (busy) { toast('Wait for the current answer to finish first.', true); return; }
+  if (demoActive) exitDemo(true);
+  const body = await idb.get(id);
+  if (!body) { toast("Couldn't open that debate.", true); return; }
+  state.turns = sanitize(body.turns || []); state.current = id; lastSig = JSON.stringify(state.turns);
+  closeDrawer(); render(true); renderSidebar();
+}
+$('#sbList').addEventListener('click', async e => {
+  const ren = e.target.closest('[data-ren]'), del = e.target.closest('[data-del]'), op = e.target.closest('[data-open]');
+  if (ren) {
+    const c = chatIndex.find(x => x.id === ren.dataset.ren); if (!c) return;
+    const t = prompt('Rename this debate', c.title); if (t == null || !t.trim()) return;
+    c.title = t.trim().slice(0, 80); c.custom = true; saveIndex(); renderSidebar(); return;
+  }
+  if (del) {
+    const id = del.dataset.del, c = chatIndex.find(x => x.id === id); if (!c) return;
+    if (busy && id === state.current) { toast('Wait for the current answer to finish first.', true); return; }
+    if (!confirm(`Delete "${c.title}"? This can't be undone.`)) return;
+    chatIndex = chatIndex.filter(x => x.id !== id); saveIndex(); idb.del(id);
+    if (id === state.current) { state.turns = []; state.current = null; lastSig = ''; render(true); }
+    renderSidebar(); return;
+  }
+  if (op) openChat(op.dataset.open);
+});
 
 // ---------- save a debate ----------
 function exportTurn(ti){
@@ -928,6 +1061,6 @@ $('#saveSet').onclick = saveSettingsClick;
 $('#keyIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveSettingsClick(); } });
 $('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeSettings(); });
 
-renderControls(); render(true);
+renderControls(); render(true); renderSidebar();
 </script>
 </body></html>
