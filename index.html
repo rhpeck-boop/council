@@ -65,6 +65,12 @@ button.mini{font-size:12px;padding:2px 8px}
 footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
 footer .wrap{max-width:860px}
 body.home footer{display:none}
+.hero h1 .mem{display:none}
+body:not(.nokey) .hero h1 .mkt, body:not(.nokey) .hero .sub, body:not(.nokey) .hero .flow, body:not(.nokey) .seo{display:none}
+body:not(.nokey) .hero h1 .mem{display:inline}
+body:not(.nokey) .hero{padding-top:12vh}
+body:not(.nokey) .hero h1{margin-bottom:22px}
+@media (max-width:800px){input,select,textarea{font-size:16px!important}}
 #pricing .soon{display:inline-block;font-size:12px;color:#0f1115;background:#e0b341;border-radius:999px;padding:1px 9px;font-weight:700;margin-left:4px;vertical-align:2px}
 .billtoggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;margin:6px 0 22px}
 .billtoggle button{border:0;background:none;border-radius:999px;padding:6px 16px;color:var(--muted);font-size:14px}
@@ -269,7 +275,7 @@ header .brand{cursor:pointer}
 <div id="thread">
 <div class="home-only">
 <section class="hero" id="hero">
-  <h1>Ask ChatGPT, Claude &amp; Grok at once. Get one answer they agree on.</h1>
+  <h1><span class="mkt">Ask ChatGPT, Claude &amp; Grok at once. Get one answer they agree on.</span><span class="mem">What should the council decide?</span></h1>
   <p class="sub">They answer, challenge each other, and vote on one final answer. No more copying and pasting between chatbots.</p>
   <div class="flow"><span class="st">Answer</span><span class="ar">→</span><span class="st">Debate ×<span id="flowN">3</span></span><span class="ar">→</span><span class="st">Vote</span><span class="ar">→</span><span class="st">One final answer</span></div>
   <div class="watch" id="watchDemo"><button type="button" id="watchBtn">▶ Watch the AIs debate a real question</button><small>About 45 seconds. A real recorded debate, free to watch.</small></div>
