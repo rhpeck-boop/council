@@ -8,8 +8,8 @@ Key facts:
 - Works in any browser on iPhone, Android, Mac and Windows; can be added to the iPhone home screen like an app.
 - Supports attachments: PDF, Word (.docx), Excel, CSV, text files and images.
 - Voice input and read-aloud answers.
-- Free app; users connect their own OpenRouter key and pay only for AI usage (typically cents per question).
-- Privacy: no Ask Your Council server or database; API key and chats are stored in the user's browser. Questions are sent via OpenRouter to the AI providers.
+- Pricing: Pro $20/month (about 40 debates), Pro Plus $40/month (about 90), Max $100/month (about 250); yearly billing gives 2 months free; extra usage $10 for about 20 debates. Memberships opening soon.
+- Privacy: saved debates are stored in the user's browser. Questions are sent via OpenRouter to the AI providers.
 - Based on the multi-agent debate approach shown to improve factual accuracy (Du et al., 2023, arXiv:2305.14325).
 
 ## Pages
