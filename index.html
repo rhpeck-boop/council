@@ -887,7 +887,14 @@ async function refreshUsage(){
     if (!r.ok) { el.hidden = true; return null; }
     const d = (await r.json()).data || {};
     let left, total, scope;
-    if (d.limit != null && d.limit_remaining != null) { left = d.limit_remaining; total = d.limit; scope = 'key'; }
+    if (d.limit != null && d.limit_remaining != null) {
+      left = d.limit_remaining; total = d.limit; scope = 'key';
+      // the key's limit can be higher than what's actually left in the account (tester keys share it)
+      try {
+        const c = await fetch('https://openrouter.ai/api/v1/credits', h);
+        if (c.ok) { const cd = (await c.json()).data || {}; const acct = cd.total_credits - cd.total_usage; if (isFinite(acct) && acct < left) { left = acct; scope = 'account'; } }
+      } catch(e) {}
+    }
     else {
       const c = await fetch('https://openrouter.ai/api/v1/credits', h);
       if (!c.ok) { el.hidden = true; return null; }
@@ -900,7 +907,7 @@ async function refreshUsage(){
     el.classList.toggle('low', pct < .35 && pct >= .1); el.classList.toggle('out', pct < .1);
     const avg = avgCost();
     const est = avg && avg > 0 ? ` · about ${Math.max(0, Math.floor(left / avg))} debates left` : '';
-    $('#usageTxt').textContent = left <= 0.01 ? 'Out of credit' : `$${left.toFixed(2)} of $${Number(total).toFixed(2)} left${est}`;
+    $('#usageTxt').textContent = left <= 0.01 ? 'Out of credit' : (scope === 'account' && total && left < total ? `$${left.toFixed(2)} left in your OpenRouter account${est}` : `$${left.toFixed(2)} of $${Number(total).toFixed(2)} left${est}`);
     el.hidden = false;
     return usageInfo;
   } catch(e) { el.hidden = true; return null; }
