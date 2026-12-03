@@ -126,6 +126,12 @@ body.member .idea[data-idea="3"]::before{content:"🗺️"}
 #join.show{display:flex}
 #shareDlg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:57;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top)) 14px 20px}
 #shareDlg.show{display:flex}
+#live{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
+#live[hidden]{display:none}
+.recent{margin:4px 0 18px;text-align:left} .recent h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.recent button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);padding:11px 2px;font:inherit;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.recent .all{color:var(--muted);font-size:14px;border:0}
+body:not(.member) .recent{display:none}
 .sitecard{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)}
 .sc-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px} .sc-h .muted{font-size:13px}
 .sc-b{display:flex;gap:8px;flex-wrap:wrap} .sc-b button{padding:8px 12px}
@@ -332,6 +338,7 @@ header .brand{cursor:pointer}
   <div class="keycta" id="keyCta" hidden><b class="kt">Ready to put the council to work?</b><button class="primary getstarted" type="button" data-join="1">Get started →</button><span class="ks">Founding members $49/month · <a href="#pricing" class="seeprice">See pricing</a></span></div>
   <noscript><p class="keycta">Ask Your Council runs in your browser. Please turn on JavaScript to use it.</p></noscript>
   <div id="heroSlot"></div>
+  <div class="recent" id="recent" hidden></div>
   <div class="ideas"><button class="idea" data-idea="0"><small>Reply</small>Draft a reply to a client who is pushing back on my price</button><button class="idea" data-idea="1"><small>Decide</small>Help me choose between two options and tell me which to pick</button><button class="idea" data-idea="2"><small>Pressure-test</small>Poke holes in my business idea before I spend money on it</button><button class="idea" data-idea="3"><small>Plan</small>Turn my rough notes into a clear step-by-step plan</button></div>
   <div class="legal">Ask Your Council uses AI and can make mistakes. Check important info. <a data-info="1">How your data is handled</a></div>
 </section>
@@ -461,6 +468,7 @@ header .brand{cursor:pointer}
   <input type="file" id="replayIn" accept=".json,application/json" style="margin-top:8px"></div></details>
   <div class="dlgbtns"><button id="cancelSet" type="button">Cancel</button><button class="primary" id="saveSet" type="button">Save</button></div>
 </div></div>
+<button type="button" id="live" hidden></button>
 <div id="toast"></div>
 <div id="sitePrev" role="dialog" aria-modal="true" aria-label="Website preview">
   <div class="sp-bar"><button type="button" class="mini" id="spClose">✕ Close</button><span class="sp-t">Preview</span><button type="button" class="primary mini" id="spLink">Get shareable link</button></div>
@@ -505,7 +513,7 @@ const DEFAULT_PROV = [
   {id:'grok',   name:'Grok',   model:'x-ai/grok-4.7',             std:'x-ai/grok-4.7'},
   {id:'gemini', name:'Gemini', model:'',                          std:''},
 ];
-const APP_VERSION = '202612021730';
+const APP_VERSION = '202612021742';
 // Self-update: if a newer version is published, reload once onto it (bypassing the browser cache).
 async function checkVersion(){
   try {
@@ -605,6 +613,7 @@ function save(){
   chatIndex.sort((a, b) => b.updated - a.updated);
   saveIndex();
   idb.put({id: state.current, turns: state.turns});
+  store('council.last', JSON.stringify({id: state.current, t: now}));
   renderSidebar();
 }
 function saveSettings(){ store('council.settings', JSON.stringify(settings)); }
@@ -732,6 +741,22 @@ function card(id, r){
   return `<div class="card" style="--c:${COLORS[id]}"><div class="who">${esc(nameOf(id))}</div><div class="body">${body}</div></div>`;
 }
 const IDEAS = Array.from(document.querySelectorAll('[data-idea]')).map(b => [b.querySelector('small').textContent, b.textContent.replace(b.querySelector('small').textContent, '')]);
+// Live progress pill while a debate runs: tells you where things are and jumps to the newest step.
+function renderLive(){
+  const el = $('#live'); if (!el) return;
+  const t = busy && state.turns[state.turns.length - 1];
+  if (!t || (t.final && (t.final.text || t.final.err))) { el.hidden = true; return; }
+  let msg;
+  if (t.final && t.final.pending) msg = t.final.note ? t.final.note.replace(/…$/, '') : 'Writing the final answer';
+  else {
+    const r = t.rounds[t.rounds.length - 1]; if (!r) { el.hidden = true; return; }
+    const ids = Object.keys(r.res), done = ids.filter(id => !r.res[id].pending);
+    const waiting = ids.filter(id => r.res[id].pending).map(nameOf);
+    msg = `${r.label}: ${done.length} of ${ids.length} answered${waiting.length ? ` · ${waiting.join(', ')} thinking` : ''}`;
+  }
+  el.innerHTML = `<span class="spin"></span>${esc(msg)} <b>↓</b>`;
+  el.hidden = false;
+}
 function render(forceScroll){
   const th = $('#thread'), tw = $('#tw');
   const nearBottom = th.scrollHeight - th.scrollTop - th.clientHeight < 120;
@@ -770,7 +795,8 @@ function render(forceScroll){
     return h;
   }).join('');
   autosize();
-  if (forceScroll || nearBottom) th.scrollTop = th.scrollHeight;
+  if (forceScroll) th.scrollTop = th.scrollHeight;
+  renderLive();
 }
 $('#thread').addEventListener('toggle', e => {
   const d = e.target;
@@ -980,7 +1006,6 @@ async function ask(q, files){
 
     const R = +state.rounds;
     for (let i = 1; i <= R && Object.keys(latest).length > 1; i++) {
-      turn.rounds.forEach(r => r.open = false);
       const rd = {label:`Debate round ${i}`, open:true, res:{}};
       turn.rounds.push(rd);
       const active = mem.filter(m => latest[m.id]);
@@ -1012,7 +1037,6 @@ async function ask(q, files){
         let draft = r.text, agree = 0, total = 0;
         if (active.length > 1) {
           for (let pass = 1; pass <= 2; pass++) {
-            turn.rounds.forEach(x => x.open = false);
             const so = {label: pass === 1 ? 'Sign-off vote on the final answer' : 'Sign-off vote on the revised answer', open:true, res:{}};
             turn.rounds.push(so);
             turn.final = {by:chair, pending:true, note:'members are voting on the draft…'};
@@ -1034,6 +1058,7 @@ async function ask(q, files){
     if (costAcc > 0) turn.cost = costAcc;
   } finally {
     busy = false; save(); render(); updateSend();
+    if (turn.final && turn.final.text && !store('council.tipSaved')) { store('council.tipSaved', '1'); setTimeout(() => toast('Saved. Tap ☰ at the top left anytime to see all your debates.', false), 1200); }
     setTimeout(async () => {
       const u = await refreshUsage();
       const exact = turn && turn.cost;
@@ -1179,7 +1204,7 @@ function toast(msg, bad){
 function newChat(){
   if (demoActive) { exitDemo(); return; }
   if (busy) { toast('Wait for the current answer to finish first.', true); return; }
-  state.turns = []; state.current = null; lastSig = ''; save(); render(true); renderSidebar(); closeDrawer();
+  state.turns = []; state.current = null; lastSig = ''; store('council.last', ''); save(); render(true); renderSidebar(); closeDrawer();
   toast(settings.key ? 'New debate started. Type your question below.' : 'Tap Get started to set up.');
   if (!touch) $('#input').focus();
 }
@@ -1345,6 +1370,7 @@ async function shareSite(html){
 function openSite(html){
   curSite = html; $('#spFrame').srcdoc = sitePrepared(html); $('#sitePrev').classList.add('show');
 }
+$('#live').onclick = () => { const th = $('#thread'); th.scrollTo({top: th.scrollHeight, behavior:'smooth'}); };
 $('#spClose').onclick = () => { $('#sitePrev').classList.remove('show'); $('#spFrame').srcdoc = ''; };
 $('#spLink').onclick = () => curSite && shareSite(curSite);
 $('#thread').addEventListener('click', async e => {
@@ -1385,7 +1411,18 @@ $('#menuBtn').onclick = () => { if (isNarrow()) document.body.classList.toggle('
 $('#sbBack').onclick = closeDrawer;
 $('#sbNew').onclick = newChat;
 $('#sbSearch').oninput = () => renderSidebar();
+$('#recent').addEventListener('click', e => {
+  if (e.target.id === 'seeAll') { $('#menuBtn').click(); return; }
+  const b = e.target.closest('[data-open]'); if (b) openChat(b.dataset.open);
+});
+function renderRecent(){
+  const el = $('#recent'); if (!el) return;
+  const list = chatIndex.slice(0, 3);
+  el.hidden = !list.length;
+  el.innerHTML = list.length ? `<h3>Your recent debates</h3>${list.map(c => `<button type="button" data-open="${c.id}">${esc(c.title || 'Untitled debate')}</button>`).join('')}<button type="button" class="all" id="seeAll">See all your debates →</button>` : '';
+}
 function renderSidebar(){
+  renderRecent();
   document.body.classList.toggle('haschats', chatIndex.length > 0);
   const q = ($('#sbSearch').value || '').toLowerCase().trim();
   const list = chatIndex.filter(c => !q || (c.title || '').toLowerCase().includes(q));
@@ -1406,6 +1443,7 @@ async function openChat(id){
   const body = await idb.get(id);
   if (!body) { toast("Couldn't open that debate.", true); return; }
   state.turns = sanitize(body.turns || []); state.current = id; lastSig = JSON.stringify(state.turns);
+  store('council.last', JSON.stringify({id, t: Date.now()}));
   closeDrawer(); render(true); renderSidebar();
 }
 $('#sbList').addEventListener('click', async e => {
@@ -1583,5 +1621,7 @@ $('#keyIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preven
 $('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeSettings(); });
 
 renderControls(); render(true); renderSidebar(); refreshUsage();
+// coming back to the app (iPhone reloads tabs you leave): reopen the debate you were on, within a day
+(() => { try { const l = JSON.parse(store('council.last') || 'null'); if (settings.key && l && l.id && Date.now() - l.t < 864e5 && chatIndex.some(c => c.id === l.id)) openChat(l.id); } catch(e) {} })();
 </script>
 </body></html>
