@@ -505,6 +505,21 @@ const DEFAULT_PROV = [
   {id:'grok',   name:'Grok',   model:'x-ai/grok-4.7',             std:'x-ai/grok-4.7'},
   {id:'gemini', name:'Gemini', model:'',                          std:''},
 ];
+const APP_VERSION = '202612021724';
+// Self-update: if a newer version is published, reload once onto it (bypassing the browser cache).
+async function checkVersion(){
+  try {
+    const r = await fetch('/version.json?t=' + Date.now(), {cache:'no-store'});
+    const v = r.ok && (await r.json()).v;
+    if (!v || v === APP_VERSION || busy) return;
+    if (sessionStorage.getItem('council.reloadedFor') === v) return;
+    sessionStorage.setItem('council.reloadedFor', v);
+    location.replace(location.pathname + '?v=' + v + location.hash);
+  } catch(e) {}
+}
+(() => { try { if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); } catch(e) {} })();
+setTimeout(checkVersion, 1500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
 let busy = false, costAcc = 0;
 // Owner-only tools (cost tracker): open askyourcouncil.com/?owner=1 once on your own device; ?owner=0 turns it off.
 (() => { try { const o = new URLSearchParams(location.search).get('owner'); if (o === '1' || o === '0') { localStorage.setItem('council.owner', o); history.replaceState(null, '', location.pathname + location.hash); } } catch(e) {} })();
