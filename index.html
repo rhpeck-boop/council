@@ -509,11 +509,11 @@ const $ = s => document.querySelector(s);
 const COLORS = {claude:'var(--claude)', gpt:'var(--gpt)', grok:'var(--grok)', gemini:'var(--gemini)'};
 const DEFAULT_PROV = [
   {id:'claude', name:'Claude', model:'anthropic/claude-opus-5.5', std:'anthropic/claude-sonnet-5.5'},
-  {id:'gpt',    name:'GPT',    model:'openai/gpt-6.1-sol',        std:'openai/gpt-6.1-sol'},
+  {id:'gpt',    name:'GPT',    model:'openai/gpt-6.2-sol',        std:'openai/gpt-6.2-sol'},
   {id:'grok',   name:'Grok',   model:'x-ai/grok-4.7',             std:'x-ai/grok-4.7'},
   {id:'gemini', name:'Gemini', model:'',                          std:''},
 ];
-const APP_VERSION = '202612021742';
+const APP_VERSION = '202612022218';
 // Self-update: if a newer version is published, reload once onto it (bypassing the browser cache).
 async function checkVersion(){
   try {
@@ -536,7 +536,7 @@ function store(k, v){ try { if (v === undefined) return localStorage.getItem(k);
 let settings = (() => { try { return JSON.parse(store('council.settings') || 'null'); } catch(e) { return null; } })() || {key:'', models:{}};
 settings.models = settings.models || {}; settings.profile = settings.profile || '';
 // forget old built-in defaults that got saved as overrides, so upgrades apply
-for (const [k, old] of Object.entries({gpt:'openai/gpt-5.6-sol', claude:'anthropic/claude-opus-5.5', grok:'x-ai/grok-4.7'})) if (settings.models[k] === old) delete settings.models[k];
+for (const [k, olds] of Object.entries({gpt:['openai/gpt-5.6-sol','openai/gpt-6.1-sol'], 'gpt.std':['openai/gpt-6.1-sol'], claude:['anthropic/claude-opus-5.5'], grok:['x-ai/grok-4.7']})) if (olds.includes(settings.models[k])) delete settings.models[k];
 // ---------- saved debates (browser storage) ----------
 const CHAT_INDEX = 'council.chats';
 let chatIndex = (() => { try { return JSON.parse(store(CHAT_INDEX) || '[]') || []; } catch(e) { return []; } })();
