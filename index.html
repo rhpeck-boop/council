@@ -505,7 +505,7 @@ const DEFAULT_PROV = [
   {id:'grok',   name:'Grok',   model:'x-ai/grok-4.7',             std:'x-ai/grok-4.7'},
   {id:'gemini', name:'Gemini', model:'',                          std:''},
 ];
-const APP_VERSION = '202612021724';
+const APP_VERSION = '202612021730';
 // Self-update: if a newer version is published, reload once onto it (bypassing the browser cache).
 async function checkVersion(){
   try {
@@ -576,6 +576,8 @@ function loadState(){
   try { s = JSON.parse(store('council.state') || 'null'); } catch(e) {}
   s = s || {enabled:['claude','gpt','grok'], rounds:2, chair:'claude'};
   if (!s.mode) s.mode = 'standard';
+  // one-time move to the new recommended default of 2 rounds (people can still pick 3+)
+  if (!s.r2) { if (s.rounds === 3) s.rounds = 2; s.r2 = true; }
   const old = s.turns;
   if (old && old.length) {
     const id = newId(), now = Date.now();
@@ -654,7 +656,10 @@ function demoReply(name, stage, user){
 }
 // Caps how long each reply can be. OpenRouter reserves credit for the longest possible reply,
 // so without a cap a low balance gets refused even when the real cost is pennies.
-const MAX_OUT = {initial: 8000, debate: 8000, signoff: 4000, final: 20000};
+const MAX_OUT = {initial: 8000, debate: 8000, signoff: 3000, final: 20000};
+// How hard each AI "thinks" before answering. Hidden thinking is billed like written words,
+// so the debate and the vote use light thinking; first answers and the final memo think more.
+const EFFORT = {initial: 'medium', debate: 'low', signoff: 'low', final: 'medium'};
 async function callModel(id, system, user, stage, parts){
   const r = await callModelOnce(id, system, user, stage, parts);
   if (r.error && r.retry) { await new Promise(res => setTimeout(res, 1500)); return callModelOnce(id, system, user, stage, parts); }
@@ -667,7 +672,7 @@ async function callModelOnce(id, system, user, stage, parts){
     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method:'POST',
       headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + settings.key.trim(), 'X-Title':'Council'},
-      body: JSON.stringify({model:modelFor(p, stage), max_tokens: MAX_OUT[stage] || 8000, usage:{include:true}, messages:[{role:'system', content:system}, {role:'user', content: (parts && parts.length) ? [{type:'text', text:user}, ...parts] : user}]})
+      body: JSON.stringify({model:modelFor(p, stage), max_tokens: MAX_OUT[stage] || 8000, reasoning: {effort: (state.mode === 'premium' && stage !== 'signoff') ? 'medium' : (EFFORT[stage] || 'low')}, usage:{include:true}, messages:[{role:'system', content:system}, {role:'user', content: (parts && parts.length) ? [{type:'text', text:user}, ...parts] : user}]})
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || j.error) {
