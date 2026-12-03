@@ -8,7 +8,7 @@ Key facts:
 - Works in any browser on iPhone, Android, Mac and Windows; can be added to the iPhone home screen like an app.
 - Supports attachments: PDF, Word (.docx), Excel, CSV, text files and images.
 - Voice input and read-aloud answers.
-- Pricing: Founding membership $49/month (monthly usage included, price locked while subscribed); Single decision $29 one time; $10 top-ups for members with auto-refill off by default and a user-set monthly cap. Monthly usage resets each month; purchased top-ups carry over for 12 months. Memberships opening soon.
+- Pricing: Founding Pro $49/month (monthly credit allowance, founding price locked while subscribed, first 40 members); Decision Pack $29 one time for 3 full councils, no subscription; $10 top-ups for members with auto-refill off by default. Monthly credits reset each month; purchased top-ups carry over for 12 months. Founding spots can be reserved now; checkout opens to reserved members first.
 - Users can save a short "About you & your business" profile so every answer fits their situation.
 - Standard mode uses faster, cheaper models for the debate rounds and a top model for the final memo; Premium uses top models throughout.
 - Privacy: saved debates are stored in the user's browser. Questions are sent via OpenRouter to the AI providers.

@@ -1,1627 +1,461 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ask Your Council: Ask ChatGPT, Claude &amp; Grok at Once, Get One Answer</title>
-<meta name="description" content="Ask ChatGPT, Claude and Grok the same question at once. They debate each other&#x27;s answers, then vote on one decision memo you can act on. Founding membership $49/month.">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask Your Council: Ask ChatGPT, Claude &amp; Grok at Once. Make the AIs Argue Before You Decide.</title>
+<meta name="description" content="Ask once. ChatGPT, Claude and Grok answer independently, debate, then vote. Get one recommendation you can defend, plus who disagreed and why.">
+<meta name="theme-color" content="#0E0F12">
+<script>
+/* Members (anyone with an access key on this device) go straight to the app, like chatgpt.com */
+try { var s = JSON.parse(localStorage.getItem('council.settings') || 'null'); if (s && s.key && !/[?&]home\b/.test(location.search)) location.replace('/app/' + location.hash); } catch (e) {}
+</script>
 <link rel="canonical" href="https://askyourcouncil.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ask Your Council">
 <meta property="og:url" content="https://askyourcouncil.com/">
-<meta property="og:title" content="Ask ChatGPT, Claude &amp; Grok at once. Get one answer they agree on.">
-<meta property="og:description" content="Ask ChatGPT, Claude and Grok the same question at once. They debate each other&#x27;s answers, then vote on one decision memo you can act on. Founding membership $49/month.">
+<meta property="og:title" content="Before you make the call, make the AIs argue.">
+<meta property="og:description" content="Ask once. ChatGPT, Claude and Grok answer independently, debate, then vote. Get one recommendation you can defend, plus who disagreed and why.">
 <meta property="og:image" content="https://askyourcouncil.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ask ChatGPT, Claude &amp; Grok at once. Get one answer they agree on.">
-<meta name="twitter:description" content="Ask ChatGPT, Claude and Grok the same question at once. They debate each other&#x27;s answers, then vote on one decision memo you can act on. Founding membership $49/month.">
+<meta name="twitter:title" content="Before you make the call, make the AIs argue.">
+<meta name="twitter:description" content="Ask once. ChatGPT, Claude and Grok answer independently, debate, then vote. Get one recommendation you can defend.">
 <meta name="twitter:image" content="https://askyourcouncil.com/og.png">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Council">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://askyourcouncil.com/#org", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "logo": "https://askyourcouncil.com/icon-512.png"}, {"@type": "WebSite", "@id": "https://askyourcouncil.com/#website", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "WebApplication", "@id": "https://askyourcouncil.com/#app", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "description": "Ask ChatGPT, Claude and Grok the same question at once. The AIs debate each other's answers over several rounds, then vote on one final answer.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser): iPhone, Android, Mac, Windows", "offers": [{"@type": "Offer", "name": "Founding membership", "price": "49", "priceCurrency": "USD", "description": "Full council with monthly usage included", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Single decision", "price": "29", "priceCurrency": "USD", "description": "One-time usage for one big decision, no subscription"}], "featureList": ["Ask GPT, Claude and Grok at once", "Decision memo: verdict, disagreements, risks and next step", "Saved business profile so answers fit your situation", "0 to 10 rounds of AI-to-AI debate", "Final answer voted on by every AI, with agreement shown", "Attach PDF, Word, Excel, text and image files", "Voice input and read-aloud answers", "Works on phone and desktop"], "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "FAQPage", "@id": "https://askyourcouncil.com/#faq", "mainEntity": [{"@type": "Question", "name": "What is Ask Your Council?", "acceptedAnswer": {"@type": "Answer", "text": "Ask Your Council is a web app that sends one question to several leading AI models at once (currently ChatGPT's GPT, Anthropic's Claude and xAI's Grok). The AIs answer independently, critique and improve each other's answers over several debate rounds, then vote on one final answer. You see the agreed answer first, plus every round of the debate if you want it."}}, {"@type": "Question", "name": "Is asking several AIs better than using ChatGPT alone?", "acceptedAnswer": {"@type": "Answer", "text": "For questions where a wrong answer is costly, usually yes. Each AI is trained differently and has its own blind spots, and any single model can state something wrong with confidence. When several models review each other's work, mistakes are more likely to be caught, and you can see exactly where they disagree. For quick everyday lookups, one AI is fine."}}, {"@type": "Question", "name": "Can Ask Your Council replace my ChatGPT or Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "For most people, no, and it isn't meant to. Use ChatGPT or Claude for everyday tasks. Use Ask Your Council for the decisions where being wrong costs you money: pricing, hiring, contracts and big replies. ChatGPT, Claude and Grok answer, debate and agree, so you get a checked answer instead of one AI's guess, like getting a second and third opinion before you commit. Some people who pay for two AI subscriptions just to double-check answers find they can drop one."}}, {"@type": "Question", "name": "Which AI models are on the council?", "acceptedAnswer": {"@type": "Answer", "text": "GPT (from OpenAI, the model behind ChatGPT), Claude (from Anthropic) and Grok (from xAI), with Google's Gemini available as an optional extra member. You can switch any of them on or off for a question. As new leading models launch, they can be added to the council."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Founding membership is $49 a month, locked in while you stay a member, and includes monthly usage with a live meter. Not ready for monthly? A single decision is $29 one time. Members can add $10 top-ups anytime; auto-refill is off unless you turn it on, with a monthly cap you set. Monthly usage resets each month; top-ups you buy carry over for 12 months. Memberships are opening soon."}}, {"@type": "Question", "name": "Can I upload documents and images?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap the paperclip to attach PDFs, Word documents, Excel spreadsheets, CSV and text files, photos or screenshots. Every AI on the council reads them in every round."}}, {"@type": "Question", "name": "How many debate rounds should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Two rounds is the recommended default and is enough for most decisions. Choose 0 for a fast, cheap answer, or up to 10 rounds for very hard questions. More rounds take longer and cost more."}}, {"@type": "Question", "name": "Do the AIs always agree?", "acceptedAnswer": {"@type": "Answer", "text": "No, and that is useful. After the debate, every AI votes on the final answer. You see whether all of them agreed or, for example, 2 of 3, along with a note on who disagreed and why."}}, {"@type": "Question", "name": "Does it work on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ask Your Council runs in any modern browser on iPhone, Android, Mac or PC. On iPhone, open it in Safari, tap Share, then Add to Home Screen to use it like an app. You can also type by voice and have answers read aloud."}}, {"@type": "Question", "name": "Is my data private?", "acceptedAnswer": {"@type": "Answer", "text": "Your saved debates are stored in your own browser. Your questions and files are sent through OpenRouter to the AI companies (OpenAI, Anthropic and xAI) to generate answers, and their privacy policies apply."}}]}]}</script>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f1115">
-<meta name="color-scheme" content="dark">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#e7e9ee;--muted:#8b93a3;
---claude:#d97757;--gpt:#10a37f;--grok:#b9bec8;--gemini:#5b8def;--err:#ff8a80}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
-header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
-header .brand{font-size:16px;margin:0;font-weight:650;letter-spacing:.3px;color:var(--text);text-decoration:none}
-header .tag{font-size:11px;color:var(--bg);background:#e0b341;border-radius:4px;padding:1px 6px;font-weight:700}
-header .sp{flex:1}
-button{font:inherit;font-size:14px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
-button:hover{border-color:#3a4150} button:disabled{opacity:.45;cursor:default}
-button.primary{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:650}
-button.mini{font-size:12px;padding:2px 8px}
-#thread{flex:1;overflow-y:auto;padding:12px 16px 24px}
-.wrap{max-width:900px;margin:0 auto}
-.q{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:22px 0 10px auto;max-width:720px;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere}
-.round{margin:6px 0}
-.round>summary{cursor:pointer;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.7px;padding:6px 0;list-style:none;user-select:none}
-.round>summary::-webkit-details-marker{display:none}
-.round>summary::before{content:"▸  "} .round[open]>summary::before{content:"▾  "}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:10px 12px;min-width:0}
-.card .who{font-weight:650;font-size:13px;color:var(--c);margin-bottom:4px}
-.card .body{font-size:14px;max-height:420px;overflow-y:auto}
-.final{background:linear-gradient(180deg,#1b2230,#171a21);border:1px solid #3a4560;border-radius:12px;padding:14px 16px;margin:12px 0 4px}
-.final .who{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.body{overflow-wrap:anywhere}
-.body p{margin:0 0 7px} .body ul,.body ol{margin:4px 0 8px;padding-left:22px} .body li{margin:2px 0}
-.body h4{margin:10px 0 4px;font-size:14.5px}
-.body pre{background:#0b0d11;border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto;font-size:12.5px;white-space:pre}
-.body code{background:#0b0d11;padding:1px 4px;border-radius:4px;font-size:.92em} .body pre code{padding:0;background:none}
-.errtxt{color:var(--err)}
-.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--c,var(--text));border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:6px}
-@keyframes s{to{transform:rotate(360deg)}}
-.muted{color:var(--muted);font-size:13px}
-footer{padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,17,21,0),var(--bg) 30%)}
-footer .wrap{max-width:860px}
-body.home.nokey footer{display:none}
-#cOpts{display:none}
-#shareBtn,#newBtn{display:inline-flex;align-items:center;gap:6px}
-body.home #shareBtn, body.nokey #shareBtn{display:none}
-@media (max-width:600px){#shareBtn,#newBtn{padding:6px 8px!important}#shareBtn .setlbl,#newBtn .setlbl{display:none}}
-/* compact one-row composer during a debate */
-body:not(.home) .composer{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;padding:6px 6px 6px 8px;border-radius:26px}
-body:not(.home) .composer .cbar{display:contents}
-body:not(.home) #attachBtn{order:0} body:not(.home) .composer textarea{order:1;flex:1;min-width:0;min-height:24px;padding:8px 2px;margin:0;align-self:center}
-body:not(.home) #cOpts{display:flex;order:2} body:not(.home) #micBtn{order:3;margin-left:0} body:not(.home) #send{order:4}
-body:not(.home) .composer .iconbtn, body:not(.home) .composer .sendbtn{width:38px;height:38px}
-body:not(.home) .attlist{order:-2;flex-basis:100%;margin:4px 0 2px}
-body:not(.home) .usage{order:-1;flex-basis:100%;margin:6px 4px 2px}
-body:not(.home):not(.showopts) .usage{display:none}
-body:not(.home):not(.showopts) .controls{display:none}
-body:not(.home).showopts .controls{display:flex;order:6;flex-basis:100%;padding:4px 4px 6px}
-body:not(.home).showopts #cOpts{background:var(--panel2);border-color:#6b7590}
-@media (max-width:800px){body:not(.home) footer .legal{display:none}body:not(.home) footer{padding-top:6px}}
-.hero h1 .mem{display:none}
-body.member .hero h1 .mkt, body.member .hero .sub, body.member .hero .flow, body.member .seo{display:none}
-body.member .hero h1 .mem{display:inline}
-/* signed-in home: ChatGPT-style */
-body.home.member #thread{display:flex;flex-direction:column}
-body.home.member .home-only{flex:1;display:flex;flex-direction:column}
-body.home.member .hero{flex:1;display:flex;flex-direction:column;padding:0;width:100%;max-width:760px}
-body.home.member .hero h1{margin:auto 0;font-size:26px;padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
-body.home.member .hero h1::before{content:"";width:52px;height:50px;background:url(/logo-mark.svg) center/contain no-repeat}
-body.member #heroSlot, body.member .hero .legal, body.member #watchDemo{display:none!important}
-body.member .ideas{display:flex;flex-direction:column;gap:0;margin:0 0 6px}
-body.member .idea{background:none;border:0;border-radius:10px;padding:11px 8px;font-size:15.5px;color:#c9ced8;display:flex;align-items:center;gap:14px}
-body.member .idea:hover{background:var(--panel)}
-body.member .idea small{display:none}
-body.member .idea::before{font-size:20px;flex:none;width:26px;text-align:center}
-body.member .idea[data-idea="0"]::before{content:"💬"}
-body.member .idea[data-idea="1"]::before{content:"⚖️"}
-body.member .idea[data-idea="2"]::before{content:"🔍"}
-body.member .idea[data-idea="3"]::before{content:"🗺️"}
-@media (max-width:600px){body.member .idea[data-idea="3"]{display:none}body.home.member footer .legal{display:none}body.home.member .hero h1{font-size:24px}}
-@media (max-width:800px){input,select,textarea{font-size:16px!important}}
-#pricing .soon{display:inline-block;font-size:12px;color:#0f1115;background:#e0b341;border-radius:999px;padding:1px 9px;font-weight:700;margin-left:4px;vertical-align:2px}
-.billtoggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;margin:6px 0 22px}
-.billtoggle button{border:0;background:none;border-radius:999px;padding:6px 16px;color:var(--muted);font-size:14px}
-.billtoggle button.on{background:var(--panel2);color:var(--text);box-shadow:0 0 0 1px var(--line)}
-.billtoggle small{color:var(--gpt);font-weight:650}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.plan.pop{border-color:#5a6a95;background:linear-gradient(180deg,#1b2230,#171a21)}
-.plan .badge{position:absolute;top:-11px;left:18px;background:var(--text);color:var(--bg);font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px}
-.plan h3{color:var(--text);margin:0;font-size:18px}
-.plan .who{color:var(--muted);font-size:13.5px;margin:2px 0 12px}
-.plan .price{color:var(--text)} .plan .amt{font-size:34px;font-weight:750;letter-spacing:-1px} .plan .per{color:var(--muted);font-size:14px;margin-left:2px}
-.plan .billed{color:var(--muted);font-size:12.5px;margin:0 0 10px}
-.plan .qty{color:var(--text);font-weight:650;font-size:14.5px;margin-bottom:12px}
-.planbtn{width:100%;padding:10px;border-radius:10px;font-weight:650}
-.plan ul{list-style:none;padding:0;margin:14px 0 0;font-size:13.5px} .plan li{margin:7px 0;padding-left:22px;position:relative} .plan li::before{content:"✓";position:absolute;left:0;color:var(--gpt);font-weight:700}
-#pricing .extra{margin-top:18px} #pricing .fine{font-size:12.5px;color:var(--muted)}
-.betabox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px dashed #3a4560;border-radius:12px;padding:10px 14px;margin-top:14px;font-size:14px;color:var(--muted)}
-.seeprice{color:var(--muted)}
-#join{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;z-index:56;overflow-y:auto;padding:calc(40px + env(safe-area-inset-top)) 14px 20px}
-#join.show{display:flex}
-#shareDlg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:57;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top)) 14px 20px}
-#shareDlg.show{display:flex}
-#live{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
-#live[hidden]{display:none}
-.recent{margin:4px 0 18px;text-align:left} .recent h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
-.recent button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);padding:11px 2px;font:inherit;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.recent .all{color:var(--muted);font-size:14px;border:0}
-body:not(.member) .recent{display:none}
-.sitecard{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)}
-.sc-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px} .sc-h .muted{font-size:13px}
-.sc-b{display:flex;gap:8px;flex-wrap:wrap} .sc-b button{padding:8px 12px}
-#sitePrev{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column}
-#sitePrev.show{display:flex}
-.sp-bar{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
-.sp-t{flex:1;text-align:center;color:var(--muted);font-size:13px}
-#spFrame{flex:1;width:100%;border:0;background:#fff}
-.ctab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px} .ctab td{padding:6px 0;border-bottom:1px solid var(--line)} .ctab td:last-child{text-align:right;color:var(--text)}
-.cnote{font-size:13.5px;margin:10px 0 0;color:#c9ced8}
-#shareDlg .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(440px,100%);text-align:center;color:#c9ced8;font-size:14px}
-#shareDlg h2{color:var(--text);margin:0 0 10px;font-size:19px}
-#shareDlg img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:var(--bg);aspect-ratio:1}
-#shareDlg .note{margin:10px 0 4px}
-#shareDlg button{display:block;width:100%;padding:11px;border-radius:12px;margin-top:9px;font-weight:650}
-#join .box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 22px 20px;width:min(420px,100%);text-align:center;font-size:15px;color:#c9ced8}
-#join h2{color:var(--text);margin:0 0 6px;font-size:21px} #join .jp{color:var(--gpt);font-weight:650;margin:0 0 8px}
-#join .jbtn{display:block;width:100%;padding:11px;border-radius:12px;margin-top:10px;font-weight:650}
-#join .betabox{text-align:left}
-#join .jbtn[hidden]{display:none}
-.plan .who{min-height:2.9em}
-#join .jx{position:absolute;top:8px;right:10px;background:none;border:0;font-size:24px;color:var(--muted);padding:4px 8px}
-#hdrCta{display:none;border-radius:999px;font-weight:650}
-body.nokey #hdrCta{display:inline-flex}
-body.nokey #newBtn, body.nokey #setBtn, body.home #newBtn{display:none}
-header .brand{display:flex;align-items:center;gap:9px}
-header .brand .logo{border-radius:7px;flex:none}
-#setBtn{display:inline-flex;align-items:center;gap:6px}
-.usage{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin:0 0 8px;cursor:pointer}
-.usage[hidden]{display:none}
-.ubar{flex:0 0 110px;height:6px;border-radius:99px;background:#2a2f3a;overflow:hidden}
-.ubar i{display:block;height:100%;width:0;border-radius:99px;background:var(--gpt);transition:width .4s ease}
-.usage.low .ubar i{background:#e0b341} .usage.out .ubar i{background:#e5484d} .usage.out{color:var(--err)}
-#app{flex:1;display:flex;min-height:0}
-#main{flex:1;display:flex;flex-direction:column;min-width:0}
-#sidebar{width:270px;flex:none;border-right:1px solid var(--line);background:#0c0e12;display:flex;flex-direction:column;padding:12px 10px;gap:8px;min-height:0}
-body:not(.haschats) #sidebar, body.sbhidden #sidebar{display:none}
-.menubtn{display:none;background:none!important;border:0!important;padding:4px 6px!important;color:var(--text)}
-body.haschats .menubtn{display:inline-flex}
-.sbnew{width:100%;text-align:left;font-weight:650;padding:9px 12px;border-radius:10px}
-#sbSearch{width:100%;font:inherit;font-size:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;outline:none}
-#sbList{overflow-y:auto;flex:1;min-height:0;margin:0 -4px;padding:0 4px}
-.sbgroup{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:14px 8px 4px}
-.sbitem{display:flex;align-items:center;gap:2px;border-radius:8px;padding:7px 6px 7px 10px;cursor:pointer;color:#c9ced8;font-size:14px}
-.sbitem:hover{background:var(--panel)} .sbitem.active{background:var(--panel2);color:var(--text)}
-.sbitem .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sbitem .a{display:none;background:none;border:0;padding:2px 5px;color:var(--muted);font-size:13px;line-height:1}
-.sbitem:hover .a,.sbitem.active .a{display:inline}
-.sbempty{color:var(--muted);font-size:13px;padding:12px 8px}
-#sbBack{display:none}
-@media (max-width:800px){
-#sidebar{position:fixed;top:0;bottom:0;left:0;z-index:45;width:84vw;max-width:320px;transform:translateX(-105%);transition:transform .2s ease;display:flex!important;padding-top:calc(14px + env(safe-area-inset-top))}
-body.sbopen #sidebar{transform:none;box-shadow:0 0 40px rgba(0,0,0,.6)}
-body.sbopen #sbBack{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:44}
-.sbitem .a{display:inline}
+:root{
+  --bg:#0E0F12;--bg2:#15171C;--card:#1A1D23;--line:#2A2E36;
+  --text:#F2EFE9;--muted:#A3A7B0;--dim:#6E737D;
+  --amber:#F5A524;--amber2:#FFC35C;
+  --gpt:#3DD6A3;--claude:#E58A5B;--grok:#8EA2FF;
+  --r:18px;
 }
-.optsbtn{display:none}
-.opts{display:contents}
-body.nokey .controls{display:none}
-.keycta{display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid #3a4560;border-style:solid;background:linear-gradient(180deg,#1b2230,#171a21);padding:16px}
-.keycta .kt{color:var(--text);font-size:15px}
-.keycta .ks{font-size:12.5px;color:var(--muted)}
-.getstarted{font-size:16px;padding:10px 26px;border-radius:999px}
-.keycta[hidden]{display:none}
-details.adv{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-details.adv>summary{cursor:pointer;color:var(--muted);font-size:13.5px}
-.keycta{border-style:solid!important}
-ol.setup{margin:10px 0 6px;padding-left:20px;font-size:14px;line-height:1.5;color:#c9ced8}
-ol.setup li{margin:6px 0} ol.setup a{color:var(--text)}
-.demobar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1d2433;border:1px solid #3a4560;border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:14px}
-.demobar .sp{flex:1}
-.watch{display:none;margin:0 auto 18px;text-align:center}
-.watch.show{display:block}
-.watch button{font-size:15px;padding:10px 20px;border-radius:999px;background:linear-gradient(180deg,#2a3350,#1d2433);border:1px solid #4a5a85;font-weight:650}
-.watch small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
-body:not(.home) .home-only{display:none}
-.seo{max-width:860px;margin:40px auto 0;padding:0 2px 40px;color:#c9ced8;font-size:15.5px;line-height:1.65}
-.seo section{border-top:1px solid var(--line);padding:28px 0 6px}
-.seo h2{color:var(--text);font-size:22px;margin:0 0 14px;letter-spacing:-.2px}
-.seo p{margin:0 0 12px} .seo a{color:var(--text)}
-.seo ol.steps{padding-left:22px;margin:0} .seo ol.steps li{margin:0 0 10px}
-.seo ul.uses{padding-left:20px;margin:0} .seo ul.uses li{margin:0 0 8px}
-.seo b{color:var(--text)}
-.tablewrap{overflow-x:auto}
-.cmp{width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 14px}
-.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-.cmp th{color:var(--muted);font-weight:600;font-size:13px}
-.cmp td:first-child{color:var(--text);font-weight:600}
-.cmp td:last-child{color:#d6ffe4}
-.faq{border-bottom:1px solid var(--line);padding:4px 0}
-.faq summary{cursor:pointer;color:var(--text);font-weight:600;padding:10px 0;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"+ ";color:var(--muted)} .faq[open] summary::before{content:"− "}
-.faq p{margin:0 0 12px}
-footer.site{border-top:1px solid var(--line);padding:22px 0 10px;color:var(--muted);font-size:13px;text-align:center}
-footer.site a{color:var(--muted);cursor:pointer}
-.legal{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
-.legal a{color:var(--muted);text-decoration:underline;cursor:pointer}
-.hero .legal{margin-top:28px}
-.iconbtn.rec{border-color:#e5484d;color:#fff;background:#e5484d;animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}50%{box-shadow:0 0 0 7px rgba(229,72,77,0)}}
-#info{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;z-index:55;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 12px 20px}
-#info.show{display:flex}
-#info .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;width:min(560px,100%);font-size:14.5px;line-height:1.55}
-#info h2{margin:0 0 10px;font-size:17px} #info ul{padding-left:20px;margin:0 0 12px} #info li{margin:6px 0}
-.attlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.attlist:empty{display:none}
-.att{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 8px;font-size:12.5px;max-width:280px}
-.att img{width:28px;height:28px;object-fit:cover;border-radius:5px}
-.att .ic{font-size:15px}
-.att .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.att .st{color:var(--muted);white-space:nowrap}
-.att.err{border-color:#6a2f2f} .att.err .st{color:var(--err)}
-.att .x{background:none;border:0;padding:0 6px;color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
-.iconbtn{width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--line);color:var(--text);flex:none;cursor:pointer}
-.iconbtn:hover{border-color:#6b7590}
-.iconbtn svg{width:18px;height:18px}
-.composer.drag{border-color:var(--gpt);box-shadow:0 0 0 3px rgba(16,163,127,.25)}
-.qfiles{font-size:12.5px;color:var(--muted);margin-top:6px}
-.process{margin:6px 0 4px}
-.process>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 2px;list-style:none;user-select:none}
-.process>summary::-webkit-details-marker{display:none}
-.process>summary::before{content:"▸  "} .process[open]>summary::before{content:"▾  "}
-.process .round{margin-left:14px}
-.composer{background:var(--panel);border:1px solid #3a4150;border-radius:18px;padding:12px 12px 10px 16px;box-shadow:0 6px 30px rgba(0,0,0,.35);transition:border-color .15s,box-shadow .15s}
-.composer:focus-within{border-color:#6b7590;box-shadow:0 6px 30px rgba(0,0,0,.35),0 0 0 3px rgba(120,140,190,.15)}
-.composer textarea{width:100%;background:none;border:0;padding:4px 0;min-height:28px;font-size:16px}
-.composer textarea::placeholder{color:#a3abba}
-body.home.nokey .composer textarea{min-height:84px;font-size:17px}
-.cbar{display:flex;align-items:center;gap:10px;margin-top:8px}
-.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--muted);flex:1}
-.sendbtn{width:40px;height:40px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--text);color:var(--bg);border:0;flex:none}
-.sendbtn:disabled{opacity:.35}
-.sendbtn svg{width:18px;height:18px}
-.hero{max-width:860px;margin:0 auto;padding:9vh 0 24px}
-.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 10px;text-align:center;font-weight:700;letter-spacing:-.5px}
-.hero .sub{color:var(--muted);text-align:center;margin:0 auto 22px;max-width:600px;font-size:16px}
-.flow{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 26px;font-size:12.5px;color:var(--muted)}
-.flow span.st{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--panel2)}
-.flow span.ar{opacity:.5}
-.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px}
-.idea{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-size:14px;color:var(--text);line-height:1.35}
-.idea:hover{border-color:#4a5368;background:var(--panel2)}
-.idea small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
-.keycta{text-align:center;margin:0 0 18px;padding:12px;border:1px dashed #4a5368;border-radius:12px;color:var(--muted);font-size:14px}
-@media (max-width:600px){
-#demoTag{display:none}#setBtn .setlbl{display:none}#setBtn{padding:6px 8px!important}header .brand .logo{width:25px;height:24px}header .brand{gap:7px}
-@media (max-width:370px){header{padding-left:8px!important;padding-right:8px!important;gap:4px!important}header .brand{font-size:14px!important;gap:6px}#newBtn{padding:5px 8px!important}}
-.optsbtn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--panel2);color:var(--muted);font-size:13px}
-.opts{display:none;flex-basis:100%;gap:8px 12px;flex-wrap:wrap}
-.opts.open{display:flex}
-.flow{display:none}
-.hero h1{font-size:25px;margin-bottom:8px}
-.hero .sub{font-size:15px;margin-bottom:16px}
-body.home.nokey .composer textarea{min-height:56px}
-header{padding-left:12px;padding-right:12px;gap:6px}header .brand{font-size:15px;white-space:nowrap}header button{padding:5px 9px;font-size:13px;white-space:nowrap}.cbar{flex-wrap:wrap;gap:8px}.controls{order:-1;flex-basis:100%;gap:6px 10px}#micBtn{margin-left:auto}.hero{padding-top:4vh}.ideas{grid-template-columns:1fr 1fr}.idea{font-size:13px;padding:10px 12px}}
-#chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer;user-select:none;color:var(--muted);font-size:13px}
-.chip.on{color:#111;background:var(--c);border-color:var(--c);font-weight:650}
-.chip.nokey{opacity:.4}
-select{font:inherit;font-size:13px;background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b93a3' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 8px center;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 24px 4px 8px;-webkit-appearance:none;appearance:none}
-.row{display:flex;gap:8px;align-items:flex-end}
-textarea{resize:none;font:inherit;color:var(--text);outline:none;max-height:240px}
-.empty{color:var(--muted);text-align:center;margin:12vh auto 0;max-width:540px}
-.empty h2{color:var(--text);font-size:20px;margin:0 0 8px}
-#overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 12px 20px}
-#overlay.show{display:flex}
-#panel{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(560px,100%)}
-#panel h2{margin:0 0 4px;font-size:17px}
-#panel label{display:block;font-size:12px;color:var(--muted);margin:6px 0 3px}
-#keyStatus{font-size:13px;margin-top:8px;min-height:18px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));background:#1f3d2b;color:#d6ffe4;border:1px solid #2f6a46;border-radius:10px;padding:10px 16px;font-size:14px;z-index:60;display:none;max-width:90vw;text-align:center}
-#toast.bad{background:#3d1f1f;color:#ffd6d6;border-color:#6a2f2f}
-header .brand{cursor:pointer}
-#panel textarea{width:100%;font:inherit;font-size:14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 9px;resize:vertical;line-height:1.4}
-#panel input{width:100%;font:inherit;font-size:14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
-.prov{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
-.prov h3{margin:0;font-size:14px;color:var(--c);display:flex;justify-content:space-between;align-items:baseline}
-.prov h3 a{font-size:12px;color:var(--muted);font-weight:400}
-.two{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
-@media (max-width:520px){.two{grid-template-columns:1fr}}
-.dlgbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:6px}.chk input{width:auto}
-.note{font-size:12px;color:var(--muted);margin-top:4px}
-</style></head>
-<body class="home nokey">
-<header><button id="menuBtn" class="menubtn" type="button" aria-label="Your debates" title="Your debates"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="brand" href="/"><img src="/logo-mark.svg" width="27" height="26" alt="" class="logo">Ask Your Council</a><span id="demoTag"></span><span class="sp"></span>
-<button id="hdrCta" class="primary hdrcta" type="button" data-join="1">Get started</button><button id="shareBtn" type="button" aria-label="Share this debate" title="Share this debate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="setlbl">Share</span></button><button id="newBtn" aria-label="New debate" title="New debate"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="setlbl">New debate</span></button><button id="setBtn" aria-label="Settings" title="Settings"><svg class="gear" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="setlbl">Settings</span></button></header>
-<div id="app">
-<aside id="sidebar" aria-label="Your debates">
-  <button id="sbNew" class="sbnew" type="button">＋ New debate</button>
-  <input id="sbSearch" type="search" placeholder="Search your debates" autocomplete="off">
-  <nav id="sbList"></nav>
-</aside>
-<div id="sbBack"></div>
-<div id="main">
-<div id="thread">
-<div class="home-only">
-<section class="hero" id="hero">
-  <h1><span class="mkt">ChatGPT, Claude &amp; Grok argue it out. You get one answer you can send to a client.</span><span class="mem">What should the council decide?</span></h1>
-  <p class="sub">Ask once. They answer, challenge each other, and sign off on one decision memo: the verdict, where they disagreed, the risks and your next step. No more copying and pasting between chatbots.</p>
-  <div class="flow"><span class="st">Answer</span><span class="ar">→</span><span class="st">Debate ×<span id="flowN">2</span></span><span class="ar">→</span><span class="st">Vote</span><span class="ar">→</span><span class="st">Decision memo</span></div>
-  <div class="watch" id="watchDemo"><button type="button" id="watchBtn">▶ Watch the AIs debate a real question</button><small>About 45 seconds. A real recorded debate, free to watch.</small></div>
-  <div class="keycta" id="keyCta" hidden><b class="kt">Ready to put the council to work?</b><button class="primary getstarted" type="button" data-join="1">Get started →</button><span class="ks">Founding members $49/month · <a href="#pricing" class="seeprice">See pricing</a></span></div>
-  <noscript><p class="keycta">Ask Your Council runs in your browser. Please turn on JavaScript to use it.</p></noscript>
-  <div id="heroSlot"></div>
-  <div class="recent" id="recent" hidden></div>
-  <div class="ideas"><button class="idea" data-idea="0"><small>Reply</small>Draft a reply to a client who is pushing back on my price</button><button class="idea" data-idea="1"><small>Decide</small>Help me choose between two options and tell me which to pick</button><button class="idea" data-idea="2"><small>Pressure-test</small>Poke holes in my business idea before I spend money on it</button><button class="idea" data-idea="3"><small>Plan</small>Turn my rough notes into a clear step-by-step plan</button></div>
-  <div class="legal">Ask Your Council uses AI and can make mistakes. Check important info. <a data-info="1">How your data is handled</a></div>
-</section>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;line-height:1.12}
+h1{font-size:clamp(2.3rem,7vw,4rem)}
+h2{font-size:clamp(1.8rem,4.6vw,2.6rem);margin-bottom:14px}
+h3{font-size:1.25rem;margin-bottom:6px}
+p.lead{color:var(--muted);font-size:1.12rem;max-width:620px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.logo{position:relative;width:30px;height:22px}
+.logo i{position:absolute;width:16px;height:16px;border-radius:50%;mix-blend-mode:screen;opacity:.9}
+.logo i:nth-child(1){left:0;top:6px;background:var(--gpt)}
+.logo i:nth-child(2){left:7px;top:0;background:var(--claude)}
+.logo i:nth-child(3){left:14px;top:6px;background:var(--grok)}
+.navlinks{display:flex;gap:22px;align-items:center;font-size:.93rem;color:var(--muted)}
+.navlinks a{text-decoration:none;white-space:nowrap}
+.brand{white-space:nowrap}
+@media(max-width:480px){nav .wrap{gap:12px}.navlinks{gap:12px;font-size:.85rem}.brand{font-size:.92rem;gap:8px}.brand img{width:22px;height:21px}}
+.navlinks a:hover{color:var(--text)}
+.hide-m{display:none}
+@media(min-width:760px){.hide-m{display:inline}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:1rem;padding:15px 24px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-primary{background:var(--amber);color:#1A1203}
+.btn-primary:hover{background:var(--amber2)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--dim)}
+.btn-sm{padding:10px 16px;font-size:.9rem;border-radius:10px}
+.micro{font-size:.85rem;color:var(--dim);margin-top:12px}
+.hero{padding:56px 0 72px;border-top:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-200px -100px auto auto;width:600px;height:600px;background:radial-gradient(circle,rgba(245,165,36,.14),transparent 60%);pointer-events:none}
+.hero-grid{display:grid;gap:44px}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{margin:20px 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.88rem;color:var(--muted)}
+.trust span::before{content:"✓ ";color:var(--amber);font-weight:700}
+.result{background:linear-gradient(180deg,#1D2027,#16181D);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+.q{font-size:.95rem;color:var(--muted);margin-bottom:14px}
+.q b{color:var(--text);font-weight:600}
+.verdict-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,165,36,.12);color:var(--amber2);font-weight:700;font-size:.85rem;padding:7px 12px;border-radius:999px;margin-bottom:12px}
+.answer{font-size:1.05rem;font-weight:500;margin-bottom:16px}
+.votes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.vote{display:flex;align-items:center;gap:6px;font-size:.82rem;padding:6px 10px;border-radius:9px;background:var(--bg2);border:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%}
+.vote .no{color:#FF8A7A;font-weight:700}
+.vote .yes{color:#7BE3B4;font-weight:700}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+details summary{cursor:pointer;font-weight:600;font-size:.92rem;list-style:none;display:flex;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--amber);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);font-size:.92rem;margin-top:10px}
+.grid{display:grid;gap:16px;margin-top:34px}
+@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card p{color:var(--muted)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(245,165,36,.12);color:var(--amber);font-weight:800;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin:26px 0 8px;flex-wrap:wrap}
+.tabs div{background:var(--card);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:9px 14px;font-size:.88rem;color:var(--muted)}
+.pain{display:grid;gap:12px;margin-top:20px}
+.pain li{list-style:none;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+.pain li b{color:var(--text)}
+.demo{display:grid;gap:14px;margin-top:30px}
+.msg{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+.msg .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.msg p{color:var(--muted);font-size:.96rem}
+.msg.final{border-color:rgba(245,165,36,.5);background:linear-gradient(180deg,rgba(245,165,36,.08),var(--card))}
+.round{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-top:8px}
+.list{list-style:none;display:grid;gap:10px;margin-top:12px}
+.list li{color:var(--muted);padding-left:26px;position:relative}
+.list li::before{position:absolute;left:0;font-weight:800}
+.yes-list li::before{content:"✓";color:var(--amber)}
+.no-list li::before{content:"✕";color:var(--dim)}
+.pricing{display:grid;gap:18px;margin-top:34px}
+@media(min-width:860px){.pricing{grid-template-columns:1.25fr .9fr;align-items:stretch}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.plan.main{border:1.5px solid var(--amber);position:relative;background:linear-gradient(180deg,rgba(245,165,36,.07),var(--card) 40%)}
+.ribbon{position:absolute;top:-13px;left:24px;background:var(--amber);color:#1A1203;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.price{font-family:Fraunces,serif;font-size:3rem;font-weight:700;margin:8px 0 2px}
+.price small{font-family:Inter,sans-serif;font-size:1rem;color:var(--muted);font-weight:500}
+.plan .sub{color:var(--muted);margin-bottom:18px}
+.plan ul{list-style:none;display:grid;gap:10px;margin:6px 0 24px;flex:1}
+.plan li{padding-left:26px;position:relative;color:#D9D6CF;font-size:.96rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--amber);font-weight:800}
+.fine{font-size:.82rem;color:var(--dim);margin-top:12px}
+.quote{font-family:Fraunces,serif;font-size:clamp(1.3rem,3.4vw,1.8rem);line-height:1.35;max-width:820px}
+.cite{color:var(--dim);font-size:.9rem;margin-top:14px}
+.faq{display:grid;gap:10px;margin-top:28px;max-width:820px}
+.faq details{padding:18px 20px;background:var(--card)}
+.faq summary{font-size:1rem}
+.final-cta{text-align:center}
+.final-cta .lead{margin:0 auto 26px}
+form{max-width:520px;margin:0 auto;display:grid;gap:12px;text-align:left}
+label{font-size:.85rem;color:var(--muted);font-weight:600}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px;font:inherit;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(245,165,36,.5);border-color:transparent}
+textarea{min-height:90px;resize:vertical}
+.notice{display:none;max-width:520px;margin:16px auto 0;padding:22px;border-radius:16px;text-align:left}
+.notice.ok{border:1px solid var(--amber);background:rgba(245,165,36,.07)}
+.notice.warn{border:1px solid #FF8A7A;background:rgba(255,138,122,.07)}
+.notice p{color:var(--muted);margin-top:6px}
+.notice .btn{margin-top:14px}
+.notice code{color:var(--text);word-break:break-all}
+footer{border-top:1px solid var(--line);padding:34px 0 calc(110px + env(safe-area-inset-bottom));color:var(--dim);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,15,18,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between}
+.sticky .s-txt{font-size:.82rem;color:var(--muted);line-height:1.3}
+.sticky .s-txt b{color:var(--text);display:block;font-size:.92rem}
+@media(min-width:900px){.sticky{display:none}footer{padding-bottom:34px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://askyourcouncil.com/#org", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "logo": "https://askyourcouncil.com/icon-512.png"}, {"@type": "WebSite", "@id": "https://askyourcouncil.com/#website", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "WebApplication", "@id": "https://askyourcouncil.com/#app", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "description": "Ask ChatGPT, Claude and Grok the same question at once. They answer independently, debate each other's reasoning, then vote on one recommendation, showing who still disagrees and why.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser): iPhone, Android, Mac, Windows", "offers": [{"@type": "Offer", "name": "Founding Pro", "price": "49", "priceCurrency": "USD", "description": "Monthly credit allowance for full councils; founding price locked while subscribed", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Decision Pack", "price": "29", "priceCurrency": "USD", "description": "3 full councils on your own decisions, no subscription"}], "featureList": ["Ask GPT, Claude and Grok at once", "Decision memo: verdict, disagreements, risks and next step", "Saved business profile so answers fit your situation", "0 to 10 rounds of AI-to-AI debate", "Final answer voted on by every AI, with agreement shown", "Attach PDF, Word, Excel, text and image files", "Voice input and read-aloud answers", "Works on phone and desktop"], "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "FAQPage", "@id": "https://askyourcouncil.com/#faq", "mainEntity": [{"@type": "Question", "name": "Why not just ask ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part."}}, {"@type": "Question", "name": "If all three agree, is the answer correct?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself."}}, {"@type": "Question", "name": "Is this legal, tax or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional."}}, {"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "Each plan includes a monthly credit allowance. A standard council uses a set number of credits, and long files or extra debate rounds use more. Your usage bar always shows what's left. Monthly credits reset each month; top-ups you buy carry over for 12 months. There's no unlimited tier, which is how we keep the price fair."}}, {"@type": "Question", "name": "Why is there no free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions."}}, {"@type": "Question", "name": "Does this replace my ChatGPT or Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep those for everyday work. Use the council for decisions where being wrong costs you money."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anytime, in one click. If you cancel a founding plan, you give up the locked $49 price."}}]}]}</script>
+</head>
+<body>
 
-<main class="seo">
-  <section>
-    <h2>How Ask Your Council works</h2>
-    <ol class="steps">
-      <li><b>Ask once.</b> Type, speak or attach a document. Your question goes to GPT, Claude and Grok at the same time.</li>
-      <li><b>Independent answers.</b> Each AI answers on its own, without seeing the others, so you get genuinely different perspectives.</li>
-      <li><b>Debate rounds.</b> Each AI reads the others' answers, points out what they got right and wrong, and improves its own. You choose 0 to 10 rounds; 3 is recommended.</li>
-      <li><b>Vote and final answer.</b> One AI drafts the final answer and every AI votes Agree or Object. Objections get fixed, and you see whether all of them agreed.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Why ask more than one AI?</h2>
-    <p>ChatGPT, Claude and Grok are built by different companies, trained on different data and tuned in different ways, so they have different strengths and different blind spots. Any one of them can give a wrong answer that sounds completely confident.</p>
-    <p>Having models check each other is a proven way to catch those mistakes. Researchers at MIT and Google found that when several AI models debate their answers over multiple rounds, their final answers become more accurate and contain fewer made-up facts (<a href="https://arxiv.org/abs/2305.14325" rel="noopener">Du et al., "Improving Factuality and Reasoning in Language Models through Multiagent Debate"</a>). Ask Your Council puts that idea in one chat box.</p>
-  </section>
-
-  <section>
-    <h2>What people use it for</h2>
-    <ul class="uses">
-      <li><b>Business decisions:</b> pricing, hiring, which offer to accept, whether to expand.</li>
-      <li><b>Replies that matter:</b> negotiations, tough client emails, follow-ups.</li>
-      <li><b>Pressure-testing ideas:</b> find the holes in a plan before you spend money.</li>
-      <li><b>Reviewing documents:</b> summarize a contract, proposal or financials and flag what to question.</li>
-      <li><b>Research questions:</b> get a balanced answer and see where the experts' views split.</li>
-      <li><b>Writing:</b> drafts that three editors have already reviewed.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Ask Your Council vs. using one chatbot</h2>
-    <div class="tablewrap"><table class="cmp">
-      <thead><tr><th></th><th>One AI chatbot</th><th>Ask Your Council</th></tr></thead>
-      <tbody>
-        <tr><td>AI perspectives</td><td>One</td><td>GPT, Claude and Grok together, with room to add more</td></tr>
-        <tr><td>Checks its own work</td><td>No</td><td>Yes: the AIs critique each other</td></tr>
-        <tr><td>Shows disagreement</td><td>No</td><td>Yes: you see who disagrees and why</td></tr>
-        <tr><td>Final answer</td><td>One model's opinion</td><td>Voted on by every AI</td></tr>
-        <tr><td>Comparing AIs</td><td>Copy and paste between apps</td><td>Automatic, in one chat box</td></tr>
-      </tbody>
-    </table></div>
-    <p class="more">Curious how the models differ? Read <a href="/chatgpt-vs-claude-vs-grok/">ChatGPT vs Claude vs Grok: which AI is best?</a></p>
-  </section>
-
-  <section id="pricing">
-    <h2>Simple pricing</h2>
-    <p>Every option includes the full council: ChatGPT, Claude and Grok debating every question. <span class="soon">Memberships open soon</span></p>
-    <div class="plans"><div class="plan pop">
-      <div class="badge">Founding member</div><h3>Council membership</h3><p class="who">For consultants and owners making calls that cost real money</p>
-      <div class="price"><span class="amt">$49</span><span class="per">/month</span></div>
-      <div class="billed">Founding price, locked in while you stay a member</div>
-      <button class="primary planbtn" type="button" data-plan="Founding membership">Become a founding member</button>
-      <ul><li>ChatGPT, Claude &amp; Grok debate every question</li><li>Decision memo: verdict, disagreements, risks, next step</li><li>Monthly usage included, with a live meter so you always know what's left</li><li>Upload PDFs, Word, Excel and photos</li><li>Saved debate history and branded share images</li><li>Cancel anytime</li></ul>
-    </div><div class="plan">
-      <h3>Single decision</h3><p class="who">Not ready for monthly? Bring one big decision.</p>
-      <div class="price"><span class="amt">$29</span><span class="per"> one time</span></div>
-      <div class="billed">No subscription</div>
-      <button class="planbtn" type="button" data-plan="Single decision">Get a single decision</button>
-      <ul><li>Enough usage to work one big decision from every angle</li><li>Same full council and decision memo</li><li>Great for a pricing change, a hire or a contract</li></ul>
-    </div></div>
-    <p class="extra"><b>Need more?</b> Members can add $10 top-ups anytime. Auto-refill is off unless you turn it on, and you set a monthly cap so there are no surprise bills. Monthly usage resets each month; top-ups you buy carry over for 12 months.</p>
-    <p class="fine">Usage depends on the question: quick questions use little, long documents and extra rounds use more. The meter shows what you have left before every debate.</p>
-    <div class="betabox"><span><b>Beta tester?</b> Enter the access key you were sent.</span><button type="button" class="mini" data-beta="1">Enter access key</button></div>
-  </section>
-
-
-  <section>
-    <h2>Frequently asked questions</h2>
-    <details class="faq"><summary>What is Ask Your Council?</summary><p>Ask Your Council is a web app that sends one question to several leading AI models at once (currently ChatGPT&#x27;s GPT, Anthropic&#x27;s Claude and xAI&#x27;s Grok). The AIs answer independently, critique and improve each other&#x27;s answers over several debate rounds, then vote on one final answer. You see the agreed answer first, plus every round of the debate if you want it.</p></details>
-<details class="faq"><summary>Is asking several AIs better than using ChatGPT alone?</summary><p>For questions where a wrong answer is costly, usually yes. Each AI is trained differently and has its own blind spots, and any single model can state something wrong with confidence. When several models review each other&#x27;s work, mistakes are more likely to be caught, and you can see exactly where they disagree. For quick everyday lookups, one AI is fine.</p></details>
-<details class="faq"><summary>Can Ask Your Council replace my ChatGPT or Claude subscription?</summary><p>For most people, no, and it isn&#x27;t meant to. Use ChatGPT or Claude for everyday tasks. Use Ask Your Council for the decisions where being wrong costs you money: pricing, hiring, contracts and big replies. ChatGPT, Claude and Grok answer, debate and agree, so you get a checked answer instead of one AI&#x27;s guess, like getting a second and third opinion before you commit. Some people who pay for two AI subscriptions just to double-check answers find they can drop one.</p></details>
-<details class="faq"><summary>Which AI models are on the council?</summary><p>GPT (from OpenAI, the model behind ChatGPT), Claude (from Anthropic) and Grok (from xAI), with Google&#x27;s Gemini available as an optional extra member. You can switch any of them on or off for a question. As new leading models launch, they can be added to the council.</p></details>
-<details class="faq"><summary>How much does it cost?</summary><p>Founding membership is $49 a month, locked in while you stay a member, and includes monthly usage with a live meter. Not ready for monthly? A single decision is $29 one time. Members can add $10 top-ups anytime; auto-refill is off unless you turn it on, with a monthly cap you set. Monthly usage resets each month; top-ups you buy carry over for 12 months. Memberships are opening soon.</p></details>
-<details class="faq"><summary>Can I upload documents and images?</summary><p>Yes. Tap the paperclip to attach PDFs, Word documents, Excel spreadsheets, CSV and text files, photos or screenshots. Every AI on the council reads them in every round.</p></details>
-<details class="faq"><summary>How many debate rounds should I choose?</summary><p>Two rounds is the recommended default and is enough for most decisions. Choose 0 for a fast, cheap answer, or up to 10 rounds for very hard questions. More rounds take longer and cost more.</p></details>
-<details class="faq"><summary>Do the AIs always agree?</summary><p>No, and that is useful. After the debate, every AI votes on the final answer. You see whether all of them agreed or, for example, 2 of 3, along with a note on who disagreed and why.</p></details>
-<details class="faq"><summary>Does it work on my phone?</summary><p>Yes. Ask Your Council runs in any modern browser on iPhone, Android, Mac or PC. On iPhone, open it in Safari, tap Share, then Add to Home Screen to use it like an app. You can also type by voice and have answers read aloud.</p></details>
-<details class="faq"><summary>Is my data private?</summary><p>Your saved debates are stored in your own browser. Your questions and files are sent through OpenRouter to the AI companies (OpenAI, Anthropic and xAI) to generate answers, and their privacy policies apply.</p></details>
-  </section>
-
-  <footer class="site">© 2026 Ask Your Council · <a href="/chatgpt-vs-claude-vs-grok/">ChatGPT vs Claude vs Grok</a> · <a data-info="1">How your data is handled</a></footer>
-</main>
-</div>
-<div class="wrap" id="tw"></div></div>
-<footer><div class="wrap" id="dock">
-  <div class="composer" id="composer">
-    <div class="usage" id="usage" hidden title="Tap for details"><div class="ubar"><i id="ubarFill"></i></div><span id="usageTxt"></span></div>
-    <div class="attlist" id="attList"></div>
-    <textarea id="input" rows="1" placeholder="Ask the council anything…"></textarea>
-    <input type="file" id="fileIn" multiple hidden accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,.html,.htm,.rtf,.xml,.tsv,.log">
-    <div class="cbar">
-      <button class="iconbtn" id="attachBtn" type="button" aria-label="Attach files" title="Attach files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
-      <div class="controls">
-        <span id="chips" title="Tap an AI to switch it on or off"></span>
-        <button type="button" class="optsbtn" id="optsBtn" aria-expanded="false"></button>
-        <span class="opts" id="opts"><span title="How many times the AIs critique each other and improve their answers">Rounds <select id="rounds"><option value="0">0 · quick</option><option value="1">1</option><option value="2">2 · recommended</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></span>
-        <span title="Which AI combines everyone's answers into the final answer the others vote on">Final answer by <select id="chair"></select></span>
-        <span title="Standard: faster, cheaper models debate and the top model writes the final memo. Premium: top models in every round.">Quality <select id="mode"><option value="standard">Standard · saves credit</option><option value="premium">Premium · top models</option></select></span></span>
-      </div>
-      <button class="iconbtn" id="cOpts" type="button" aria-label="Debate options" title="Debate options"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
-      <button class="iconbtn" id="micBtn" type="button" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg></button>
-      <button class="sendbtn" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><img src="/logo-mark.svg" width="27" height="26" alt="">Ask Your Council</a>
+    <div class="navlinks">
+      <a href="#how" class="hide-m">How it works</a>
+      <a href="#demo" class="hide-m">Example</a>
+      <a href="#pricing" class="hide-m">Pricing</a>
+      <a href="/app/?signin=1">Sign in</a>
+      <a href="#reserve" class="btn btn-primary btn-sm js-cta-short">Reserve spot</a>
     </div>
   </div>
-  <div class="legal">Ask Your Council uses AI and can make mistakes. Check important info. <a data-info="1">How your data is handled</a></div>
-</div></footer>
-</div></div>
+</nav>
 
-<div id="overlay"><div id="panel">
-  <h2>Settings</h2>
-  <p class="setup" id="setupSteps">Beta testers: paste the access key you were sent.</p>
-  <label>Access key</label>
-  <input type="password" autocomplete="off" id="keyIn" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-  <div id="keyStatus"></div>
-  <div class="note">Your key is saved only in this browser.</div>
-  <label for="profileIn" style="margin-top:16px">About you &amp; your business <span class="muted">(optional)</span></label>
-  <textarea id="profileIn" rows="4" maxlength="2000" placeholder="e.g. I'm an independent consultant who helps small service businesses with pricing. Clients are 5–50 employees. I prefer direct, practical advice."></textarea>
-  <div class="note">The council reads this with every question so answers fit your situation. Saved only in this browser.</div>
-  <details class="adv" id="costBox" hidden><summary>Cost tracker: what your debates cost</summary><div id="costReport"></div>
-  <button type="button" class="mini" id="costReset" style="margin-top:8px">Reset tracker</button></details>
-  <details class="adv"><summary>Advanced: choose AI models, replay saved debates</summary><div id="provFields"></div>
-  <div class="prov"><h3 style="color:var(--text)">Replay a saved debate</h3><div class="note">Open a debate you saved with the Save button to watch it play back.</div>
-  <input type="file" id="replayIn" accept=".json,application/json" style="margin-top:8px"></div></details>
-  <div class="dlgbtns"><button id="cancelSet" type="button">Cancel</button><button class="primary" id="saveSet" type="button">Save</button></div>
-</div></div>
-<button type="button" id="live" hidden></button>
-<div id="toast"></div>
-<div id="sitePrev" role="dialog" aria-modal="true" aria-label="Website preview">
-  <div class="sp-bar"><button type="button" class="mini" id="spClose">✕ Close</button><span class="sp-t">Preview</span><button type="button" class="primary mini" id="spLink">Get shareable link</button></div>
-  <iframe id="spFrame" title="Website preview" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">When being wrong costs money, don't trust one AI</span>
+      <h1>Before you make the call, <em>make the AIs argue.</em></h1>
+      <p class="lead">Ask once. ChatGPT, Claude and Grok answer independently, challenge each other, then vote. You get one recommendation you can defend, plus who still disagrees and why.</p>
+      <div class="cta-row">
+        <a href="#reserve" class="btn btn-primary js-cta">Reserve a founding spot</a>
+        <a href="#demo" class="btn btn-ghost">Explore an example ↓</a>
+      </div>
+      <p class="micro js-cta-note">Founding Pro: $49/mo, price locked for the first 40 members. Checkout opens to reserved members first.</p>
+      <div class="trust"><span>3 top AI models</span><span>Visible dissent</span><span>Files &amp; screenshots</span><span>Cancel anytime</span></div>
+    </div>
+
+    <div class="result" aria-label="Example council result">
+      <span class="tag">Illustrative example</span>
+      <p class="q"><b>Question:</b> I run a 40-client landscaping business. Should I raise prices 15% or 8% this spring?</p>
+      <div class="verdict-badge">● 2 of 3 agree</div>
+      <p class="answer">Raise existing clients 10% with 60 days' notice, and quote new clients at 15%. Lock your top 8 accounts at 10% for two years in exchange for a signed renewal.</p>
+      <div class="votes">
+        <div class="vote"><span class="dot" style="background:var(--claude)"></span>Claude <span class="yes">Agree</span></div>
+        <div class="vote"><span class="dot" style="background:var(--gpt)"></span>GPT <span class="yes">Agree</span></div>
+        <div class="vote"><span class="dot" style="background:var(--grok)"></span>Grok <span class="no">Object</span></div>
+      </div>
+      <details>
+        <summary>Why Grok objected</summary>
+        <p>"If spring demand is soft, losing even 3 weekly accounts wipes out most of the gain. Start at 8%, then test 15% on new quotes for 30 days before touching existing clients."</p>
+      </details>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The problem</span>
+    <h2>You already don't trust one AI. That's why you have three tabs open.</h2>
+    <div class="tabs"><div>ChatGPT</div><div>Claude</div><div>Grok</div><div>Notes.txt</div></div>
+    <ul class="pain">
+      <li><b>You paste the same question three times</b> and get three confident, different answers.</li>
+      <li><b>You reconcile them by hand,</b> and you're still not sure which one to trust.</li>
+      <li><b>Every AI sounds certain,</b> even when it's wrong. On a pricing call, a hire or a contract, that's expensive.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>One question. Three minds. One answer you can defend.</h2>
+    <div class="grid g3">
+      <div class="card"><div class="num">1</div><h3>Ask once</h3><p>Type your decision, or attach the proposal, contract, spreadsheet or screenshot. Voice works too.</p></div>
+      <div class="card"><div class="num">2</div><h3>They debate</h3><p>GPT, Claude and Grok answer on their own, then critique and improve each other's reasoning over 1–3 rounds.</p></div>
+      <div class="card"><div class="num">3</div><h3>They vote</h3><p>A chair drafts the final answer. Every AI votes Agree or Object, objections get fixed, and you see exactly who still disagrees.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <span class="eyebrow">Illustrative example</span>
+    <h2>Watch a pricing decision get argued out</h2>
+    <p class="lead">You see the final answer first. The full debate is one tap away whenever you want to check the reasoning.</p>
+    <div class="demo">
+      <div class="round">Round 1: independent answers</div>
+      <div class="msg"><div class="who"><span class="dot" style="background:var(--gpt)"></span>GPT</div><p>Go 15%. Your costs rose about 12% on fuel, labor and insurance. A small raise just delays a bigger one next year.</p></div>
+      <div class="msg"><div class="who"><span class="dot" style="background:var(--claude)"></span>Claude</div><p>Split it. Weekly clients are your recurring base, so protect them with a smaller raise and charge new clients market rate.</p></div>
+      <div class="msg"><div class="who"><span class="dot" style="background:var(--grok)"></span>Grok</div><p>8%. Churn risk is the real cost. Replacing a weekly account takes months of quoting.</p></div>
+      <div class="round">Round 2: critique</div>
+      <div class="msg"><div class="who"><span class="dot" style="background:var(--claude)"></span>Claude → GPT</div><p>15% across the board ignores that your top accounts are probably the most price-aware. Offer them a rate lock in exchange for a renewal.</p></div>
+      <div class="round">Final answer · 2 of 3 agree</div>
+      <div class="msg final"><div class="who">⚖️ Council recommendation</div><p style="color:var(--text)">Existing clients +10% with 60 days' notice. New quotes at +15%. Top 8 accounts locked at +10% for 2 years with a signed renewal. Review churn after 60 days.<br><br><span style="color:var(--muted)">Dissent (Grok): if spring demand looks soft, start at 8% and test 15% on new quotes first.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Who it's for</span>
+    <h2>Use ChatGPT for everyday tasks. Use the council when it matters.</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Built for</h3>
+        <ul class="list yes-list">
+          <li>Small business owners setting prices or deciding on a hire</li>
+          <li>Consultants who can't walk into a client meeting confidently wrong</li>
+          <li>Dealmakers drafting a negotiation reply or reviewing terms</li>
+          <li>Anyone already paying for 2+ AIs and copy-pasting between them</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Not built for</h3>
+        <ul class="list no-list">
+          <li>Quick everyday questions (your ChatGPT plan is fine for those)</li>
+          <li>Unlimited casual chatting</li>
+          <li>Replacing your lawyer, CPA or financial advisor</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <span class="eyebrow">Pricing</span>
+    <h2>One plan. No fluff. Founding price locked for life.</h2>
+    <p class="lead">There's no free tier, because every council runs three premium AIs on real compute. If you're not sure yet, start with a Decision Pack.</p>
+    <div class="pricing">
+      <div class="plan main">
+        <span class="ribbon">Founding member · first 40</span>
+        <h3>Founding Pro</h3>
+        <div class="price">$49<small> /month</small></div>
+        <p class="sub">For people who make money decisions every week.</p>
+        <ul>
+          <li>A monthly credit allowance for full councils, published before checkout</li>
+          <li>GPT, Claude and Grok on every council</li>
+          <li>Multi-round debate, chair draft and sign-off vote</li>
+          <li>See who disagreed and why, every time</li>
+          <li>Attach PDFs, Word, Excel/CSV and screenshots</li>
+          <li>Saved history, export and voice input</li>
+          <li>$49 locked for life while you stay subscribed</li>
+        </ul>
+        <a href="#reserve" class="btn btn-primary js-cta" data-plan="pro">Reserve a founding spot</a>
+        <p class="fine">Need more? Add $10 credit top-ups anytime. Auto-refill is off by default. Cancel anytime.</p>
+      </div>
+      <div class="plan">
+        <h3>Decision Pack</h3>
+        <div class="price">$29<small> one-time</small></div>
+        <p class="sub">Have one big call coming up? Start here.</p>
+        <ul>
+          <li>3 full councils on your own decisions</li>
+          <li>Same models, debate and vote as Pro</li>
+          <li>No subscription</li>
+          <li>Full $29 credited toward Founding Pro if you upgrade within 7 days</li>
+        </ul>
+        <a href="#reserve" class="btn btn-ghost js-cta-pack" data-plan="pack">Reserve a Decision Pack</a>
+        <p class="fine">Not sure yet? Explore the example council above at no cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Why debate works</span>
+    <p class="quote">"Multiple language models debating their answers over several rounds improved factual accuracy and reasoning compared with a single model."</p>
+    <p class="cite">Summary of Du et al., 2023, "Improving Factuality and Reasoning in Language Models through Multiagent Debate" (MIT &amp; Google Brain). <a href="https://arxiv.org/abs/2305.14325" rel="noopener">Read the paper</a> · <a href="/chatgpt-vs-claude-vs-grok/">ChatGPT vs Claude vs Grok: which to trust?</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>Straight answers</h2>
+    <div class="faq">
+      <details><summary>Why not just ask ChatGPT?</summary><p>For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part.</p></details>
+      <details><summary>If all three agree, is the answer correct?</summary><p>Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself.</p></details>
+      <details><summary>Is this legal, tax or financial advice?</summary><p>No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional.</p></details>
+      <details><summary>How do credits work?</summary><p>Each plan includes a monthly credit allowance. A standard council uses a set number of credits, and long files or extra debate rounds use more. Your usage bar always shows what's left. Monthly credits reset each month; top-ups you buy carry over for 12 months. There's no unlimited tier, which is how we keep the price fair.</p></details>
+      <details><summary>Why is there no free trial?</summary><p>Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions.</p></details>
+      <details><summary>Does this replace my ChatGPT or Claude subscription?</summary><p>No. Keep those for everyday work. Use the council for decisions where being wrong costs you money.</p></details>
+      <details><summary>Can I cancel?</summary><p>Yes, anytime, in one click. If you cancel a founding plan, you give up the locked $49 price.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="reserve" class="final-cta">
+  <div class="wrap">
+    <span class="eyebrow">Founding members</span>
+    <h2>Your next big decision deserves more than one opinion.</h2>
+    <p class="lead">Reserve one of 40 founding spots at $49/mo, locked for life. Reserved members get checkout access first, plus a personal onboarding council on a real decision.</p>
+
+    <form id="reserveForm">
+      <div>
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
+      </div>
+      <div>
+        <label for="plan">I'm interested in</label>
+        <select id="plan" name="plan">
+          <option value="Founding Pro ($49/mo)">Founding Pro ($49/mo)</option>
+          <option value="Decision Pack ($29 one-time)">Decision Pack ($29 one-time)</option>
+        </select>
+      </div>
+      <div>
+        <label for="decision">What decision would you bring to the council? (optional)</label>
+        <textarea id="decision" name="decision" placeholder="e.g. Should I take a lower retainer for a 12-month contract?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" id="submitBtn">Reserve my founding spot</button>
+      <p class="micro" style="text-align:center">No payment today. We'll email you when checkout opens.</p>
+    </form>
+
+    <div class="notice ok" id="thanks">
+      <h3>You're on the founding list. 🎉</h3>
+      <p>We received your reservation and will email you before checkout opens. If you shared a decision, we may run it through the council for you as a preview.</p>
+    </div>
+
+    <div class="notice warn" id="fallback">
+      <h3 id="fbTitle">Almost there: please email us</h3>
+      <p id="fbText">Online reservations aren't connected yet. Your spot is <b>not saved</b> until you send us an email at <code class="js-email"></code>.</p>
+      <a class="btn btn-primary btn-sm" id="mailBtn" href="#">Open email draft</a>
+      <p style="font-size:.85rem">The draft opens in your mail app. You still need to press <b>Send</b>. No mail app? Copy the address above and email us from any inbox.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ask Your Council · <a href="/chatgpt-vs-claude-vs-grok/">ChatGPT vs Claude vs Grok</a> · <a href="/app/?signin=1">Beta tester sign in</a></span>
+    <span>Not legal, tax or financial advice. AI can be wrong, even when it agrees.</span>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div class="s-txt"><b>Founding Pro · $49/mo</b>First 40 members, locked for life</div>
+  <a href="#reserve" class="btn btn-primary btn-sm js-cta-short">Reserve</a>
 </div>
-<div id="shareDlg" role="dialog" aria-modal="true" aria-label="Share this debate"><div class="box">
-  <h2>Share this debate</h2>
-  <img id="shareImg" alt="Preview of the share image">
-  <p class="note">Check it before posting: it shows your question and the council's verdict.</p>
-  <button class="primary" type="button" id="shareImgBtn">Share image</button>
-  <button type="button" id="shareTxtBtn">Share full debate as text</button>
-  <button type="button" id="shareClose">Close</button>
-</div></div>
-<div id="join"><div class="box">
-  <img src="/logo-mark.svg" width="48" height="46" alt="" style="display:block;margin:0 auto 12px">
-  <h2>Memberships open soon</h2>
-  <p id="joinPlan" class="jp"></p>
-  <p>We're putting the finishing touches on accounts and billing. Soon you'll sign in with Google or email, pick a plan and start right away.</p>
-  <button type="button" class="primary jbtn" id="joinWatch" hidden>▶ Watch a real debate</button>
-  <button type="button" class="jbtn" data-close-join="1">See how it works</button>
-  <div class="betabox"><span><b>Beta tester?</b> Enter the access key you were sent.</span><button type="button" class="mini" data-beta="1">Enter access key</button></div>
-  <button type="button" class="jx" data-close-join="1" aria-label="Close">×</button>
-</div></div>
-<div id="info"><div class="box">
-  <h2>How Ask Your Council handles your data</h2>
-  <ul>
-    <li><b>Beta access keys</b> are saved only in this browser on this device.</li>
-    <li><b>Your questions and files</b> go from your device to OpenRouter, which passes them to Anthropic (Claude), OpenAI (GPT) and xAI (Grok) to get answers. Their privacy policies apply to that data.</li>
-    <li><b>Your saved debates</b> are currently stored only in this browser. Deleting a debate or clearing your browser data removes them.</li>
-    <li><b>Voice input</b> uses your phone's or browser's built-in speech recognition.</li>
-    <li><b>Answers are AI-generated and can be wrong.</b> They are not legal, financial or medical advice. Check anything important with a qualified professional.</li>
-  </ul>
-  <div class="dlgbtns"><button class="primary" type="button" id="infoClose">Got it</button></div>
-</div></div>
 
 <script>
-const $ = s => document.querySelector(s);
-const COLORS = {claude:'var(--claude)', gpt:'var(--gpt)', grok:'var(--grok)', gemini:'var(--gemini)'};
-const DEFAULT_PROV = [
-  {id:'claude', name:'Claude', model:'anthropic/claude-opus-5.5', std:'anthropic/claude-sonnet-5.5'},
-  {id:'gpt',    name:'GPT',    model:'openai/gpt-6.2-sol',        std:'openai/gpt-6.2-sol'},
-  {id:'grok',   name:'Grok',   model:'x-ai/grok-4.7',             std:'x-ai/grok-4.7'},
-  {id:'gemini', name:'Gemini', model:'',                          std:''},
-];
-const APP_VERSION = '202612022218';
-// Self-update: if a newer version is published, reload once onto it (bypassing the browser cache).
-async function checkVersion(){
-  try {
-    const r = await fetch('/version.json?t=' + Date.now(), {cache:'no-store'});
-    const v = r.ok && (await r.json()).v;
-    if (!v || v === APP_VERSION || busy) return;
-    if (sessionStorage.getItem('council.reloadedFor') === v) return;
-    sessionStorage.setItem('council.reloadedFor', v);
-    location.replace(location.pathname + '?v=' + v + location.hash);
-  } catch(e) {}
-}
-(() => { try { if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); } catch(e) {} })();
-setTimeout(checkVersion, 1500);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
-let busy = false, costAcc = 0;
-// Owner-only tools (cost tracker): open askyourcouncil.com/?owner=1 once on your own device; ?owner=0 turns it off.
-(() => { try { const o = new URLSearchParams(location.search).get('owner'); if (o === '1' || o === '0') { localStorage.setItem('council.owner', o); history.replaceState(null, '', location.pathname + location.hash); } } catch(e) {} })();
+/* ===== EDIT THESE BEFORE LAUNCH ===== */
+const CONFIG = {
+  formEndpoint: "",             // REQUIRED before launch: Formspree (https://formspree.io/f/xxxx) or similar
+  contactEmail: "hello@askyourcouncil.com", // an inbox you actually check
+  checkoutOpen: false,          // set true ONLY when Stripe checkout actually grants access
+  stripeProLink: "",            // Stripe Payment Link for Founding Pro
+  stripePackLink: ""            // Stripe Payment Link for Decision Pack (also usable for a manual paid pilot)
+};
+/* ==================================== */
 
-function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
-let settings = (() => { try { return JSON.parse(store('council.settings') || 'null'); } catch(e) { return null; } })() || {key:'', models:{}};
-settings.models = settings.models || {}; settings.profile = settings.profile || '';
-// forget old built-in defaults that got saved as overrides, so upgrades apply
-for (const [k, olds] of Object.entries({gpt:['openai/gpt-5.6-sol','openai/gpt-6.1-sol'], 'gpt.std':['openai/gpt-6.1-sol'], claude:['anthropic/claude-opus-5.5'], grok:['x-ai/grok-4.7']})) if (olds.includes(settings.models[k])) delete settings.models[k];
-// ---------- saved debates (browser storage) ----------
-const CHAT_INDEX = 'council.chats';
-let chatIndex = (() => { try { return JSON.parse(store(CHAT_INDEX) || '[]') || []; } catch(e) { return []; } })();
-let lastSig = '';
-function saveIndex(){ store(CHAT_INDEX, JSON.stringify(chatIndex)); }
-const idb = (() => {
-  let dbp = null;
-  function open(){
-    if (!dbp) dbp = new Promise((res, rej) => {
-      try { const r = indexedDB.open('askyourcouncil', 1); r.onupgradeneeded = () => r.result.createObjectStore('chats', {keyPath:'id'}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }
-      catch(e) { rej(e); }
+document.querySelectorAll('.js-email').forEach(el => el.textContent = CONFIG.contactEmail);
+
+if (CONFIG.checkoutOpen && CONFIG.stripeProLink) {
+  document.querySelectorAll('.js-cta').forEach(a => { a.textContent = 'Join Founding Pro · $49/mo'; a.href = CONFIG.stripeProLink; });
+  document.querySelectorAll('.js-cta-short').forEach(a => { a.textContent = 'Join · $49/mo'; a.href = CONFIG.stripeProLink; });
+  document.querySelectorAll('.js-cta-note').forEach(p => p.textContent = 'Founding Pro: $49/mo, price locked for the first 40 members. Cancel anytime.');
+}
+if (CONFIG.checkoutOpen && CONFIG.stripePackLink) {
+  document.querySelectorAll('.js-cta-pack').forEach(a => { a.textContent = 'Buy Decision Pack · $29'; a.href = CONFIG.stripePackLink; });
+}
+
+document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('plan').selectedIndex = a.dataset.plan === 'pack' ? 1 : 0;
+}));
+
+function showFallback(data, failed) {
+  const body = encodeURIComponent(`Email: ${data.email}\nPlan: ${data.plan}\nDecision: ${data.decision}`);
+  document.getElementById('mailBtn').href =
+    `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent('Founding spot: ' + data.plan)}&body=${body}`;
+  if (failed) {
+    document.getElementById('fbTitle').textContent = "Something went wrong: your spot wasn't saved";
+    document.getElementById('fbText').innerHTML = 'Please try again in a minute, or email us at <code>' + CONFIG.contactEmail + '</code> to reserve.';
+  }
+  document.getElementById('fallback').style.display = 'block';
+}
+
+document.getElementById('reserveForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  const btn = document.getElementById('submitBtn');
+  const data = { email: f.email.value, plan: f.plan.value, decision: f.decision.value };
+  document.getElementById('fallback').style.display = 'none';
+
+  if (!CONFIG.formEndpoint) { showFallback(data, false); return; }
+
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const res = await fetch(CONFIG.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
     });
-    return dbp;
-  }
-  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => {
-    const t = db.transaction('chats', mode); const req = fn(t.objectStore('chats'));
-    t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error);
-  }));
-  return {
-    get: id => tx('readonly', s => s.get(id)).catch(() => { try { return JSON.parse(localStorage.getItem('council.chat.' + id)); } catch(e) { return null; } }),
-    put: obj => tx('readwrite', s => s.put(obj)).catch(() => { try { localStorage.setItem('council.chat.' + obj.id, JSON.stringify(obj)); } catch(e) { toast('Storage is full. Delete some old debates.', true); } }),
-    del: id => tx('readwrite', s => s.delete(id)).catch(() => { try { localStorage.removeItem('council.chat.' + id); } catch(e) {} }),
-  };
-})();
-const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-function sanitize(turns){
-  for (const t of turns) {
-    for (const r of t.rounds || []) for (const id in r.res) if (r.res[id].pending) r.res[id] = {err:'Interrupted (the page was closed)'};
-    if (t.final && t.final.pending) t.final = {by:t.final.by, err:'Interrupted (the page was closed)'};
-  }
-  return turns;
-}
-let state = loadState();
-const PROV = () => DEFAULT_PROV.map(p => { const model = (settings.models[p.id] ?? p.model) || ''; return {...p, model, std: (settings.models[p.id + '.std'] ?? p.std) || model}; });
-// Standard mode: cheaper models debate, the top model writes the final memo. Premium: top models everywhere.
-const modelFor = (p, stage) => (state.mode === 'premium' || stage === 'final') ? p.model : (p.std || p.model);
-const prov = id => PROV().find(p => p.id === id);
-const nameOf = id => (prov(id) || {name:id}).name;
-const DEMO = () => settings.key.trim().toLowerCase() === 'demo';
-const ready = id => !!(settings.key && prov(id) && prov(id).model);
-const members = () => PROV().filter(p => ready(p.id) && state.enabled.includes(p.id));
-
-function loadState(){
-  let s = null;
-  try { s = JSON.parse(store('council.state') || 'null'); } catch(e) {}
-  s = s || {enabled:['claude','gpt','grok'], rounds:2, chair:'claude'};
-  if (!s.mode) s.mode = 'standard';
-  // one-time move to the new recommended default of 2 rounds (people can still pick 3+)
-  if (!s.r2) { if (s.rounds === 3) s.rounds = 2; s.r2 = true; }
-  const old = s.turns;
-  if (old && old.length) {
-    const id = newId(), now = Date.now();
-    chatIndex.unshift({id, title: (old[0].q || 'Untitled debate').split('\n')[0].slice(0, 80), created: now, updated: now, count: old.length});
-    saveIndex(); idb.put({id, turns: sanitize(old)});
-  }
-  s.turns = []; s.current = null;
-  return s;
-}
-let demoActive = false, demoBackup = null, demoRun = 0, demoFast = false;
-function save(){
-  if (demoActive) return;
-  const {turns, current, ...prefs} = state;
-  store('council.state', JSON.stringify(prefs));
-  if (!state.turns.length) return;
-  const sig = JSON.stringify(state.turns);
-  if (sig === lastSig) return;
-  lastSig = sig;
-  if (!state.current) state.current = newId();
-  let e = chatIndex.find(c => c.id === state.current);
-  const now = Date.now();
-  if (!e) { e = {id: state.current, title: '', created: now}; chatIndex.unshift(e); }
-  if (!e.custom) e.title = (state.turns[0].q.split('\n')[0] || 'Untitled debate').slice(0, 80);
-  e.updated = now; e.count = state.turns.length;
-  chatIndex.sort((a, b) => b.updated - a.updated);
-  saveIndex();
-  idb.put({id: state.current, turns: state.turns});
-  store('council.last', JSON.stringify({id: state.current, t: now}));
-  renderSidebar();
-}
-function saveSettings(){ store('council.settings', JSON.stringify(settings)); }
-function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
-const SITES = new Map();
-const isPage = b => /^(html?)$/.test(b.lang) || (!b.lang && /<(!doctype html|html|body)[\s>]/i.test(b.c));
-function keepSite(html){ let h = 0; for (let i = 0; i < html.length; i++) h = (h * 31 + html.charCodeAt(i)) | 0; const k = 's' + (h >>> 0).toString(36) + html.length; SITES.set(k, html); return k; }
-function md(src){
-  const blocks = [];
-  src = String(src||'');
-  if (!/```/.test(src)) src = src.replace(/(<!doctype html[\s\S]*?<\/html>|<html[\s>][\s\S]*?<\/html>)/i, m => '\n```html\n' + m + '\n```\n');
-  src = String(src||'').replace(/```([^\n]*)\n?([\s\S]*?)```/g, (m, lang, c) => { blocks.push({lang: lang.trim().toLowerCase(), c}); return '\u0000' + (blocks.length-1) + '\u0000'; });
-  // an unfinished html block (still streaming or cut off) still counts as a page
-  src = src.replace(/```html\s*\n([\s\S]*)$/i, (m, c) => { blocks.push({lang:'html', c}); return '\u0000' + (blocks.length-1) + '\u0000'; });
-  let h = esc(src)
-    .replace(/`([^`\n]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
-    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:!?)]|$)/g, '$1<i>$2</i>');
-  const out = []; let list = null;
-  for (const line of h.split('\n')) {
-    let m = line.match(/^\s*([-*•]|\d+[.)])\s+(.*)$/);
-    if (m) {
-      const t = /\d/.test(m[1]) ? 'ol' : 'ul';
-      if (list !== t) { if (list) out.push('</'+list+'>'); out.push('<'+t+'>'); list = t; }
-      out.push('<li>'+m[2]+'</li>'); continue;
-    }
-    if (list) { out.push('</'+list+'>'); list = null; }
-    if ((m = line.match(/^#{1,6}\s+(.*)$/))) { out.push('<h4>'+m[1]+'</h4>'); continue; }
-    if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) continue;
-    if (line.trim()) out.push('<p>'+line+'</p>');
-  }
-  if (list) out.push('</'+list+'>');
-  return out.join('').replace(/\u0000(\d+)\u0000/g, (m, i) => {
-    const b = blocks[+i];
-    if (isPage(b)) { const k = keepSite(b.c); return `<div class="sitecard"><div class="sc-h">🌐 <b>Website ready</b><span class="muted">Built by the council</span></div><div class="sc-b"><button class="primary mini" data-site="${k}" data-sact="view">Preview</button><button class="mini" data-site="${k}" data-sact="link">Get shareable link</button><button class="mini" data-site="${k}" data-sact="copy">Copy code</button></div></div>`; }
-    return '<pre><code>'+esc(b.c)+'</code></pre>';
-  });
-}
-
-// ---------- calling the AIs (via OpenRouter, straight from the phone) ----------
-function demoReply(name, stage, user){
-  return new Promise(res => setTimeout(() => res(
-    stage === 'signoff' ? ((name === 'Grok' && !user.includes('(revised after objections)')) ? 'OBJECT. The draft skips the timing risk. Add one line on when to act.' : 'AGREE. This is the right call.')
-    : stage === 'initial' ? `**${name} (demo):** This is where ${name}'s independent answer shows up.\n\n- A first recommendation\n- A second point ${name} thinks matters\n- A risk to watch`
-    : stage === 'debate' ? `- The others raised a good point I missed about timing.\n- I disagree with one suggestion; it adds cost without much benefit.\n\nREVISED ANSWER: ${name}'s updated answer, folding in the best of everyone's points.`
-    : `**Verdict:** This is the council's bottom line (demo mode).\n\n**Why**\n- The strongest reason\n- A second reason\n\n**Where they disagreed:**\n- Grok wanted a timing note; the council added it.\n\n**Risks & assumptions:**\n- What could make this wrong\n\n**Next step:** One concrete thing to do today.`
-  ), 600 + Math.random()*1200));
-}
-// Caps how long each reply can be. OpenRouter reserves credit for the longest possible reply,
-// so without a cap a low balance gets refused even when the real cost is pennies.
-const MAX_OUT = {initial: 8000, debate: 8000, signoff: 3000, final: 20000};
-// How hard each AI "thinks" before answering. Hidden thinking is billed like written words,
-// so the debate and the vote use light thinking; first answers and the final memo think more.
-const EFFORT = {initial: 'medium', debate: 'low', signoff: 'low', final: 'medium'};
-async function callModel(id, system, user, stage, parts){
-  const r = await callModelOnce(id, system, user, stage, parts);
-  if (r.error && r.retry) { await new Promise(res => setTimeout(res, 1500)); return callModelOnce(id, system, user, stage, parts); }
-  return r;
-}
-async function callModelOnce(id, system, user, stage, parts){
-  const p = prov(id);
-  if (DEMO()) return {text: await demoReply(p.name, stage, user)};
-  try {
-    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method:'POST',
-      headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + settings.key.trim(), 'X-Title':'Council'},
-      body: JSON.stringify({model:modelFor(p, stage), max_tokens: MAX_OUT[stage] || 8000, reasoning: {effort: (state.mode === 'premium' && stage !== 'signoff') ? 'medium' : (EFFORT[stage] || 'low')}, usage:{include:true}, messages:[{role:'system', content:system}, {role:'user', content: (parts && parts.length) ? [{type:'text', text:user}, ...parts] : user}]})
-    });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || j.error) {
-      const msg = (j.error && (j.error.message || JSON.stringify(j.error))) || ('HTTP ' + r.status);
-      if (r.status === 401) return {error:'OpenRouter rejected the key. Check it in Settings.'};
-      if (r.status === 402) {
-        const left = usageInfo && usageInfo.left != null ? ` About $${Number(usageInfo.left).toFixed(2)} is left on this key.` : '';
-        return {error:`Not enough credit left on this key for ${p.name} to answer.${left} If someone gave you this key, ask them to top it up. If it is yours, add credit at openrouter.ai/credits or raise the key's limit.`};
-      }
-      return {error: `${p.name} (${modelFor(p, stage)}): ${msg}`, retry: r.status >= 500 || r.status === 429};
-    }
-    let c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-    if (Array.isArray(c)) c = c.map(x => x.text || '').join('');
-    if (!c || !String(c).trim()) {
-      const fr = j.choices && j.choices[0] && (j.choices[0].finish_reason || j.choices[0].native_finish_reason);
-      return {error: fr === 'length' ? `${p.name} ran out of room before finishing` : `${p.name} returned an empty reply${fr ? ' (' + fr + ')' : ''}`, retry: true};
-    }
-    const cost = j.usage && Number(j.usage.cost);
-    if (cost > 0) costAcc += cost;
-    return {text:String(c)};
-  } catch(e) {
-    return {error:'Network error. Check your connection and try again.'};
-  }
-}
-
-// ---------- UI ----------
-function renderControls(){
-  document.body.classList.toggle('nokey', !settings.key);
-  document.body.classList.toggle('member', !!settings.key);
-  $('#demoTag').innerHTML = DEMO() ? '<span class="tag">DEMO</span>' : '';
-  setTimeout(() => { $('#optsBtn').textContent = `${state.rounds} round${state.rounds==1?'':'s'} · ${ready(state.chair) ? nameOf(state.chair) : '-'} · ${state.mode === 'premium' ? 'Premium' : 'Standard'} ▾`; });
-  $('#chips').innerHTML = PROV().map(p => {
-    const on = ready(p.id) && state.enabled.includes(p.id);
-    return `<span class="chip ${on?'on':''} ${ready(p.id)?'':'nokey'}" style="--c:${COLORS[p.id]}" data-id="${p.id}" title="${on ? 'On. Tap to leave this AI out' : ready(p.id) ? 'Off. Tap to include this AI' : 'Needs a key or model in Settings'}">${on ? '✓ ' : ''}${esc(p.name)}</span>`;
-  }).join('');
-  const readyList = PROV().filter(p => ready(p.id));
-  if (!ready(state.chair) && readyList.length) state.chair = readyList[0].id;
-  $('#chair').innerHTML = readyList.map(p => `<option value="${p.id}" ${p.id===state.chair?'selected':''}>${esc(p.name)}</option>`).join('') || '<option>-</option>';
-  $('#rounds').value = String(state.rounds);
-  $('#mode').value = state.mode || 'standard';
-}
-$('#chips').addEventListener('click', e => {
-  const id = e.target.dataset && e.target.dataset.id; if (!id) return;
-  if (!ready(id)) return openSettings();
-  state.enabled = state.enabled.includes(id) ? state.enabled.filter(x => x !== id) : [...state.enabled, id];
-  save(); renderControls();
-});
-$('#cOpts').onclick = () => document.body.classList.toggle('showopts');
-$('#optsBtn').onclick = () => { const o = $('#opts'); o.classList.toggle('open'); $('#optsBtn').setAttribute('aria-expanded', o.classList.contains('open')); };
-$('#rounds').onchange = e => { state.rounds = +e.target.value; save(); renderControls(); if (!state.turns.length) render(); if (state.rounds > 5) toast(`${state.rounds} rounds: slower and costs more per question. 2 is usually plenty.`); };
-$('#mode').onchange = e => { state.mode = e.target.value; save(); renderControls(); if (state.mode === 'premium') toast('Premium: top models in every round. Best quality, uses about twice the credit.'); };
-$('#chair').onchange = e => { state.chair = e.target.value; save(); renderControls(); };
-
-function card(id, r){
-  const body = r.pending ? '<span class="spin"></span><span class="muted">thinking…</span>'
-             : r.err ? `<span class="errtxt">${esc(r.err)}</span>` : md(r.text);
-  return `<div class="card" style="--c:${COLORS[id]}"><div class="who">${esc(nameOf(id))}</div><div class="body">${body}</div></div>`;
-}
-const IDEAS = Array.from(document.querySelectorAll('[data-idea]')).map(b => [b.querySelector('small').textContent, b.textContent.replace(b.querySelector('small').textContent, '')]);
-// Live progress pill while a debate runs: tells you where things are and jumps to the newest step.
-function renderLive(){
-  const el = $('#live'); if (!el) return;
-  const t = busy && state.turns[state.turns.length - 1];
-  if (!t || (t.final && (t.final.text || t.final.err))) { el.hidden = true; return; }
-  let msg;
-  if (t.final && t.final.pending) msg = t.final.note ? t.final.note.replace(/…$/, '') : 'Writing the final answer';
-  else {
-    const r = t.rounds[t.rounds.length - 1]; if (!r) { el.hidden = true; return; }
-    const ids = Object.keys(r.res), done = ids.filter(id => !r.res[id].pending);
-    const waiting = ids.filter(id => r.res[id].pending).map(nameOf);
-    msg = `${r.label}: ${done.length} of ${ids.length} answered${waiting.length ? ` · ${waiting.join(', ')} thinking` : ''}`;
-  }
-  el.innerHTML = `<span class="spin"></span>${esc(msg)} <b>↓</b>`;
-  el.hidden = false;
-}
-function render(forceScroll){
-  const th = $('#thread'), tw = $('#tw');
-  const nearBottom = th.scrollHeight - th.scrollTop - th.clientHeight < 120;
-  $('#dock').appendChild($('#composer'));
-  if (!state.turns.length) {
-    document.body.classList.add('home'); document.body.classList.remove('showopts');
-    $('#input').placeholder = 'Ask the council anything…';
-    tw.innerHTML = '';
-    $('#flowN').textContent = state.rounds;
-    $('#keyCta').hidden = !!settings.key;
-    if (!settings.key) $('#heroSlot').appendChild($('#composer'));
-    if (forceScroll) th.scrollTop = 0;
-    return;
-  }
-  document.body.classList.remove('home');
-  $('#input').placeholder = 'Ask a follow-up…';
-  tw.innerHTML = state.turns.map((t, ti) => {
-    let h = t.demo ? `<div class="demobar"><span>▶ <b>Demo replay</b> of a real council debate</span><span class="sp"></span>${t.final && (t.final.text || t.final.err) ? '' : '<button class="mini" data-demo="skip">Skip to answer</button>'}<button class="mini" data-demo="exit">Ask your own question</button></div>` : '';
-    h += `<div class="q">${esc(t.q)}${t.files && t.files.length ? `<div class="qfiles">📎 ${t.files.map(esc).join(' · ')}</div>` : ''}</div>`;
-    const steps = t.rounds.map((r, ri) =>
-      `<details class="round" data-t="${ti}" data-r="${ri}" ${r.open?'open':''}><summary>${esc(r.label)}</summary><div class="grid">${Object.entries(r.res).map(([id,x]) => card(id,x)).join('')}</div></details>`).join('');
-    let fin = '';
-    if (t.final) {
-      const f = t.final;
-      fin = `<div class="final"><div class="who"><span>Council answer · written by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<span style="display:flex;gap:6px">${'speechSynthesis' in window ? `<button class="mini" data-speak="${ti}">${speakingTurn===ti ? 'Stop' : 'Listen'}</button>` : ''}<button class="mini" data-copy="${ti}">Copy</button>${t.demo ? '' : `<button class="mini" data-save="${ti}" title="Download this whole debate as a file">Save</button>`}</span>` : ''}</div><div class="body">${
-        f.pending ? `<span class="spin"></span><span class="muted">${esc(f.note || 'writing the final answer…')}</span>`
-        : f.err ? `<span class="errtxt">${esc(f.err)}</span>` : md(f.text)}</div></div>`;
-    }
-    const done = t.final && (t.final.text || t.final.err);
-    if (done) {
-      // answer first, the debate tucked underneath
-      h += fin + `<details class="process" data-proc="${ti}" ${t.showProcess?'open':''}><summary>See how they got there · ${t.rounds.length} steps</summary>${steps}</details>`;
-    } else {
-      h += steps + fin;
-    }
-    return h;
-  }).join('');
-  autosize();
-  if (forceScroll) th.scrollTop = th.scrollHeight;
-  renderLive();
-}
-$('#thread').addEventListener('toggle', e => {
-  const d = e.target;
-  if (d.dataset && d.dataset.proc !== undefined) { const t = state.turns[+d.dataset.proc]; if (t) { t.showProcess = d.open; save(); } return; }
-  if (d.dataset && d.dataset.r !== undefined) {
-    const r = state.turns[+d.dataset.t] && state.turns[+d.dataset.t].rounds[+d.dataset.r];
-    if (r) { r.open = d.open; save(); }
-  }
-}, true);
-$('#thread').addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-idea]'); if (!b) return;
-  const t = $('#input'); t.value = IDEAS[+b.dataset.idea][1] + ': '; autosize(); t.focus();
-  t.setSelectionRange(t.value.length, t.value.length);
-});
-let speakingTurn = null;
-function plainText(md){ return md.replace(/```[\s\S]*?```/g, ' ').replace(/[*_#`>]/g, '').replace(/^\s*[-•]\s+/gm, '').replace(/\n{2,}/g, '. ').replace(/\n/g, ' '); }
-function speak(ti){
-  const synth = window.speechSynthesis;
-  if (speakingTurn === ti) { synth.cancel(); speakingTurn = null; render(); return; }
-  synth.cancel();
-  const u = new SpeechSynthesisUtterance(plainText(state.turns[ti].final.text));
-  u.rate = 1.03; u.lang = navigator.language || 'en-US';
-  u.onend = u.onerror = () => { if (speakingTurn === ti) { speakingTurn = null; render(); } };
-  speakingTurn = ti; synth.speak(u); render();
-}
-document.addEventListener('click', e => {
-  const t = e.target;
-  if (t.dataset && t.dataset.info) { e.preventDefault(); $('#info').classList.add('show'); }
-  if (t.dataset && t.dataset.speak !== undefined) speak(+t.dataset.speak);
-});
-$('#infoClose').onclick = () => $('#info').classList.remove('show');
-$('#info').addEventListener('click', e => { if (e.target.id === 'info') $('#info').classList.remove('show'); });
-$('#thread').addEventListener('click', async e => {
-  const i = e.target.dataset && e.target.dataset.copy; if (i === undefined) return;
-  const t = state.turns[+i].final.text;
-  try { await navigator.clipboard.writeText(t); }
-  catch(err) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(x) {} ta.remove(); }
-  e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1200);
-});
-
-// ---------- prompts ----------
-function memberSystem(m, roster){
-  return `You are ${m.name}, one of the advisors on an AI council (members: ${roster}). The user asks one question; every member answers independently, then members read each other's answers, debate, and converge on the best answer.
-Be direct, specific and practical. Keep it tight: under about 250 words unless the task truly needs more (for example, a full draft the user asked for).
-When you disagree with another member, say so plainly and why. When another member is right, concede and adopt their point. Don't flatter each other.
-WEBSITES: This app (Ask Your Council) hosts pages itself. When the final answer contains a complete HTML page in a \`\`\`html code block, the app shows the user "Preview" and "Get shareable link" buttons and creates a real link anyone can open. So when the user asks for a website, landing page, mockup or a link to one, the answer is yes: never say you can't host it or create a link, and never send them to Netlify, GitHub Pages or any other host. If you said otherwise earlier in this conversation, that was wrong; correct it. During the debate, argue the design (audience, sections, headline and copy, layout, colors, call to action) in words, not code; the chair writes the final page.`;
-}
-const CHAIR_SYSTEM = `You chair an AI council. You receive the user's question and each member's final position after debate. Produce the single best answer the user should act on, written as a short decision memo, not a summary of who said what. Use the strongest reasoning from any member and drop anything that was refuted. Be decisive and concise. If background about the user is provided, tailor the answer to it. This app hosts web pages: a complete HTML page in a \`\`\`html code block becomes a live preview and shareable link for the user, so never say you can't host a site or create a link, and never send the user to Netlify or another host.`;
-function debatePrompt(question, m, latest){
-  const others = Object.entries(latest).filter(([id]) => id !== m.id).map(([id,t]) => `### ${nameOf(id)}\n${t}`).join('\n\n');
-  return `QUESTION:\n${question}\n\n---\nYOUR CURRENT ANSWER:\n${latest[m.id]}\n\n---\nTHE OTHER MEMBERS' CURRENT ANSWERS:\n\n${others}\n\n---\nReview the other answers critically.
-1. CRITIQUE: 2–4 short bullets on what they got right that you missed, and what you think is wrong or weak (name the member).
-2. Then write a line that starts exactly with "REVISED ANSWER:" followed by your best answer now, keeping the strongest points from everyone. If you still disagree on something important, hold your position and say why.`;
-}
-function chairPrompt(question, answers, R){
-  return `QUESTION:\n${question}\n\n---\nMEMBERS' FINAL POSITIONS${R ? ` (after ${R} debate round${R>1?'s':''})` : ' (independent answers, no debate)'}:\n\n${answers}\n\n---\nWrite the council's answer as a decision memo in exactly this format (bold headings, no other headings):
-
-**Verdict:** the bottom line in one or two sentences: what the user should do or believe.
-
-**Draft** or **Why** — if the user asked for a draft, reply, plan or other deliverable, put the full, ready-to-use version under **Draft**. Otherwise give the key reasoning in 2–5 short bullets under **Why**.
-If the user asked for a website, landing page, web page or page design (or changes to one from earlier in this conversation), the **Draft** must be ONE complete, self-contained HTML file in a single \`\`\`html code block. The app turns it into a live preview and shareable link, so never say you can't build or host it. Requirements: inline CSS (and a little inline JS only if truly needed); looks polished and modern on an iPhone first, then desktop; real, specific copy (no lorem ipsum); no external images (use CSS gradients, shapes, emoji or inline SVG); no external scripts; Google Fonts are fine. Keep the other memo sections short when you write a page.
-
-**Where they disagreed:** 1–3 bullets naming which member held which view and how it was settled. If there was no real disagreement, write "No real disagreement."
-
-**Risks & assumptions:** 1–3 bullets on what could make this wrong.
-
-**Next step:** one concrete action the user can take today.`;
-}
-function signoffPrompt(question, draft, isRevision){
-  return `QUESTION:\n${question}\n\n---\nDRAFT FINAL ANSWER from the chair${isRevision ? ' (revised after objections)' : ''}:\n\n${draft}\n\n---\nYou are signing off on this as a council member. Your very first word must be AGREE or OBJECT.
-- AGREE if it is correct and is the best answer the user could act on. Small wording differences don't matter.
-- OBJECT only for something substantive: a factual error, a missing point that would change the decision, or advice you think is wrong. Then say exactly what to change, in under 80 words.`;
-}
-function revisePrompt(question, draft, objections){
-  return `QUESTION:\n${question}\n\n---\nYOUR DRAFT FINAL ANSWER:\n\n${draft}\n\n---\nOBJECTIONS FROM COUNCIL MEMBERS:\n\n${objections.map(o => `### ${nameOf(o.id)}\n${o.text}`).join('\n\n')}\n\n---\nRevise the answer to fix every valid objection. If you think an objection is wrong, keep your position and add a bullet under **Where they disagreed** naming who disagrees and why. Keep the same format and return only the revised answer. If the answer contains an HTML page, return the complete revised file, not just the changes.`;
-}
-const isAgree = t => /^[\s*_#>"'`-]*agree\b/i.test(t || '');
-function revised(t){
-  const m = t.match(/\**\s*REVISED ANSWER\s*:?\s*\**\s*:?/i);
-  return m ? t.slice(m.index + m[0].length).trim() || t : t;
-}
-function contextText(){
-  const prior = state.turns.filter(t => t.final && t.final.text).slice(-5);
-  if (!prior.length) return '';
-  const cut = s => s.length > 1800 ? s.slice(0, 1800) + '…' : s;
-  let lastPage = -1; prior.forEach((t, i) => { if (/```html/i.test(t.final.text)) lastPage = i; });
-  const keep = (t, i) => i === lastPage ? (t.final.text.length > 60000 ? t.final.text.slice(0, 60000) : t.final.text) : cut(t.final.text);
-  return 'EARLIER IN THIS CONVERSATION:\n\n' + prior.map((t, i) => `User asked: ${t.q}${t.files && t.files.length ? ` (with attached files: ${t.files.join(', ')})` : ''}\nCouncil's final answer: ${keep(t, i)}`).join('\n\n');
-}
-
-// ---------- the debate ----------
-async function runRound(rd, list, makeMsg, sys, stage, parts){
-  list.forEach(m => rd.res[m.id] = {pending:true}); render();
-  await Promise.all(list.map(async m => {
-    const r = await callModel(m.id, sys(m), makeMsg(m), stage, parts);
-    rd.res[m.id] = r.error ? {err:r.error} : {text:r.text};
-    render();
-  }));
-}
-// ---------- usage bar ----------
-let usageInfo = null;
-const COSTS_KEY = 'council.costs';
-function avgCost(){ try { const a = JSON.parse(store(COSTS_KEY) || '[]'); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; } catch(e) { return null; } }
-const COSTLOG = 'council.costlog';
-function costLog(){ try { return JSON.parse(store(COSTLOG) || '[]') || []; } catch(e) { return []; } }
-function logDebate(r){ const a = costLog(); a.push(r); store(COSTLOG, JSON.stringify(a.slice(-500))); }
-const money = n => n < 1 ? Math.round(n * 100) + '¢' : '$' + n.toFixed(2);
-function costReport(){
-  const a = costLog();
-  if (!a.length) return '<p class="muted">No debates measured yet. Run a debate and your costs will show up here.</p>';
-  const sum = xs => xs.reduce((s, r) => s + r.cost, 0), avg = xs => xs.length ? sum(xs) / xs.length : 0;
-  const wk = a.filter(r => r.t > Date.now() - 7 * 864e5);
-  const std = a.filter(r => r.mode !== 'premium'), pre = a.filter(r => r.mode === 'premium');
-  const byR = {}; a.forEach(r => (byR[r.rounds] = byR[r.rounds] || []).push(r));
-  const all = avg(a), budget = 49 * 0.25 - 1.72;
-  const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
-  return `<table class="ctab">
-    ${row('Last 7 days', `${wk.length} debate${wk.length === 1 ? '' : 's'} · ${money(sum(wk))}`)}
-    ${row('Average per debate', `${money(all)} <span class="muted">(${a.length} measured)</span>`)}
-    ${std.length ? row('Standard mode', `${money(avg(std))} avg · ${std.length} debate${std.length === 1 ? '' : 's'}`) : ''}
-    ${pre.length ? row('Premium mode', `${money(avg(pre))} avg · ${pre.length} debate${pre.length === 1 ? '' : 's'}`) : ''}
-    ${Object.keys(byR).sort((x, y) => x - y).map(k => row(`${k} round${k == 1 ? '' : 's'}`, `${money(avg(byR[k]))} avg · ${byR[k].length}`)).join('')}
-    ${row('Most expensive', money(Math.max(...a.map(r => r.cost))))}
-  </table>
-  <p class="cnote"><b>Margin check at $49/month:</b> to keep a 75% profit margin after card fees, each member can use about ${money(budget)} a month. At your average that is <b>about ${Math.floor(budget / all)} debates</b>${std.length && pre.length ? ` (about ${Math.floor(budget / avg(std))} on Standard, ${Math.floor(budget / avg(pre))} on Premium)` : ''}.</p>`;
-}
-function recordCost(c){ try { const a = JSON.parse(store(COSTS_KEY) || '[]'); a.push(c); store(COSTS_KEY, JSON.stringify(a.slice(-15))); } catch(e) {} }
-async function refreshUsage(){
-  const el = $('#usage');
-  if (!settings.key || DEMO()) { el.hidden = true; usageInfo = null; return null; }
-  try {
-    const h = {headers:{'Authorization':'Bearer ' + settings.key.trim()}};
-    const r = await fetch('https://openrouter.ai/api/v1/key', h);
-    if (!r.ok) { el.hidden = true; return null; }
-    const d = (await r.json()).data || {};
-    let left, total, scope;
-    if (d.limit != null && d.limit_remaining != null) {
-      left = d.limit_remaining; total = d.limit; scope = 'key';
-      // the key's limit can be higher than what's actually left in the account (tester keys share it)
-      try {
-        const c = await fetch('https://openrouter.ai/api/v1/credits', h);
-        if (c.ok) { const cd = (await c.json()).data || {}; const acct = cd.total_credits - cd.total_usage; if (isFinite(acct) && acct < left) { left = acct; scope = 'account'; } }
-      } catch(e) {}
-    }
-    else {
-      const c = await fetch('https://openrouter.ai/api/v1/credits', h);
-      if (!c.ok) { el.hidden = true; return null; }
-      const cd = (await c.json()).data || {};
-      total = cd.total_credits; left = cd.total_credits - cd.total_usage; scope = 'account';
-    }
-    usageInfo = {left, total, used: d.usage || 0, scope};
-    const pct = total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
-    $('#ubarFill').style.width = (pct * 100).toFixed(1) + '%';
-    el.classList.toggle('low', pct < .35 && pct >= .1); el.classList.toggle('out', pct < .1);
-    const avg = avgCost();
-    const est = avg && avg > 0 ? ` · about ${Math.max(0, Math.floor(left / avg))} debates left` : '';
-    $('#usageTxt').textContent = left <= 0.01 ? 'Out of credit' : (scope === 'account' && total && left < total ? `$${left.toFixed(2)} left in your OpenRouter account${est}` : `$${left.toFixed(2)} of $${Number(total).toFixed(2)} left${est}`);
-    el.hidden = false;
-    return usageInfo;
-  } catch(e) { el.hidden = true; return null; }
-}
-$('#usage').onclick = () => toast(usageInfo ? (usageInfo.scope === 'key' ? 'This key has its own spending limit. When it runs out, ask whoever gave you the key for more.' : 'This is the credit left in your OpenRouter account.') + (avgCost() ? ` Your debates cost about $${avgCost().toFixed(2)} each on average.` : '') : 'Usage');
-
-async function ask(q, files){
-  const usageBefore = usageInfo ? usageInfo.used : null;
-  costAcc = 0;
-  files = files || [];
-  const mem = members();
-  if (!mem.length) { if (settings.key) openSettings(); else openJoin(); return; }
-  busy = true; updateSend();
-  const ctx = contextText();
-  const docs = files.filter(a => a.kind === 'text');
-  const media = files.filter(a => a.kind === 'image' || a.kind === 'pdf');
-  // very long pasted text (e.g. a whole old debate) gets trimmed: keep the start (the instruction) and the most recent part
-  const MAX_Q = 24000;
-  let qSend = q;
-  if (q.length > MAX_Q) {
-    qSend = q.slice(0, 3000) + '\n\n[…the middle of this very long message was left out to keep the debate fast and affordable…]\n\n' + q.slice(-(MAX_Q - 3000));
-    toast('That message was very long, so the council is reading the beginning and the most recent part.');
-  }
-  let fullQ = qSend;
-  if (/\b(web ?site|landing ?page|web ?page|home ?page|site|mock-?up|html|link|storefront|store ?front)\b/i.test(q.slice(0, 3000)))
-    fullQ += '\n\n[APP NOTE, not from the user: if this asks for a website or page, the chair must deliver one complete, self-contained HTML file in a single ```html code block. The app turns it into a live preview and a real shareable link automatically, so do not say a link cannot be created and do not mention Netlify or other hosting. Uploaded photos cannot be placed inside the page yet: use tasteful CSS shapes or illustrations where photos would go.]';
-  if (docs.length) {
-    let room = MAX_TOTAL_TEXT;
-    const blocks = docs.map(a => { const t = a.text.length > room ? a.text.slice(0, Math.max(0, room)) + '\n[…cut off: the attachments together were too long to send in full]' : a.text; room -= t.length; return `### File: ${a.name}\n${t}`; });
-    if (docs.reduce((n, a) => n + a.text.length, 0) > MAX_TOTAL_TEXT) toast('Your files were long, so the council is reading the first part of them.');
-    fullQ += '\n\n---\nATTACHED FILES:\n\n' + blocks.join('\n\n');
-  }
-  if (media.length) fullQ += `\n\n(Also attached for you to look at: ${media.map(a => a.name).join(', ')}.)`;
-  const parts = media.map(a => a.kind === 'image'
-    ? {type:'image_url', image_url:{url:a.dataUrl}}
-    : {type:'file', file:{filename:a.name, file_data:a.dataUrl}});
-  const prof = (settings.profile || '').trim().slice(0, MAX_PROFILE);
-  let question = ctx ? `${ctx}\n\n---\nNEW QUESTION:\n${fullQ}` : fullQ;
-  if (prof) question = `ABOUT THE USER (background they saved; use it when it helps, don't repeat it back):\n${prof}\n\n---\n${question}`;
-  const turn = {q, files: files.map(a => a.name), rounds:[], final:null};
-  state.turns.push(turn); render(true); save();
-  const roster = mem.map(m => m.name).join(', ');
-  const sys = m => memberSystem(m, roster);
-  try {
-    const r1 = {label:'Initial answers', open:true, res:{}};
-    turn.rounds.push(r1);
-    await runRound(r1, mem, () => question, sys, 'initial', parts);
-    let latest = {};
-    for (const m of mem) if (r1.res[m.id].text) latest[m.id] = r1.res[m.id].text;
-
-    const R = +state.rounds;
-    for (let i = 1; i <= R && Object.keys(latest).length > 1; i++) {
-      const rd = {label:`Debate round ${i}`, open:true, res:{}};
-      turn.rounds.push(rd);
-      const active = mem.filter(m => latest[m.id]);
-      const snapshot = {...latest};
-      await runRound(rd, active, m => debatePrompt(question, m, snapshot), sys, 'debate', parts);
-      for (const m of active) if (rd.res[m.id].text) latest[m.id] = revised(rd.res[m.id].text);
-    }
-
-    let chair = ready(state.chair) ? state.chair : mem[0].id;
-    if (!Object.keys(latest).length) {
-      turn.final = {by:chair, err:'No AI answered. Check the errors above and your key in Settings.'};
-    } else {
-      turn.final = {by:chair, pending:true}; render();
-      const answers = Object.entries(latest).map(([id,t]) => `### ${nameOf(id)}\n${t}`).join('\n\n');
-      const active = mem.filter(m => latest[m.id]);
-      let r = await callModel(chair, CHAIR_SYSTEM, chairPrompt(question, answers, active.length > 1 ? R : 0), 'final', parts);
-      // if the chosen writer fails, let another member write the final answer instead of showing an error
-      for (const alt of active.map(m => m.id).filter(id => id !== chair)) {
-        if (!r.error) break;
-        const why = r.error;
-        turn.final = {by:alt, pending:true, note:`${nameOf(chair)} could not finish, so ${nameOf(alt)} is writing it…`}; render();
-        const r2 = await callModel(alt, CHAIR_SYSTEM, chairPrompt(question, answers, active.length > 1 ? R : 0), 'final', parts);
-        if (!r2.error) { chair = alt; r = r2; toast(`${nameOf(alt)} wrote the final answer because ${why.replace(/\.$/, '').toLowerCase()}.`, false); }
-        else r = r2;
-      }
-      if (r.error) {
-        turn.final = {by:chair, err:r.error};
-      } else {
-        let draft = r.text, agree = 0, total = 0;
-        if (active.length > 1) {
-          for (let pass = 1; pass <= 2; pass++) {
-            const so = {label: pass === 1 ? 'Sign-off vote on the final answer' : 'Sign-off vote on the revised answer', open:true, res:{}};
-            turn.rounds.push(so);
-            turn.final = {by:chair, pending:true, note:'members are voting on the draft…'};
-            await runRound(so, active, () => signoffPrompt(question, draft, pass > 1), sys, 'signoff', parts);
-            const votes = active.map(m => ({id:m.id, text:so.res[m.id].text})).filter(v => v.text);
-            total = votes.length; agree = votes.filter(v => isAgree(v.text)).length;
-            const objections = votes.filter(v => !isAgree(v.text));
-            if (!objections.length || pass === 2) break;
-            turn.final = {by:chair, pending:true, note:'revising the answer to address objections…'}; render();
-            const r2 = await callModel(chair, CHAIR_SYSTEM, revisePrompt(question, draft, objections), 'final', parts);
-            if (r2.error) break;
-            draft = r2.text;
-          }
-        }
-        turn.final = {by:chair, text:draft, agree, total};
-      }
-    }
-    turn.rounds.forEach(r => r.open = false);
-    if (costAcc > 0) turn.cost = costAcc;
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    f.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  } catch (err) {
+    showFallback(data, true);
   } finally {
-    busy = false; save(); render(); updateSend();
-    if (turn.final && turn.final.text && !store('council.tipSaved')) { store('council.tipSaved', '1'); setTimeout(() => toast('Saved. Tap ☰ at the top left anytime to see all your debates.', false), 1200); }
-    setTimeout(async () => {
-      const u = await refreshUsage();
-      const exact = turn && turn.cost;
-      const measured = (u && usageBefore != null && u.used > usageBefore) ? u.used - usageBefore : 0;
-      const c = exact || measured;
-      if (c > 0 && turn) { recordCost(c); logDebate({t: Date.now(), cost: c, mode: state.mode || 'standard', rounds: +state.rounds, n: mem.length, files: files.length}); refreshUsage(); }
-    }, 2500);
-  }
-}
-
-const SEND_ICON = $('#send').innerHTML;
-function updateSend(){ const b = $('#send'); b.disabled = busy; b.innerHTML = busy ? '<span class="spin" style="margin:0;--c:var(--bg)"></span>' : SEND_ICON; }
-// ---------- attachments ----------
-let pending = [], attSeq = 0;
-const MAX_FILES = 10, MAX_TEXT = 60000, MAX_TOTAL_TEXT = 120000, MAX_PROFILE = 2000;
-const LIBS = {
-  pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-  pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
-  mammoth: 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
-  xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
-};
-const libP = {};
-function lib(k){
-  return libP[k] || (libP[k] = new Promise((res, rej) => {
-    const s = document.createElement('script'); s.src = LIBS[k]; s.onload = res;
-    s.onerror = () => { delete libP[k]; rej(new Error('Could not load the file reader. Check your connection.')); };
-    document.head.appendChild(s);
-  }));
-}
-const extOf = n => (n.split('.').pop() || '').toLowerCase();
-const readAs = (f, how) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r['readAs' + how](f); });
-const fmtSize = b => b > 1e6 ? (b/1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b/1e3)) + ' KB';
-
-async function shrinkImage(f){
-  const url = await readAs(f, 'DataURL');
-  if (f.size < 1.5e6 && /image\/(png|jpe?g|webp|gif)/.test(f.type)) return url;
-  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("Couldn't open this image. Try a JPG or PNG.")); i.src = url; });
-  const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
-  const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', 0.85);
-}
-async function processFile(f){
-  const e = extOf(f.name), mime = f.type || '';
-  if (mime.startsWith('image/') || ['heic','heif'].includes(e)) return {kind:'image', dataUrl: await shrinkImage(f), note:'image'};
-  if (e === 'pdf' || mime === 'application/pdf') {
-    await lib('pdf'); pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
-    const doc = await pdfjsLib.getDocument({data: new Uint8Array(await readAs(f, 'ArrayBuffer'))}).promise;
-    const pages = [];
-    for (let i = 1; i <= doc.numPages; i++) { const tc = await (await doc.getPage(i)).getTextContent(); pages.push(tc.items.map(x => x.str).join(' ')); }
-    const text = pages.join('\n\n').replace(/[ \t]+/g, ' ').trim();
-    if (text.length > 200) return {kind:'text', text, note: doc.numPages + ' page' + (doc.numPages > 1 ? 's' : '')};
-    if (f.size > 15e6) throw new Error('Scanned PDF is too large (max 15 MB)');
-    return {kind:'pdf', dataUrl: await readAs(f, 'DataURL'), note:'scanned PDF'};
-  }
-  if (e === 'docx') { await lib('mammoth'); const r = await mammoth.extractRawText({arrayBuffer: await readAs(f, 'ArrayBuffer')}); return {kind:'text', text:r.value.trim(), note:'Word doc'}; }
-  if (['xlsx','xls','xlsm','ods'].includes(e)) {
-    await lib('xlsx'); const wb = XLSX.read(await readAs(f, 'ArrayBuffer'));
-    return {kind:'text', text: wb.SheetNames.map(n => `--- Sheet: ${n} ---\n` + XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\n\n'), note: wb.SheetNames.length + ' sheet' + (wb.SheetNames.length > 1 ? 's' : '')};
-  }
-  if (e === 'doc' || e === 'ppt' || e === 'pptx') throw new Error('Save it as PDF first');
-  const text = await readAs(f, 'Text');
-  if (/\u0000/.test(text.slice(0, 4000))) throw new Error("Can't read this file type");
-  return {kind:'text', text, note: fmtSize(f.size)};
-}
-function addFiles(list){
-  for (const f of Array.from(list || [])) {
-    if (pending.length >= MAX_FILES) { toast(`Up to ${MAX_FILES} files per question.`, true); break; }
-    const a = {id: ++attSeq, name: f.name || 'pasted-image.png', size: f.size, status:'reading'};
-    pending.push(a);
-    processFile(f).then(r => {
-      Object.assign(a, r, {status:'ready'});
-      if (a.text != null) {
-        if (!a.text.trim()) { a.status = 'error'; a.err = 'No readable text found'; }
-        else if (a.text.length > MAX_TEXT) { a.text = a.text.slice(0, MAX_TEXT) + '\n[…file cut off here: too long to send in full]'; a.note += ' · trimmed'; }
-      }
-    }).catch(err => { a.status = 'error'; a.err = err.message || 'Could not read file'; }).finally(renderAtt);
-  }
-  renderAtt();
-}
-function renderAtt(){
-  $('#attList').innerHTML = pending.map(a => `<div class="att ${a.status==='error'?'err':''}">
-    ${a.kind === 'image' && a.dataUrl ? `<img src="${a.dataUrl}" alt="">` : `<span class="ic">${a.status==='error' ? '⚠️' : '📄'}</span>`}
-    <span class="nm" title="${esc(a.name)}">${esc(a.name)}</span>
-    <span class="st">${a.status==='reading' ? '<span class="spin" style="width:10px;height:10px;margin:0"></span>' : a.status==='error' ? esc(a.err) : esc(a.note||'')}</span>
-    <button class="x" type="button" data-rm="${a.id}" aria-label="Remove">×</button></div>`).join('');
-}
-$('#attachBtn').onclick = () => $('#fileIn').click();
-$('#fileIn').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
-$('#attList').addEventListener('click', e => { const id = e.target.dataset && e.target.dataset.rm; if (id) { pending = pending.filter(a => a.id !== +id); renderAtt(); } });
-$('#input').addEventListener('paste', e => { const fs = e.clipboardData && e.clipboardData.files; if (fs && fs.length) { e.preventDefault(); addFiles(fs); } });
-let dragDepth = 0;
-document.addEventListener('dragenter', e => { if (e.dataTransfer && Array.from(e.dataTransfer.types||[]).includes('Files')) { dragDepth++; $('#composer').classList.add('drag'); } });
-document.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; $('#composer').classList.remove('drag'); } });
-document.addEventListener('dragover', e => e.preventDefault());
-document.addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; $('#composer').classList.remove('drag'); if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
-
-// ---------- voice input ----------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, listening = false;
-if (!SR) $('#micBtn').style.display = 'none';
-function stopListening(){ if (rec && listening) { try { rec.stop(); } catch(e) {} } }
-$('#micBtn').onclick = () => {
-  if (listening) { stopListening(); return; }
-  rec = new SR();
-  rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = true;
-  let base = $('#input').value; if (base && !/\s$/.test(base)) base += ' ';
-  rec.onresult = e => {
-    let txt = '';
-    for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
-    $('#input').value = base + txt.replace(/^\s+/, ''); autosize();
-  };
-  rec.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Allow microphone access in your browser settings to use voice.', true);
-    else if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Voice input stopped (' + e.error + ').', true);
-  };
-  rec.onend = () => { listening = false; $('#micBtn').classList.remove('rec'); $('#micBtn').title = 'Speak your question'; };
-  try { rec.start(); listening = true; $('#micBtn').classList.add('rec'); $('#micBtn').title = 'Tap to stop'; toast('Listening… tap the mic again when you\'re done.'); }
-  catch(e) { toast('Could not start voice input.', true); }
-};
-
-function submit(){
-  if (demoActive) exitDemo(true);
-  if (busy) return;
-  stopListening();
-  if (pending.some(a => a.status === 'reading')) { toast('Still reading your files. One moment…'); return; }
-  const files = pending.filter(a => a.status === 'ready');
-  let q = $('#input').value.trim();
-  if (!q && !files.length) return;
-  if (!q) q = 'Please review the attached file' + (files.length > 1 ? 's' : '') + ' and give me the key takeaways and anything I should act on.';
-  pending = []; renderAtt();
-  $('#input').value = ''; autosize(); $('#input').blur(); ask(q, files);
-}
-$('#send').onclick = submit;
-const touch = matchMedia('(pointer:coarse)').matches;
-$('#input').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !touch) { e.preventDefault(); submit(); } });
-function autosize(){ const t = $('#input'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 240) + 'px'; }
-$('#input').addEventListener('input', autosize);
-function toast(msg, bad){
-  const t = $('#toast'); t.textContent = msg; t.className = bad ? 'bad' : ''; t.style.display = 'block';
-  clearTimeout(toast._t); toast._t = setTimeout(() => { t.style.display = 'none'; }, 3500);
-}
-function newChat(){
-  if (demoActive) { exitDemo(); return; }
-  if (busy) { toast('Wait for the current answer to finish first.', true); return; }
-  state.turns = []; state.current = null; lastSig = ''; store('council.last', ''); save(); render(true); renderSidebar(); closeDrawer();
-  toast(settings.key ? 'New debate started. Type your question below.' : 'Tap Get started to set up.');
-  if (!touch) $('#input').focus();
-}
-$('#newBtn').onclick = newChat;
-
-// ---------- share a debate ----------
-const plainMd = s => String(s || '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/```[^\n]*\n?/g, '').trim();
-function transcriptText(full){
-  const out = ['ASK YOUR COUNCIL DEBATE', 'askyourcouncil.com', ''];
-  state.turns.forEach((t, i) => {
-    out.push(`QUESTION${state.turns.length > 1 ? ' ' + (i + 1) : ''}: ${t.q}`);
-    if (t.files && t.files.length) out.push(`(Attached: ${t.files.join(', ')})`);
-    out.push('');
-    if (t.final && t.final.err) out.push(`COUNCIL ANSWER: not finished (${t.final.err})`, '');
-    else if (t.final && t.final.pending) out.push('COUNCIL ANSWER: still being written…', '');
-    if (t.final && t.final.text) {
-      const agree = t.final.total ? (t.final.agree === t.final.total ? `All ${t.final.total} agree` : `${t.final.agree} of ${t.final.total} agree`) : '';
-      out.push(`COUNCIL ANSWER (written by ${nameOf(t.final.by)}${agree ? ', ' + agree : ''}):`, plainMd(t.final.text), '');
-    }
-    if (full) for (const r of t.rounds) {
-      out.push(`--- ${r.label} ---`);
-      for (const id in r.res) { if (r.res[id].text) out.push(`[${nameOf(id)}]`, plainMd(r.res[id].text), ''); else if (r.res[id].err) out.push(`[${nameOf(id)}] (did not answer: ${r.res[id].err})`, ''); else if (r.res[id].pending) out.push(`[${nameOf(id)}] (still thinking…)`, ''); }
-    }
-    out.push('');
-  });
-  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-}
-async function copyPlain(text){
-  try { await navigator.clipboard.writeText(text); return true; }
-  catch(e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch(x) {} ta.remove(); return ok; }
-}
-// ---------- share: branded image + full text ----------
-function lastFinalTurn(){ for (let i = state.turns.length - 1; i >= 0; i--) if (state.turns[i].final && state.turns[i].final.text) return state.turns[i]; return null; }
-function verdictOf(text){
-  const m = text.match(/\*\*\s*Verdict\s*:?\s*\*\*\s*:?\s*([\s\S]*?)(?:\n\s*\n|\n\s*\*\*|$)/i);
-  const v = plainMd(m ? m[1] : text).replace(/\s+/g, ' ').trim();
-  return v.length > 420 ? v.slice(0, 417).replace(/\s+\S*$/, '') + '…' : v;
-}
-let logoImg = null;
-function loadLogo(){
-  if (logoImg) return logoImg;
-  logoImg = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = '/logo-mark.svg'; });
-  return logoImg;
-}
-function wrapLines(ctx, text, maxW, maxLines){
-  const words = text.split(/\s+/).filter(Boolean), lines = [];
-  let line = '';
-  for (let i = 0; i < words.length; i++) {
-    const test = line ? line + ' ' + words[i] : words[i];
-    if (ctx.measureText(test).width <= maxW) { line = test; continue; }
-    if (line) lines.push(line);
-    line = words[i];
-    if (lines.length === maxLines) { line = ''; break; }
-  }
-  if (line && lines.length < maxLines) lines.push(line);
-  const used = lines.join(' ').split(/\s+/).length;
-  if (used < words.length && lines.length) {
-    let l = lines[lines.length - 1];
-    while (l && ctx.measureText(l + '…').width > maxW) l = l.replace(/\s*\S+$/, '');
-    lines[lines.length - 1] = l + '…';
-  }
-  return lines;
-}
-async function makeShareImage(turn){
-  const W = 1200, H = 1200, P = 80, F = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#141821'); g.addColorStop(1, '#0c0e12');
-  x.fillStyle = g; x.fillRect(0, 0, W, H);
-  const logo = await loadLogo();
-  if (logo) x.drawImage(logo, P, 64, 70, 66);
-  x.fillStyle = '#e7e9ee'; x.font = `700 40px ${F}`; x.textBaseline = 'middle';
-  x.fillText('Ask Your Council', P + (logo ? 90 : 0), 99);
-  x.textBaseline = 'alphabetic';
-  let y = 210;
-  x.fillStyle = '#8b93a3'; x.font = `700 24px ${F}`; x.fillText('THE QUESTION', P, y); y += 52;
-  x.fillStyle = '#e7e9ee'; x.font = `650 44px ${F}`;
-  const q = (turn.q || '').replace(/\s+/g, ' ').trim();
-  for (const l of wrapLines(x, q, W - 2 * P, 4)) { x.fillText(l, P, y); y += 56; }
-  y += 18;
-  const f = turn.final, all = f.total && f.agree === f.total;
-  const badge = f.total ? (all ? `✓  All ${f.total} AIs agree` : `${f.agree} of ${f.total} AIs agree`) : 'Council answer';
-  x.font = `700 28px ${F}`;
-  const bw = x.measureText(badge).width + 44;
-  x.fillStyle = all ? 'rgba(16,163,127,.18)' : 'rgba(217,119,87,.18)';
-  x.beginPath(); x.roundRect ? x.roundRect(P, y, bw, 56, 28) : x.rect(P, y, bw, 56); x.fill();
-  x.fillStyle = all ? '#3fd6a5' : '#f0a07f'; x.fillText(badge, P + 22, y + 38);
-  y += 112;
-  x.fillStyle = '#8b93a3'; x.font = `700 24px ${F}`; x.fillText("THE COUNCIL'S VERDICT", P, y); y += 54;
-  x.fillStyle = '#e7e9ee'; x.font = `500 38px ${F}`;
-  const maxV = Math.max(3, Math.floor((H - 230 - y) / 52));
-  for (const l of wrapLines(x, verdictOf(f.text), W - 2 * P, maxV)) { x.fillText(l, P, y); y += 52; }
-  const ns = f.text.match(/\*\*\s*Next step\s*:?\s*\*\*\s*:?\s*([\s\S]*?)(?:\n\s*\n|\n\s*\*\*|$)/i);
-  const room = Math.floor((H - 230 - y - 90) / 48);
-  if (ns && room >= 1) {
-    y += 44; x.fillStyle = '#8b93a3'; x.font = `700 24px ${F}`; x.fillText('NEXT STEP', P, y); y += 50;
-    x.fillStyle = '#c9ced8'; x.font = `500 34px ${F}`;
-    for (const l of wrapLines(x, plainMd(ns[1]).replace(/\s+/g, ' ').trim(), W - 2 * P, Math.min(3, room))) { x.fillText(l, P, y); y += 48; }
-  }
-  // footer
-  x.fillStyle = '#2a2f3a'; x.fillRect(P, H - 170, W - 2 * P, 2);
-  const dots = [['#10a37f', 'ChatGPT'], ['#d97757', 'Claude'], ['#b9bec8', 'Grok']];
-  let dx = P; x.font = `600 26px ${F}`;
-  for (const [col, name] of dots) { x.fillStyle = col; x.beginPath(); x.arc(dx + 10, H - 112, 10, 0, 7); x.fill(); x.fillStyle = '#c9ced8'; x.fillText(name, dx + 30, H - 103); dx += 60 + x.measureText(name).width; }
-  x.fillStyle = '#8b93a3'; x.fillText('debated this', dx - 10, H - 103);
-  x.fillStyle = '#e7e9ee'; x.font = `750 34px ${F}`; x.fillText('askyourcouncil.com', P, H - 50);
-  x.fillStyle = '#8b93a3'; x.font = `500 24px ${F}`; x.textAlign = 'right'; x.fillText('Ask ChatGPT, Claude & Grok at once', W - P, H - 54); x.textAlign = 'left';
-  return new Promise(res => c.toBlob(b => res(b), 'image/png'));
-}
-let shareBlob = null, shareTurn = null;
-function shareCaption(turn){ return `I asked ChatGPT, Claude & Grok the same question and had them debate it.\n\n"${turn.q.replace(/\s+/g, ' ').slice(0, 180)}"\n\nVerdict: ${verdictOf(turn.final.text)}\n\nTry it: https://askyourcouncil.com`; }
-async function shareFullText(){
-  const text = transcriptText(true);
-  const title = 'Ask Your Council: ' + state.turns[0].q.slice(0, 60);
-  if (navigator.share && touch) {
-    try { await navigator.share({title, text}); return; }
-    catch(e) { if (e && e.name === 'AbortError') return; }
-  }
-  toast(await copyPlain(text) ? 'Whole debate copied. Paste it anywhere.' : 'Could not copy. Try the Save button instead.', false);
-}
-$('#shareBtn').onclick = async () => {
-  if (!state.turns.length) return;
-  shareTurn = lastFinalTurn();
-  if (!shareTurn) { shareFullText(); return; }
-  $('#shareImg').removeAttribute('src'); $('#shareDlg').classList.add('show');
-  try { shareBlob = await makeShareImage(shareTurn); $('#shareImg').src = URL.createObjectURL(shareBlob); }
-  catch(e) { shareBlob = null; $('#shareImgBtn').hidden = true; }
-};
-$('#shareImgBtn').onclick = async () => {
-  if (!shareBlob) return;
-  const file = new File([shareBlob], 'ask-your-council.png', {type:'image/png'});
-  const text = shareCaption(shareTurn);
-  if (navigator.canShare && navigator.canShare({files:[file]})) {
-    try { await navigator.share({files:[file], text}); return; }
-    catch(e) { if (e && e.name === 'AbortError') return; }
-  }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(shareBlob); a.download = 'ask-your-council.png'; document.body.appendChild(a); a.click(); a.remove();
-  toast(await copyPlain(text) ? 'Image downloaded and caption copied. Paste the caption into your post.' : 'Image downloaded.', false);
-};
-$('#shareTxtBtn').onclick = () => { $('#shareDlg').classList.remove('show'); shareFullText(); };
-// ---------- websites the council builds: preview + link ----------
-let curSite = null;
-function sitePrepared(html){
-  // links open in a new tab instead of inside the preview
-  return /<base\s/i.test(html) ? html : html.replace(/<head([^>]*)>/i, '<head$1><base target="_blank">') || html;
-}
-async function siteLink(html){
-  const bytes = new TextEncoder().encode(html);
-  const cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
-  const buf = new Uint8Array(await new Response(cs).arrayBuffer());
-  let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
-  return location.origin + '/view/#v1.' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-async function shareSite(html){
-  let url;
-  try { url = await siteLink(html); } catch(e) { toast('This browser cannot make links. Update iOS or try Chrome.', false); return; }
-  if (navigator.share && touch) {
-    try { await navigator.share({title: 'Website draft from Ask Your Council', url}); return; }
-    catch(e) { if (e && e.name === 'AbortError') return; }
-  }
-  toast(await copyPlain(url) ? 'Link copied. Paste it anywhere: anyone can open it.' : 'Could not copy the link.', false);
-}
-function openSite(html){
-  curSite = html; $('#spFrame').srcdoc = sitePrepared(html); $('#sitePrev').classList.add('show');
-}
-$('#live').onclick = () => { const th = $('#thread'); th.scrollTo({top: th.scrollHeight, behavior:'smooth'}); };
-$('#spClose').onclick = () => { $('#sitePrev').classList.remove('show'); $('#spFrame').srcdoc = ''; };
-$('#spLink').onclick = () => curSite && shareSite(curSite);
-$('#thread').addEventListener('click', async e => {
-  const b = e.target.closest && e.target.closest('[data-site]'); if (!b) return;
-  const html = SITES.get(b.dataset.site); if (!html) return;
-  if (b.dataset.sact === 'view') openSite(html);
-  else if (b.dataset.sact === 'link') shareSite(html);
-  else toast(await copyPlain(html) ? 'Website code copied.' : 'Could not copy.', false);
-});
-$('#shareClose').onclick = () => $('#shareDlg').classList.remove('show');
-$('#shareDlg').addEventListener('click', e => { if (e.target.id === 'shareDlg') $('#shareDlg').classList.remove('show'); });
-
-// ---------- pricing + join ----------
-function openJoin(plan){
-  $('#joinPlan').textContent = plan ? `You picked ${plan}.` : '';
-  $('#joinWatch').hidden = !DEMOS.length;
-  $('#join').classList.add('show');
-}
-function closeJoin(){ $('#join').classList.remove('show'); }
-$('#joinWatch').onclick = () => { closeJoin(); $('#watchBtn').click(); };
-$('#join').addEventListener('click', e => {
-  if (e.target.id === 'join' || e.target.closest('[data-close-join]')) {
-    const how = e.target.closest('.jbtn'); closeJoin();
-    if (how) $('#thread').scrollTo({top: $('.seo').offsetTop - 20, behavior:'smooth'});
+    btn.disabled = false; btn.textContent = 'Reserve my founding spot';
   }
 });
-document.addEventListener('click', e => {
-  const j = e.target.closest('[data-join]'); if (j) { e.preventDefault(); openJoin(); return; }
-  const pl = e.target.closest('[data-plan]'); if (pl) { openJoin(pl.dataset.plan); return; }
-  const bt = e.target.closest('[data-beta]'); if (bt) { closeJoin(); openSettings(); setTimeout(() => $('#keyIn').focus(), 50); return; }
-  const sp = e.target.closest('.seeprice'); if (sp) { e.preventDefault(); $('#thread').scrollTo({top: $('#pricing').offsetTop - 10, behavior:'smooth'}); return; }
-});
-
-// ---------- sidebar ----------
-const isNarrow = () => matchMedia('(max-width:800px)').matches;
-function closeDrawer(){ document.body.classList.remove('sbopen'); }
-$('#menuBtn').onclick = () => { if (isNarrow()) document.body.classList.toggle('sbopen'); else document.body.classList.toggle('sbhidden'); };
-$('#sbBack').onclick = closeDrawer;
-$('#sbNew').onclick = newChat;
-$('#sbSearch').oninput = () => renderSidebar();
-$('#recent').addEventListener('click', e => {
-  if (e.target.id === 'seeAll') { $('#menuBtn').click(); return; }
-  const b = e.target.closest('[data-open]'); if (b) openChat(b.dataset.open);
-});
-function renderRecent(){
-  const el = $('#recent'); if (!el) return;
-  const list = chatIndex.slice(0, 3);
-  el.hidden = !list.length;
-  el.innerHTML = list.length ? `<h3>Your recent debates</h3>${list.map(c => `<button type="button" data-open="${c.id}">${esc(c.title || 'Untitled debate')}</button>`).join('')}<button type="button" class="all" id="seeAll">See all your debates →</button>` : '';
-}
-function renderSidebar(){
-  renderRecent();
-  document.body.classList.toggle('haschats', chatIndex.length > 0);
-  const q = ($('#sbSearch').value || '').toLowerCase().trim();
-  const list = chatIndex.filter(c => !q || (c.title || '').toLowerCase().includes(q));
-  const day = 864e5, d = new Date(); d.setHours(0, 0, 0, 0); const t0 = d.getTime();
-  const group = u => u >= t0 ? 'Today' : u >= t0 - day ? 'Yesterday' : u >= t0 - 7 * day ? 'Previous 7 days' : u >= t0 - 30 * day ? 'Previous 30 days' : 'Older';
-  let html = '', last = '';
-  for (const c of list) {
-    const g = group(c.updated);
-    if (g !== last) { html += `<div class="sbgroup">${g}</div>`; last = g; }
-    html += `<div class="sbitem ${c.id === state.current ? 'active' : ''}" data-open="${c.id}"><span class="t" title="${esc(c.title)}">${esc(c.title)}</span><button class="a" type="button" data-ren="${c.id}" title="Rename" aria-label="Rename">✎</button><button class="a" type="button" data-del="${c.id}" title="Delete" aria-label="Delete">✕</button></div>`;
-  }
-  $('#sbList').innerHTML = html || `<div class="sbempty">${q ? 'No debates match.' : 'Your debates will appear here.'}</div>`;
-}
-async function openChat(id){
-  if (id === state.current && !demoActive) { closeDrawer(); return; }
-  if (busy) { toast('Wait for the current answer to finish first.', true); return; }
-  if (demoActive) exitDemo(true);
-  const body = await idb.get(id);
-  if (!body) { toast("Couldn't open that debate.", true); return; }
-  state.turns = sanitize(body.turns || []); state.current = id; lastSig = JSON.stringify(state.turns);
-  store('council.last', JSON.stringify({id, t: Date.now()}));
-  closeDrawer(); render(true); renderSidebar();
-}
-$('#sbList').addEventListener('click', async e => {
-  const ren = e.target.closest('[data-ren]'), del = e.target.closest('[data-del]'), op = e.target.closest('[data-open]');
-  if (ren) {
-    const c = chatIndex.find(x => x.id === ren.dataset.ren); if (!c) return;
-    const t = prompt('Rename this debate', c.title); if (t == null || !t.trim()) return;
-    c.title = t.trim().slice(0, 80); c.custom = true; saveIndex(); renderSidebar(); return;
-  }
-  if (del) {
-    const id = del.dataset.del, c = chatIndex.find(x => x.id === id); if (!c) return;
-    if (busy && id === state.current) { toast('Wait for the current answer to finish first.', true); return; }
-    if (!confirm(`Delete "${c.title}"? This can't be undone.`)) return;
-    chatIndex = chatIndex.filter(x => x.id !== id); saveIndex(); idb.del(id);
-    if (id === state.current) { state.turns = []; state.current = null; lastSig = ''; render(true); }
-    renderSidebar(); return;
-  }
-  if (op) openChat(op.dataset.open);
-});
-
-// ---------- save a debate ----------
-function exportTurn(ti){
-  const t = state.turns[ti];
-  const data = {
-    app: 'askyourcouncil', version: 1, saved: new Date().toISOString(),
-    question: t.q, files: t.files || [],
-    members: Object.fromEntries(PROV().map(p => [p.id, {name: p.name, model: p.model}])),
-    rounds: t.rounds.map(r => ({label: r.label, res: r.res})),
-    final: {by: t.final.by, text: t.final.text, agree: t.final.agree || 0, total: t.final.total || 0},
-  };
-  const slug = t.q.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'debate';
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `council-${slug}.json`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  toast('Debate saved as a file. Send it over to use it as a demo.');
-}
-
-// ---------- demo replay ----------
-let DEMOS = [];
-fetch('/demos/index.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : []).then(list => {
-  DEMOS = Array.isArray(list) ? list : [];
-  if (DEMOS.length) $('#watchDemo').classList.add('show');
-}).catch(() => {});
-$('#watchBtn').onclick = async () => {
-  try {
-    const d = DEMOS[Math.floor(Math.random() * DEMOS.length)];
-    const data = await (await fetch('/demos/' + d.file, {cache: 'no-store'})).json();
-    playDemo(data);
-  } catch(e) { toast('Could not load the demo. Try again.', true); }
-};
-$('#replayIn').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { const data = JSON.parse(await f.text()); if (!data.rounds || !data.final) throw 0; closeSettings(); playDemo(data); }
-  catch(err) { toast("That file isn't a saved council debate.", true); }
-};
-const wait = ms => new Promise(r => setTimeout(r, demoFast ? 0 : ms));
-async function playDemo(data){
-  if (busy) { toast('Wait for the current answer to finish first.', true); return; }
-  if (!demoActive) { demoBackup = state.turns; demoActive = true; }
-  const run = ++demoRun; demoFast = false;
-  const t = {q: data.question, files: data.files || [], rounds: [], final: null, demo: true};
-  state.turns = [t]; render(true);
-  const alive = () => demoActive && run === demoRun;
-  for (const r of data.rounds) {
-    if (!alive()) return;
-    t.rounds.forEach(x => x.open = false);
-    const rd = {label: r.label, open: true, res: {}};
-    const ids = Object.keys(r.res);
-    ids.forEach(id => rd.res[id] = {pending: true});
-    const isVote = /sign-off|vote/i.test(r.label);
-    if (isVote) t.final = {by: data.final.by, pending: true, note: 'members are voting on the draft…'};
-    t.rounds.push(rd); render();
-    await wait(isVote ? 900 : 1300);
-    for (const id of ids.sort(() => Math.random() - .5)) {
-      if (!alive()) return;
-      await wait(350 + Math.random() * 650);
-      rd.res[id] = r.res[id]; render();
-    }
-    await wait(700);
-    const nxt = data.rounds[data.rounds.indexOf(r) + 1];
-    if (isVote && nxt && /sign-off|vote/i.test(nxt.label)) { t.final = {by: data.final.by, pending: true, note: 'revising the answer to address objections…'}; render(); await wait(1500); }
-    if (!isVote && data.rounds.indexOf(r) === data.rounds.length - 1) break;
-    if (!isVote && /sign-off|vote/i.test((data.rounds[data.rounds.indexOf(r) + 1] || {}).label || '')) {
-      t.final = {by: data.final.by, pending: true}; render(); await wait(1500);
-    }
-  }
-  if (!alive()) return;
-  t.rounds.forEach(x => x.open = false);
-  t.final = {by: data.final.by, text: data.final.text, agree: data.final.agree, total: data.final.total};
-  render(true);
-}
-function exitDemo(keepInput){
-  demoRun++; demoActive = false;
-  state.turns = demoBackup || []; demoBackup = null;
-  render(true);
-  if (!keepInput) toast('Your turn. Ask the council anything.');
-  if (!touch) $('#input').focus();
-}
-document.addEventListener('click', e => {
-  const d = e.target.dataset || {};
-  if (d.save !== undefined) exportTurn(+d.save);
-  if (d.demo === 'exit') exitDemo();
-  if (d.demo === 'skip') demoFast = true;
-});
-document.querySelector('header .brand').onclick = e => { e.preventDefault(); newChat(); };
-
-// ---------- settings ----------
-function keyLabel(){
-  if (!settings.key) return '<span class="errtxt">No key saved yet.</span>';
-  if (DEMO()) return '<span style="color:#e0b341">Demo mode (fake answers).</span>';
-  return '<span style="color:var(--gpt)">✓ Key saved (ends in …' + esc(settings.key.trim().slice(-4)) + '). Leave blank to keep it.</span>';
-}
-function openSettings(){
-  $('#setupSteps').hidden = !!settings.key;
-  $('#keyIn').value = '';
-  $('#keyIn').placeholder = settings.key ? 'paste a new key to replace it' : 'paste your access key';
-  $('#keyStatus').innerHTML = keyLabel();
-  $('#profileIn').value = settings.profile || '';
-  $('#costBox').hidden = store('council.owner') !== '1';
-  $('#costReport').innerHTML = costReport();
-  $('#provFields').innerHTML = PROV().map(p => `<div class="prov" style="--c:${COLORS[p.id]}">
-    <h3>${esc(p.name)}</h3>
-    <label>Premium model (and final memo)</label><input data-model="${p.id}" value="${esc(p.model)}" placeholder="${p.id==='gemini' ? 'optional: find the ID at openrouter.ai/models' : ''}" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <label>Standard model (debate rounds)</label><input data-model="${p.id}.std" value="${esc(p.std)}" placeholder="same as premium" autocapitalize="off" autocorrect="off" spellcheck="false">
-  </div>`).join('');
-  $('#overlay').classList.add('show');
-}
-function closeSettings(){ $('#overlay').classList.remove('show'); }
-async function checkKey(k){
-  if (k.toLowerCase() === 'demo') return {ok:true, msg:'Demo mode on. Ask anything to see how it works.'};
-  try {
-    const r = await fetch('https://openrouter.ai/api/v1/key', {headers:{'Authorization':'Bearer ' + k}});
-    if (r.status === 401 || r.status === 403) return {ok:false, msg:'OpenRouter rejected that key. Copy it again from openrouter.ai/keys.'};
-    if (!r.ok) return {ok:true, msg:'Key saved. (Could not double-check it right now.)'};
-    let left = '';
-    try {
-      const kd = (await r.json()).data || {};
-      if (kd.limit != null && kd.limit_remaining != null) left = ` $${Number(kd.limit_remaining).toFixed(2)} left on this key.`;
-      else {
-        const c = await fetch('https://openrouter.ai/api/v1/credits', {headers:{'Authorization':'Bearer ' + k}});
-        if (c.ok) { const d = (await c.json()).data; if (d && d.total_credits != null) left = ` You have $${(d.total_credits - d.total_usage).toFixed(2)} in credit.`; }
-      }
-    } catch(e) {}
-    return {ok:true, msg:'✓ Key works.' + left + ' Type your question below.'};
-  } catch(e) { return {ok:true, msg:'Key saved. (Could not reach OpenRouter to check it.)'}; }
-}
-async function saveSettingsClick(){
-  const k = $('#keyIn').value.trim();
-  const btn = $('#saveSet');
-  if (k) {
-    btn.disabled = true; btn.textContent = 'Checking…'; $('#keyStatus').innerHTML = '<span class="spin"></span><span class="muted">checking your key…</span>';
-    const res = await checkKey(k);
-    btn.disabled = false; btn.textContent = 'Save';
-    if (!res.ok) { $('#keyStatus').innerHTML = `<span class="errtxt">${esc(res.msg)}</span>`; return; }
-    settings.key = k; var msg = res.msg;
-  }
-  const before = new Set(PROV().filter(p => ready(p.id)).map(p => p.id));
-  document.querySelectorAll('[data-model]').forEach(i => {
-    const id = i.dataset.model, isStd = id.endsWith('.std'), base = DEFAULT_PROV.find(d => d.id === id.replace('.std', ''));
-    const v = i.value.trim(), def = isStd ? base.std : base.model;
-    if (v === def) delete settings.models[id]; else settings.models[id] = v;
-  });
-  settings.profile = $('#profileIn').value.trim().slice(0, MAX_PROFILE);
-  saveSettings();
-  for (const p of PROV()) if (ready(p.id) && !before.has(p.id) && !state.enabled.includes(p.id)) state.enabled.push(p.id);
-  save(); renderControls(); render(true); closeSettings(); refreshUsage();
-  toast(msg || (settings.key ? 'Settings saved.' : 'Saved. Add a key to start.'));
-}
-$('#setBtn').onclick = openSettings;
-$('#costReset').onclick = () => { if (confirm('Clear the cost tracker history?')) { store(COSTLOG, '[]'); $('#costReport').innerHTML = costReport(); } };
-$('#cancelSet').onclick = closeSettings;
-$('#saveSet').onclick = saveSettingsClick;
-$('#keyIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveSettingsClick(); } });
-$('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeSettings(); });
-
-renderControls(); render(true); renderSidebar(); refreshUsage();
-// coming back to the app (iPhone reloads tabs you leave): reopen the debate you were on, within a day
-(() => { try { const l = JSON.parse(store('council.last') || 'null'); if (settings.key && l && l.id && Date.now() - l.t < 864e5 && chatIndex.some(c => c.id === l.id)) openChat(l.id); } catch(e) {} })();
 </script>
-</body></html>
+</body>
+</html>
