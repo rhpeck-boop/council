@@ -2,12 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ask Your Council: Ask ChatGPT, Claude &amp; Grok at Once. Make the AIs Argue Before You Decide.</title>
-<meta name="description" content="Ask once. ChatGPT, Claude and Grok answer independently, debate, then vote. Get one recommendation you can defend, plus who disagreed and why.">
+<meta name="theme-color" content="#0E0F12">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0E0F12">
 <script>
 /* Members (anyone with an access key on this device) go straight to the app, like chatgpt.com */
 try { var s = JSON.parse(localStorage.getItem('council.settings') || 'null'); if (s && s.key && !/[?&]home\b/.test(location.search)) location.replace('/app/' + location.hash); } catch (e) {}
@@ -31,17 +28,15 @@ try { var s = JSON.parse(localStorage.getItem('council.settings') || 'null'); if
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Council">
 
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask Your Council: Ask ChatGPT, Claude &amp; Grok at Once. Make the AIs Argue Before You Decide.</title>
+<meta name="description" content="Ask once. ChatGPT, Claude and Grok answer independently, debate, then vote. Get one recommendation you can defend, plus who disagreed and why.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0E0F12;--bg2:#15171C;--card:#1A1D23;--line:#2A2E36;
-  --text:#F2EFE9;--muted:#A3A7B0;--dim:#6E737D;
-  --amber:#F5A524;--amber2:#FFC35C;
-  --gpt:#3DD6A3;--claude:#E58A5B;--grok:#8EA2FF;
-  --r:18px;
-}
+:root{--bg:#0E0F12;--bg2:#15171C;--card:#1A1D23;--line:#2A2E36;--text:#F2EFE9;--muted:#A3A7B0;--dim:#6E737D;--amber:#F5A524;--amber2:#FFC35C;--gpt:#3DD6A3;--claude:#E58A5B;--grok:#8EA2FF;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -51,7 +46,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;line-height:1.
 h1{font-size:clamp(2.3rem,7vw,4rem)}
 h2{font-size:clamp(1.8rem,4.6vw,2.6rem);margin-bottom:14px}
 h3{font-size:1.25rem;margin-bottom:6px}
-p.lead{color:var(--muted);font-size:1.12rem;max-width:620px}
+p.lead{color:var(--muted);font-size:1.12rem;max-width:640px}
 .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
 section{padding:72px 0;border-top:1px solid var(--line)}
 nav{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -63,16 +58,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .logo i:nth-child(2){left:7px;top:0;background:var(--claude)}
 .logo i:nth-child(3){left:14px;top:6px;background:var(--grok)}
 .navlinks{display:flex;gap:22px;align-items:center;font-size:.93rem;color:var(--muted)}
-.navlinks a{text-decoration:none;white-space:nowrap}
-.brand{white-space:nowrap}
-@media(max-width:480px){nav .wrap{gap:12px}.navlinks{gap:12px;font-size:.85rem}.brand{font-size:.92rem;gap:8px}.brand img{width:22px;height:21px}}
+.navlinks a{text-decoration:none}
 .navlinks a:hover{color:var(--text)}
-.hide-m{display:none}
-@media(min-width:760px){.hide-m{display:inline}}
-@media(max-width:759px){.navlinks .btn.hide-m{display:none}}
+.navlinks a{white-space:nowrap}
+.brand{white-space:nowrap}
+.navlinks .desk{display:none}
+@media(min-width:900px){.navlinks .desk{display:inline-flex}}
+@media(max-width:480px){.brand{font-size:.92rem;gap:8px}.brand img{width:22px;height:21px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:1rem;padding:15px 24px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s;font-family:inherit}
 .btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.6;cursor:wait}
 .btn-primary{background:var(--amber);color:#1A1203}
 .btn-primary:hover{background:var(--amber2)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
@@ -86,13 +80,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero h1 em{font-style:normal;color:var(--amber)}
 .hero .lead{margin:20px 0 28px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.88rem;color:var(--muted)}
 .founder{display:flex;gap:12px;align-items:center;margin-top:24px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:520px}
 .avatar{flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--gpt),var(--claude),var(--grok),var(--gpt));opacity:.85}
 .founder p{font-size:.9rem;color:var(--muted)}
 .founder b{color:var(--text)}
-.anchor{margin-top:18px;display:inline-block;padding:10px 14px;border-left:3px solid var(--amber);background:var(--card);border-radius:0 10px 10px 0;color:var(--text);font-weight:600}
-.trust span::before{content:"✓ ";color:var(--amber);font-weight:700}
 .result{background:linear-gradient(180deg,#1D2027,#16181D);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:14px}
 .q{font-size:.95rem;color:var(--muted);margin-bottom:14px}
@@ -101,9 +92,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .answer{font-size:1.05rem;font-weight:500;margin-bottom:16px}
 .votes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .vote{display:flex;align-items:center;gap:6px;font-size:.82rem;padding:6px 10px;border-radius:9px;background:var(--bg2);border:1px solid var(--line)}
-.dot{width:9px;height:9px;border-radius:50%}
-.vote .no{color:#FF8A7A;font-weight:700}
-.vote .yes{color:#7BE3B4;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.no{color:#FF8A7A;font-weight:700}
+.yes{color:#7BE3B4;font-weight:700}
 details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 details summary{cursor:pointer;font-weight:600;font-size:.92rem;list-style:none;display:flex;justify-content:space-between}
 details summary::-webkit-details-marker{display:none}
@@ -115,8 +106,6 @@ details p{color:var(--muted);font-size:.92rem;margin-top:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .card p{color:var(--muted)}
 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(245,165,36,.12);color:var(--amber);font-weight:800;margin-bottom:14px}
-.tabs{display:flex;gap:6px;margin:26px 0 8px;flex-wrap:wrap}
-.tabs div{background:var(--card);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:9px 14px;font-size:.88rem;color:var(--muted)}
 .pain{display:grid;gap:12px;margin-top:20px}
 .pain li{list-style:none;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--muted)}
 .pain li b{color:var(--text)}
@@ -131,10 +120,11 @@ details p{color:var(--muted);font-size:.92rem;margin-top:10px}
 .list li::before{position:absolute;left:0;font-weight:800}
 .yes-list li::before{content:"✓";color:var(--amber)}
 .no-list li::before{content:"✕";color:var(--dim)}
+.anchor{margin-top:18px;display:inline-block;padding:10px 14px;border-left:3px solid var(--amber);background:var(--card);border-radius:0 10px 10px 0;color:var(--text);font-weight:600}
 .pricing{display:grid;gap:18px;margin-top:34px}
-@media(min-width:860px){.pricing{grid-template-columns:1.25fr .9fr;align-items:stretch}}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
-.plan.main{border:1.5px solid var(--amber);position:relative;background:linear-gradient(180deg,rgba(245,165,36,.07),var(--card) 40%)}
+@media(min-width:860px){.pricing{grid-template-columns:1.2fr .95fr;align-items:stretch}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;position:relative}
+.plan.main{border:1.5px solid var(--amber);background:linear-gradient(180deg,rgba(245,165,36,.07),var(--card) 40%)}
 .ribbon{position:absolute;top:-13px;left:24px;background:var(--amber);color:#1A1203;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 .price{font-family:Fraunces,serif;font-size:3rem;font-weight:700;margin:8px 0 2px}
 .price small{font-family:Inter,sans-serif;font-size:1rem;color:var(--muted);font-weight:500}
@@ -150,17 +140,6 @@ details p{color:var(--muted);font-size:.92rem;margin-top:10px}
 .faq summary{font-size:1rem}
 .final-cta{text-align:center}
 .final-cta .lead{margin:0 auto 26px}
-form{max-width:520px;margin:0 auto;display:grid;gap:12px;text-align:left}
-label{font-size:.85rem;color:var(--muted);font-weight:600}
-input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px;font:inherit;font-size:16px}
-input:focus,textarea:focus,select:focus{outline:2px solid rgba(245,165,36,.5);border-color:transparent}
-textarea{min-height:90px;resize:vertical}
-.notice{display:none;max-width:520px;margin:16px auto 0;padding:22px;border-radius:16px;text-align:left}
-.notice.ok{border:1px solid var(--amber);background:rgba(245,165,36,.07)}
-.notice.warn{border:1px solid #FF8A7A;background:rgba(255,138,122,.07)}
-.notice p{color:var(--muted);margin-top:6px}
-.notice .btn{margin-top:14px}
-.notice code{color:var(--text);word-break:break-all}
 footer{border-top:1px solid var(--line);padding:34px 0 calc(110px + env(safe-area-inset-bottom));color:var(--dim);font-size:.85rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,15,18,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between}
@@ -168,7 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .sticky .s-txt b{color:var(--text);display:block;font-size:.92rem}
 @media(min-width:900px){.sticky{display:none}footer{padding-bottom:34px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://askyourcouncil.com/#org", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "logo": "https://askyourcouncil.com/icon-512.png"}, {"@type": "WebSite", "@id": "https://askyourcouncil.com/#website", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "WebApplication", "@id": "https://askyourcouncil.com/#app", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "description": "Ask ChatGPT, Claude and Grok the same question at once. They answer independently, debate each other's reasoning, then vote on one recommendation, showing who still disagrees and why.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser): iPhone, Android, Mac, Windows", "offers": [{"@type": "Offer", "name": "Founding Pro", "price": "49", "priceCurrency": "USD", "description": "Monthly credit allowance for full councils; founding price locked while subscribed", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Decision Pack", "price": "29", "priceCurrency": "USD", "description": "3 full councils on your own decisions, no subscription"}], "featureList": ["Ask GPT, Claude and Grok at once", "Decision memo: verdict, disagreements, risks and next step", "Saved business profile so answers fit your situation", "0 to 10 rounds of AI-to-AI debate", "Final answer voted on by every AI, with agreement shown", "Attach PDF, Word, Excel, text and image files", "Voice input and read-aloud answers", "Works on phone and desktop"], "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "FAQPage", "@id": "https://askyourcouncil.com/#faq", "mainEntity": [{"@type": "Question", "name": "Why not just ask ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part."}}, {"@type": "Question", "name": "If all three agree, is the answer correct?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself."}}, {"@type": "Question", "name": "What happens to what I ask?", "acceptedAnswer": {"@type": "Answer", "text": "Your debates are saved in your own browser, not on our servers. Your question and any files are sent through OpenRouter to OpenAI, Anthropic and xAI only to generate the answers, and their policies apply. We don't sell your data or use it for marketing. For anything confidential, remove names and numbers first."}}, {"@type": "Question", "name": "Is this legal, tax or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional."}}, {"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "Each plan includes a monthly credit allowance. A standard council uses a set number of credits, and long files or extra debate rounds use more. Your usage bar always shows what's left. Monthly credits reset each month; top-ups you buy carry over for 12 months. There's no unlimited tier, which is how we keep the price fair."}}, {"@type": "Question", "name": "Why is there no free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions."}}, {"@type": "Question", "name": "Does this replace my ChatGPT or Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep those for everyday work. Use the council for decisions where being wrong costs you money."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anytime, in one click. If you cancel a founding plan, you give up the locked $49 price."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://askyourcouncil.com/#org", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "logo": "https://askyourcouncil.com/icon-512.png"}, {"@type": "WebSite", "@id": "https://askyourcouncil.com/#website", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "WebApplication", "@id": "https://askyourcouncil.com/#app", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "description": "Ask ChatGPT, Claude and Grok the same question at once. They answer independently, debate each other's reasoning, then vote on one recommendation, showing who still disagrees and why.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser): iPhone, Android, Mac, Windows", "offers": [{"@type": "Offer", "name": "Decision Pack", "price": "29", "priceCurrency": "USD", "description": "3 full councils on your real decisions, results within 48 hours, no subscription"}, {"@type": "Offer", "name": "Founding Pro", "price": "49", "priceCurrency": "USD", "description": "Run councils yourself anytime; founding price locked for the first 40 members", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MONTH"}}], "featureList": ["Ask GPT, Claude and Grok at once", "Decision memo: verdict, disagreements, risks and next step", "Saved business profile so answers fit your situation", "0 to 10 rounds of AI-to-AI debate", "Final answer voted on by every AI, with agreement shown", "Attach PDF, Word, Excel, text and image files", "Voice input and read-aloud answers", "Works on phone and desktop"], "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "FAQPage", "@id": "https://askyourcouncil.com/#faq", "mainEntity": [{"@type": "Question", "name": "Why not just ask ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part."}}, {"@type": "Question", "name": "If all three agree, is the answer correct?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself."}}, {"@type": "Question", "name": "What happens to what I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your decision text is sent to the AI models (via OpenRouter) only to run your council. I don't sell it or use it for marketing. I keep your results for 30 days so I can answer follow-up questions, then delete them. Email me anytime to delete them sooner. Please redact names, numbers and anything confidential."}}, {"@type": "Question", "name": "Is this legal, tax or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional."}}, {"@type": "Question", "name": "Why is there no free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions."}}, {"@type": "Question", "name": "Does this replace my ChatGPT or Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep those for everyday work. Use the council for decisions where being wrong costs you money."}}]}]}</script>
 </head>
 <body>
 
@@ -176,11 +155,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap">
     <a href="#top" class="brand"><img src="/logo-mark.svg" width="27" height="26" alt="">Ask Your Council</a>
     <div class="navlinks">
-      <a href="#how" class="hide-m">How it works</a>
-      <a href="#demo" class="hide-m">Example</a>
-      <a href="#pricing" class="hide-m">Pricing</a>
+      <a href="#how" class="desk">How it works</a>
+      <a href="#demo" class="desk">Example</a>
+      <a href="#pricing" class="desk">Pricing</a>
       <a href="/app/?signin=1">Sign in</a>
-      <a href="#reserve" class="btn btn-primary btn-sm js-cta-short hide-m">Reserve spot</a>
+      <a href="#pricing" class="btn btn-primary btn-sm desk js-buy">Get a Decision Pack · $29</a>
     </div>
   </div>
 </nav>
@@ -190,14 +169,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div>
       <span class="eyebrow">When being wrong costs money, don't trust one AI</span>
       <h1>Before you make the call, <em>make the AIs argue.</em></h1>
-      <p class="lead">Ask once. ChatGPT, Claude and Grok answer independently, challenge each other, then vote. You get one recommendation you can defend, plus who still disagrees and why.</p>
+      <p class="lead">Send me your decision. ChatGPT, Claude and Grok answer independently, challenge each other, then vote. Within 48 hours you get one recommendation you can defend, plus who still disagrees and why.</p>
       <div class="cta-row">
-        <a href="#reserve" class="btn btn-primary js-cta">Reserve a founding spot</a>
-        <a href="#demo" class="btn btn-ghost">Explore an example ↓</a>
+        <a href="#pricing" class="btn btn-primary js-buy">Get 3 councils for $29</a>
+        <a href="#demo" class="btn btn-ghost">See an example ↓</a>
       </div>
-      <p class="micro js-cta-note">Founding Pro: $49/mo, price locked for the first 40 members. Checkout opens to reserved members first.</p>
-      <div class="trust"><span>3 top AI models</span><span>Visible dissent</span><span>Files &amp; screenshots</span><span>Cancel anytime</span></div>
-      <div class="founder"><span class="avatar" aria-hidden="true"></span><p><b>Built by an M&amp;A deal sourcer</b> who got tired of copy-pasting between three AIs before every big call.</p></div>
+      <p class="micro">One-time payment. No subscription. Your $29 is credited toward membership if you join within 7 days.</p>
+      <div class="founder">
+        <span class="avatar" aria-hidden="true"></span>
+        <p><b>Built by an M&amp;A deal sourcer</b> who got tired of copy-pasting between three AIs before every big call. During the pilot, I run every council myself.</p>
+      </div>
     </div>
 
     <div class="result" aria-label="Example council result">
@@ -222,7 +203,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap">
     <span class="eyebrow">The problem</span>
     <h2>You already don't trust one AI. That's why you have three tabs open.</h2>
-    <div class="tabs"><div>ChatGPT</div><div>Claude</div><div>Grok</div><div>Notes.txt</div></div>
     <ul class="pain">
       <li><b>You paste the same question three times</b> and get three confident, different answers.</li>
       <li><b>You reconcile them by hand,</b> and you're still not sure which one to trust.</li>
@@ -233,12 +213,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <section id="how">
   <div class="wrap">
-    <span class="eyebrow">How it works</span>
+    <span class="eyebrow">How the pilot works</span>
     <h2>One question. Three minds. One answer you can defend.</h2>
     <div class="grid g3">
-      <div class="card"><div class="num">1</div><h3>Ask once</h3><p>Type your decision, or attach the proposal, contract, spreadsheet or screenshot. Voice works too.</p></div>
-      <div class="card"><div class="num">2</div><h3>They debate</h3><p>GPT, Claude and Grok answer on their own, then critique and improve each other's reasoning over 1–3 rounds.</p></div>
-      <div class="card"><div class="num">3</div><h3>They vote</h3><p>A chair drafts the final answer. Every AI votes Agree or Object, objections get fixed, and you see exactly who still disagrees.</p></div>
+      <div class="card"><div class="num">1</div><h3>Pay and send</h3><p>Buy a Decision Pack, then reply to the confirmation email with up to 3 decisions. Redacted text only, please. No confidential attachments.</p></div>
+      <div class="card"><div class="num">2</div><h3>They debate</h3><p>GPT, Claude and Grok answer on their own, then critique and improve each other's reasoning over multiple rounds.</p></div>
+      <div class="card"><div class="num">3</div><h3>You get the verdict</h3><p>Within 48 hours you get the final answer, the vote, any dissent, and the full debate if you want to check the reasoning.</p></div>
     </div>
   </div>
 </section>
@@ -247,7 +227,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap">
     <span class="eyebrow">Illustrative example</span>
     <h2>Watch a pricing decision get argued out</h2>
-    <p class="lead">You see the final answer first. The full debate is one tap away whenever you want to check the reasoning.</p>
+    <p class="lead">You see the final answer first. The full debate is included so you can check the reasoning.</p>
     <div class="demo">
       <div class="round">Round 1: independent answers</div>
       <div class="msg"><div class="who"><span class="dot" style="background:var(--gpt)"></span>GPT</div><p>Go 15%. Your costs rose about 12% on fuel, labor and insurance. A small raise just delays a bigger one next year.</p></div>
@@ -271,7 +251,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <ul class="list yes-list">
           <li>Small business owners setting prices or deciding on a hire</li>
           <li>Consultants who can't walk into a client meeting confidently wrong</li>
-          <li>Dealmakers drafting a negotiation reply or reviewing terms</li>
+          <li>Dealmakers drafting a negotiation reply or weighing terms</li>
           <li>Anyone already paying for 2+ AIs and copy-pasting between them</li>
         </ul>
       </div>
@@ -290,39 +270,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section id="pricing">
   <div class="wrap">
     <span class="eyebrow">Pricing</span>
-    <h2>One plan. No fluff. Founding price locked for life.</h2>
-    <p class="lead">There's no free tier, because every council runs three premium AIs on real compute. If you're not sure yet, start with a Decision Pack.</p>
-    <p class="anchor">One bad pricing or hiring call can cost more than a year of this.</p>
+    <h2>Start with one decision. Stay if it earns its keep.</h2>
+    <p class="lead">There's no free tier, because every council runs three premium AIs on real compute. The Decision Pack is the low-risk way in.</p>
+    <p class="anchor">One bad pricing or hiring call costs more than a year of this.</p>
     <div class="pricing">
       <div class="plan main">
-        <span class="ribbon">Founding member · first 40</span>
+        <span class="ribbon">Start here</span>
+        <h3>Decision Pack</h3>
+        <div class="price">$29<small> one-time</small></div>
+        <p class="sub">Have a big call coming up? Get it argued out.</p>
+        <ul>
+          <li>3 full councils on your real decisions</li>
+          <li>GPT, Claude and Grok debate, then vote</li>
+          <li>Final answer, vote and dissent, within 48 hours</li>
+          <li>Full debate transcript included</li>
+          <li>$29 credited toward Founding Pro if you join within 7 days</li>
+        </ul>
+        <a href="#pricing" class="btn btn-primary js-buy">Get 3 councils for $29</a>
+        <p class="fine js-buy-note">Secure checkout by Stripe. After paying, reply to your receipt with your decisions.</p>
+      </div>
+      <div class="plan">
         <h3>Founding Pro</h3>
         <div class="price">$49<small> /month</small></div>
         <p class="sub">For people who make money decisions every week.</p>
         <ul>
-          <li>A monthly credit allowance for full councils, published before checkout</li>
-          <li>GPT, Claude and Grok on every council</li>
-          <li>Multi-round debate, chair draft and sign-off vote</li>
-          <li>See who disagreed and why, every time</li>
+          <li>Run councils yourself, anytime</li>
+          <li>Monthly credit allowance, published before checkout</li>
           <li>Attach PDFs, Word, Excel/CSV and screenshots</li>
           <li>Saved history, export and voice input</li>
-          <li>$49 locked for life while you stay subscribed</li>
+          <li>$49 locked for life, limited to the first 40 members</li>
         </ul>
-        <a href="#reserve" class="btn btn-primary js-cta" data-plan="pro">Reserve a founding spot</a>
-        <p class="fine">Need more? Add $10 credit top-ups anytime. Auto-refill is off by default. Cancel anytime.</p>
-      </div>
-      <div class="plan">
-        <h3>Decision Pack</h3>
-        <div class="price">$29<small> one-time</small></div>
-        <p class="sub">Have one big call coming up? Start here.</p>
-        <ul>
-          <li>3 full councils on your own decisions</li>
-          <li>Same models, debate and vote as Pro</li>
-          <li>No subscription</li>
-          <li>Full $29 credited toward Founding Pro if you upgrade within 7 days</li>
-        </ul>
-        <a href="#reserve" class="btn btn-ghost js-cta-pack" data-plan="pack">Reserve a Decision Pack</a>
-        <p class="fine">Not sure yet? Explore the example council above at no cost.</p>
+        <a href="#pricing" class="btn btn-ghost js-pro">Ask about Founding Pro</a>
+        <p class="fine">Opening first to Decision Pack buyers. $10 top-ups available, auto-refill off by default. Cancel anytime.</p>
       </div>
     </div>
   </div>
@@ -343,126 +322,66 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="faq">
       <details><summary>Why not just ask ChatGPT?</summary><p>For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part.</p></details>
       <details><summary>If all three agree, is the answer correct?</summary><p>Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself.</p></details>
-      <details><summary>What happens to what I ask?</summary><p>Your debates are saved in your own browser, not on our servers. Your question and any files are sent through OpenRouter to OpenAI, Anthropic and xAI only to generate the answers, and their policies apply. We don't sell your data or use it for marketing. For anything confidential, remove names and numbers first.</p></details>
+      <details><summary>What happens to what I send?</summary><p>Your decision text is sent to the AI models (via OpenRouter) only to run your council. I don't sell it or use it for marketing. I keep your results for 30 days so I can answer follow-up questions, then delete them. Email me anytime to delete them sooner. Please redact names, numbers and anything confidential.</p></details>
       <details><summary>Is this legal, tax or financial advice?</summary><p>No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional.</p></details>
-      <details><summary>How do credits work?</summary><p>Each plan includes a monthly credit allowance. A standard council uses a set number of credits, and long files or extra debate rounds use more. Your usage bar always shows what's left. Monthly credits reset each month; top-ups you buy carry over for 12 months. There's no unlimited tier, which is how we keep the price fair.</p></details>
       <details><summary>Why is there no free trial?</summary><p>Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions.</p></details>
       <details><summary>Does this replace my ChatGPT or Claude subscription?</summary><p>No. Keep those for everyday work. Use the council for decisions where being wrong costs you money.</p></details>
-      <details><summary>Can I cancel?</summary><p>Yes, anytime, in one click. If you cancel a founding plan, you give up the locked $49 price.</p></details>
     </div>
   </div>
 </section>
 
-<section id="reserve" class="final-cta">
+<section class="final-cta">
   <div class="wrap">
-    <span class="eyebrow">Founding members</span>
+    <span class="eyebrow">Your next big call</span>
     <h2>Your next big decision deserves more than one opinion.</h2>
-    <p class="lead">Reserve one of 40 founding spots at $49/mo, locked for life. Reserved members get checkout access first, plus a personal onboarding council on a real decision.</p>
-
-    <form id="reserveForm">
-      <div>
-        <label for="email">Work email</label>
-        <input id="email" name="email" type="email" required placeholder="you@company.com" autocomplete="email">
-      </div>
-      <div>
-        <label for="plan">I'm interested in</label>
-        <select id="plan" name="plan">
-          <option value="Founding Pro ($49/mo)">Founding Pro ($49/mo)</option>
-          <option value="Decision Pack ($29 one-time)">Decision Pack ($29 one-time)</option>
-        </select>
-      </div>
-      <button type="submit" class="btn btn-primary" id="submitBtn">Reserve my founding spot</button>
-      <p class="micro" style="text-align:center">No payment today. We'll email you when checkout opens.</p>
-    </form>
-
-    <div class="notice ok" id="thanks">
-      <h3>You're on the founding list. 🎉</h3>
-      <p>We received your reservation and will email you before checkout opens. </p>
-    </div>
-
-    <div class="notice warn" id="fallback">
-      <h3 id="fbTitle">Almost there: please email us</h3>
-      <p id="fbText">Online reservations aren't connected yet. Your spot is <b>not saved</b> until you send us an email at <code class="js-email"></code>.</p>
-      <a class="btn btn-primary btn-sm" id="mailBtn" href="#">Open email draft</a>
-      <p style="font-size:.85rem">The draft opens in your mail app. You still need to press <b>Send</b>. No mail app? Copy the address above and email us from any inbox.</p>
-    </div>
+    <p class="lead">Three AIs argue it out. You get one answer you can defend, within 48 hours.</p>
+    <a href="#pricing" class="btn btn-primary js-buy">Get 3 councils for $29</a>
+    <p class="micro">Questions first? Email <a class="js-mail" href="#"><span class="js-email"></span></a></p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Ask Your Council · <a href="/chatgpt-vs-claude-vs-grok/">ChatGPT vs Claude vs Grok</a> · <a href="/app/?signin=1">Beta tester sign in</a></span>
+    <span>© 2026 Ask Your Council · <a href="/chatgpt-vs-claude-vs-grok/">ChatGPT vs Claude vs Grok</a> · <a href="/app/?signin=1">Member sign in</a></span>
     <span>Not legal, tax or financial advice. AI can be wrong, even when it agrees.</span>
   </div>
 </footer>
 
 <div class="sticky">
-  <div class="s-txt"><b>Founding Pro · $49/mo</b>First 40 members, locked for life</div>
-  <a href="#reserve" class="btn btn-primary btn-sm js-cta-short">Reserve</a>
+  <div class="s-txt"><b>Decision Pack · $29</b>3 councils, results in 48 hours</div>
+  <a href="#pricing" class="btn btn-primary btn-sm js-buy">Get it</a>
 </div>
 
 <script>
-/* ===== EDIT THESE BEFORE LAUNCH ===== */
+/* ===== EDIT THESE BEFORE YOU SEND THE LINK ===== */
 const CONFIG = {
-  formEndpoint: "",             // REQUIRED before launch: Formspree (https://formspree.io/f/xxxx) or similar
   contactEmail: "hello@askyourcouncil.com", // an inbox you actually check
-  checkoutOpen: false,          // set true ONLY when Stripe checkout actually grants access
-  stripeProLink: "",            // Stripe Payment Link for Founding Pro
-  stripePackLink: ""            // Stripe Payment Link for Decision Pack (also usable for a manual paid pilot)
+  stripePackLink: ""                        // Stripe Payment Link for the $29 Decision Pack
 };
-/* ==================================== */
+/* =============================================== */
 
-document.querySelectorAll('.js-email').forEach(el => el.textContent = CONFIG.contactEmail);
+// Text only. No innerHTML anywhere on this page.
+document.querySelectorAll('.js-email').forEach(el => { el.textContent = CONFIG.contactEmail; });
+document.querySelectorAll('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.contactEmail; });
 
-if (CONFIG.checkoutOpen && CONFIG.stripeProLink) {
-  document.querySelectorAll('.js-cta').forEach(a => { a.textContent = 'Join Founding Pro · $49/mo'; a.href = CONFIG.stripeProLink; });
-  document.querySelectorAll('.js-cta-short').forEach(a => { a.textContent = 'Join · $49/mo'; a.href = CONFIG.stripeProLink; });
-  document.querySelectorAll('.js-cta-note').forEach(p => p.textContent = 'Founding Pro: $49/mo, price locked for the first 40 members. Cancel anytime.');
-}
-if (CONFIG.checkoutOpen && CONFIG.stripePackLink) {
-  document.querySelectorAll('.js-cta-pack').forEach(a => { a.textContent = 'Buy Decision Pack · $29'; a.href = CONFIG.stripePackLink; });
-}
+const packMail = 'mailto:' + CONFIG.contactEmail +
+  '?subject=' + encodeURIComponent('Decision Pack ($29)') +
+  '&body=' + encodeURIComponent("I'd like a Decision Pack. Please send me the payment link.");
+const proMail = 'mailto:' + CONFIG.contactEmail +
+  '?subject=' + encodeURIComponent('Founding Pro ($49/mo)') +
+  '&body=' + encodeURIComponent("I'm interested in Founding Pro. Please let me know when it opens.");
 
-document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
-  document.getElementById('plan').selectedIndex = a.dataset.plan === 'pack' ? 1 : 0;
-}));
-
-function showFallback(data, failed) {
-  const body = encodeURIComponent(`Email: ${data.email}\nPlan: ${data.plan}`);
-  document.getElementById('mailBtn').href =
-    `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent('Founding spot: ' + data.plan)}&body=${body}`;
-  if (failed) {
-    document.getElementById('fbTitle').textContent = "Something went wrong: your spot wasn't saved";
-    document.getElementById('fbText').innerHTML = 'Please try again in a minute, or email us at <code>' + CONFIG.contactEmail + '</code> to reserve.';
-  }
-  document.getElementById('fallback').style.display = 'block';
-}
-
-document.getElementById('reserveForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const btn = document.getElementById('submitBtn');
-  const data = { email: f.email.value, plan: f.plan.value, decision: '' };
-  document.getElementById('fallback').style.display = 'none';
-
-  if (!CONFIG.formEndpoint) { showFallback(data, false); return; }
-
-  btn.disabled = true; btn.textContent = 'Saving…';
-  try {
-    const res = await fetch(CONFIG.formEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    f.style.display = 'none';
-    document.getElementById('thanks').style.display = 'block';
-  } catch (err) {
-    showFallback(data, true);
-  } finally {
-    btn.disabled = false; btn.textContent = 'Reserve my founding spot';
-  }
+const live = /^https:\/\/(buy|checkout)\.stripe\.com\//.test(CONFIG.stripePackLink);
+document.querySelectorAll('.js-buy').forEach(a => {
+  a.href = live ? CONFIG.stripePackLink : packMail;
+  if (live) { a.rel = 'noopener'; }
 });
+document.querySelectorAll('.js-pro').forEach(a => { a.href = proMail; });
+if (!live) {
+  document.querySelectorAll('.js-buy-note').forEach(p => {
+    p.textContent = "Checkout link coming shortly. Tap the button to email me and I'll send it today.";
+  });
+}
 </script>
 </body>
 </html>
