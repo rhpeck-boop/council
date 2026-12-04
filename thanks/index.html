@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0F12">
+<title>Send your decisions · Ask Your Council</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0E0F12;--card:#16181D;--line:#262A31;--text:#F2EFE9;--muted:#A3A7B0;--amber:#F5A524}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none}
+  .brand img{width:26px;height:25px}
+  .ok{margin-top:34px;display:inline-flex;align-items:center;gap:8px;color:#3DD6A3;font-weight:600;font-size:.95rem}
+  h1{font-family:Fraunces,Georgia,serif;font-size:2.1rem;line-height:1.12;margin:10px 0 10px}
+  h1 em{font-style:normal;color:var(--amber)}
+  p.lead{color:var(--muted);margin:0 0 26px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  label{display:block;font-weight:600;font-size:.95rem;margin:18px 0 6px}
+  label:first-child{margin-top:0}
+  label small{color:var(--muted);font-weight:400}
+  input,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  textarea{min-height:110px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--amber);border-color:transparent}
+  .tip{font-size:.88rem;color:var(--muted);margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--amber);background:var(--bg);border-radius:0 10px 10px 0}
+  button{margin-top:20px;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;font-size:1.05rem;background:var(--amber);color:#15120A;cursor:pointer}
+  button[disabled]{opacity:.6}
+  .done{display:none;text-align:center;padding:28px 10px}
+  .done h2{font-family:Fraunces,Georgia,serif;font-size:1.6rem;margin:0 0 8px}
+  .done p{color:var(--muted);margin:0}
+  .err{color:#F08A7E;font-size:.9rem;margin-top:12px;display:none}
+  .fine{color:var(--muted);font-size:.85rem;text-align:center;margin-top:18px}
+  .fine a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/?home"><img src="/logo-mark.svg" alt="">Ask Your Council</a>
+  <div class="ok">✓ Payment received. Thank you!</div>
+  <h1>Now send me your <em>3 decisions.</em></h1>
+  <p class="lead">Write each one the way you'd explain it to a smart friend: what you're deciding, the options, and what matters most. You'll get the council's answers by email within 48 hours.</p>
+
+  <form id="f" novalidate>
+    <label for="email">Your email <small>(where results go)</small></label>
+    <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+
+    <label for="d1">Decision 1</label>
+    <textarea id="d1" name="decision_1" required placeholder="e.g. My best client pays $3,500/month. Should I raise them to $5,000, raise less, or restructure? They're 40% of my income."></textarea>
+
+    <label for="d2">Decision 2 <small>(optional, you can send it later)</small></label>
+    <textarea id="d2" name="decision_2"></textarea>
+
+    <label for="d3">Decision 3 <small>(optional, you can send it later)</small></label>
+    <textarea id="d3" name="decision_3"></textarea>
+
+    <label for="ctx">Anything the council should know about you or your business? <small>(optional)</small></label>
+    <textarea id="ctx" name="context" style="min-height:80px" placeholder="e.g. Solo marketing consultant, 6 clients, mostly local service businesses."></textarea>
+
+    <p class="tip">Leave out client names, account numbers and anything confidential. The council doesn't need them to give a great answer.</p>
+    <button id="go" type="submit">Send my decisions</button>
+    <p class="err" id="err"></p>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Got it. The council is on it.</h2>
+    <p>You'll get your results by email within 48 hours. Questions? Write <span class="js-email"></span>.</p>
+  </div>
+
+  <p class="fine">Not useful? Tell me why and I'll refund your $29. · <a href="/?home">Back to home</a></p>
+</div>
+<script>
+const CONFIG = {
+  contactEmail: "hello@askyourcouncil.com",
+  formEndpoint: ""   // Formspree form URL (https://formspree.io/f/xxxx). Until set, sending opens a prefilled email.
+};
+document.querySelectorAll('.js-email').forEach(el => el.textContent = CONFIG.contactEmail);
+const order = new URLSearchParams(location.search).get('session_id') || '';
+const f = document.getElementById('f'), err = document.getElementById('err');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  err.style.display = 'none';
+  const email = f.email.value.trim(), d1 = f.decision_1.value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Please enter the email where you want your results.'; err.style.display = 'block'; f.email.focus(); return; }
+  if (!d1) { err.textContent = 'Please describe at least your first decision.'; err.style.display = 'block'; f.decision_1.focus(); return; }
+  const data = {email, decision_1: d1, decision_2: f.decision_2.value.trim(), decision_3: f.decision_3.value.trim(), context: f.context.value.trim(), order, _subject: 'Decision Pack: decisions from ' + email};
+  if (/^https:\/\/formspree\.io\/f\/\w+/.test(CONFIG.formEndpoint)) {
+    const b = document.getElementById('go'); b.disabled = true; b.textContent = 'Sending…';
+    try {
+      const r = await fetch(CONFIG.formEndpoint, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)});
+      if (!r.ok) throw new Error();
+      f.style.display = 'none'; document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0);
+    } catch (x) {
+      b.disabled = false; b.textContent = 'Send my decisions';
+      err.textContent = 'That didn\'t go through. Please try again, or email ' + CONFIG.contactEmail + '.'; err.style.display = 'block';
+    }
+    return;
+  }
+  const body = `Email: ${email}\n${order ? 'Order: ' + order + '\n' : ''}\nDECISION 1:\n${d1}\n\nDECISION 2:\n${data.decision_2 || '(later)'}\n\nDECISION 3:\n${data.decision_3 || '(later)'}\n\nABOUT ME:\n${data.context || '-'}`;
+  location.href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+  f.style.display = 'none'; document.getElementById('done').style.display = 'block';
+  document.querySelector('.done p').textContent = 'Your email app opened with everything filled in. Tap Send, and you\'ll get your results within 48 hours.';
+});
+</script>
+</body>
+</html>
