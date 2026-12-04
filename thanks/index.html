@@ -27,6 +27,15 @@
   label small{color:var(--muted);font-weight:400}
   input,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
   textarea{min-height:110px;resize:vertical}
+  textarea.short{min-height:70px}
+  select{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 13px;appearance:none}
+  h2.sec{font-size:1.05rem;margin:26px 0 4px;color:var(--amber)}
+  h2.sec:first-child{margin-top:0}
+  details.more{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+  details.more summary{cursor:pointer;font-weight:600;color:var(--text);list-style:none}
+  details.more summary::before{content:"+ ";color:var(--amber);font-weight:800}
+  details.more[open] summary::before{content:"– "}
+  details.more summary small{color:var(--muted);font-weight:400}
   input:focus,textarea:focus{outline:2px solid var(--amber);border-color:transparent}
   .tip{font-size:.88rem;color:var(--muted);margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--amber);background:var(--bg);border-radius:0 10px 10px 0}
   button{margin-top:20px;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;font-size:1.05rem;background:var(--amber);color:#15120A;cursor:pointer}
@@ -44,25 +53,51 @@
   <a class="brand" href="/?home"><img src="/logo-mark.svg" alt="">Ask Your Council</a>
   <div class="ok">✓ Payment received. Thank you!</div>
   <h1>Now send me your <em>3 decisions.</em></h1>
-  <p class="lead">Write each one the way you'd explain it to a smart friend: what you're deciding, the options, and what matters most. You'll get the council's answers by email within 48 hours.</p>
+  <p class="lead">A few quick questions so the council understands your situation. Takes about 3 minutes. You'll get the answers by email within 48 hours.</p>
 
   <form id="f" novalidate>
+    <h2 class="sec">1. About you</h2>
     <label for="email">Your email <small>(where results go)</small></label>
     <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+    <label for="biz">What does your business do?</label>
+    <input id="biz" name="business" required placeholder="e.g. Marketing consultant for local service businesses">
+    <label for="size">Team size</label>
+    <select id="size" name="team_size"><option value="">Choose…</option><option>Just me</option><option>2–10</option><option>11–50</option><option>51+</option></select>
+    <label for="rev">Yearly revenue <small>(optional, helps with money decisions)</small></label>
+    <select id="rev" name="revenue"><option value="">Prefer not to say</option><option>Under $100k</option><option>$100k–$500k</option><option>$500k–$2M</option><option>$2M–$10M</option><option>$10M+</option></select>
 
-    <label for="d1">Decision 1</label>
-    <textarea id="d1" name="decision_1" required placeholder="e.g. My best client pays $3,500/month. Should I raise them to $5,000, raise less, or restructure? They're 40% of my income."></textarea>
+    <h2 class="sec">2. Your first decision</h2>
+      <label for="d1">What are you deciding?</label>
+      <textarea id="d1" name="decision_1" required placeholder="e.g. Should I raise my best client from $3,500 to $5,000/month starting next quarter?"></textarea>
+      <label for="o1">What options are you considering? <small>(optional)</small></label>
+      <textarea id="o1" name="options_1" class="short" placeholder="e.g. Raise to $5,000 · raise to $4,250 · keep price but cut scope"></textarea>
+      <label for="m1">What matters most, and what are you worried about? <small>(optional)</small></label>
+      <textarea id="m1" name="matters_1" class="short" placeholder="e.g. They're 40% of my income. I'm stretched thin. I don't want to lose them."></textarea>
+      <label for="w1">When do you need to decide? <small>(optional)</small></label>
+      <input id="w1" name="deadline_1" placeholder="e.g. Before Jan 15">
 
-    <label for="d2">Decision 2 <small>(optional, you can send it later)</small></label>
-    <textarea id="d2" name="decision_2"></textarea>
+    <details class="more"><summary>Add decision 2 <small>(or send it later)</small></summary>
+      <label for="d2">What are you deciding? <small>(optional)</small></label>
+      <textarea id="d2" name="decision_2" placeholder=""></textarea>
+      <label for="o2">What options are you considering? <small>(optional)</small></label>
+      <textarea id="o2" name="options_2" class="short" placeholder=""></textarea>
+      <label for="m2">What matters most, and what are you worried about? <small>(optional)</small></label>
+      <textarea id="m2" name="matters_2" class="short" placeholder=""></textarea>
+      <label for="w2">When do you need to decide? <small>(optional)</small></label>
+      <input id="w2" name="deadline_2" placeholder="">
+    </details>
+    <details class="more"><summary>Add decision 3 <small>(or send it later)</small></summary>
+      <label for="d3">What are you deciding? <small>(optional)</small></label>
+      <textarea id="d3" name="decision_3" placeholder=""></textarea>
+      <label for="o3">What options are you considering? <small>(optional)</small></label>
+      <textarea id="o3" name="options_3" class="short" placeholder=""></textarea>
+      <label for="m3">What matters most, and what are you worried about? <small>(optional)</small></label>
+      <textarea id="m3" name="matters_3" class="short" placeholder=""></textarea>
+      <label for="w3">When do you need to decide? <small>(optional)</small></label>
+      <input id="w3" name="deadline_3" placeholder="">
+    </details>
 
-    <label for="d3">Decision 3 <small>(optional, you can send it later)</small></label>
-    <textarea id="d3" name="decision_3"></textarea>
-
-    <label for="ctx">Anything the council should know about you or your business? <small>(optional)</small></label>
-    <textarea id="ctx" name="context" style="min-height:80px" placeholder="e.g. Solo marketing consultant, 6 clients, mostly local service businesses."></textarea>
-
-    <p class="tip">Leave out client names, account numbers and anything confidential. The council doesn't need them to give a great answer.</p>
+    <p class="tip">The more specific you are (real numbers, real options, what you're afraid of), the better the answer. Leave out client names, account numbers and anything confidential.</p>
     <button id="go" type="submit">Send my decisions</button>
     <p class="err" id="err"></p>
   </form>
@@ -85,10 +120,13 @@ const f = document.getElementById('f'), err = document.getElementById('err');
 f.addEventListener('submit', async e => {
   e.preventDefault();
   err.style.display = 'none';
-  const email = f.email.value.trim(), d1 = f.decision_1.value.trim();
+  const v = n => (f[n] ? f[n].value.trim() : '');
+  const email = v('email'), d1 = v('decision_1');
   if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Please enter the email where you want your results.'; err.style.display = 'block'; f.email.focus(); return; }
+  if (!v('business')) { err.textContent = 'Please tell the council what your business does.'; err.style.display = 'block'; f.business.focus(); return; }
   if (!d1) { err.textContent = 'Please describe at least your first decision.'; err.style.display = 'block'; f.decision_1.focus(); return; }
-  const data = {email, decision_1: d1, decision_2: f.decision_2.value.trim(), decision_3: f.decision_3.value.trim(), context: f.context.value.trim(), order, _subject: 'Decision Pack: decisions from ' + email};
+  const data = {email, business: v('business'), team_size: v('team_size'), revenue: v('revenue'), order, _subject: 'Decision Pack: decisions from ' + email};
+  for (const n of [1, 2, 3]) for (const k of ['decision', 'options', 'matters', 'deadline']) data[k + '_' + n] = v(k + '_' + n);
   if (/^https:\/\/formspree\.io\/f\/\w+/.test(CONFIG.formEndpoint)) {
     const b = document.getElementById('go'); b.disabled = true; b.textContent = 'Sending…';
     try {
@@ -101,7 +139,8 @@ f.addEventListener('submit', async e => {
     }
     return;
   }
-  const body = `Email: ${email}\n${order ? 'Order: ' + order + '\n' : ''}\nDECISION 1:\n${d1}\n\nDECISION 2:\n${data.decision_2 || '(later)'}\n\nDECISION 3:\n${data.decision_3 || '(later)'}\n\nABOUT ME:\n${data.context || '-'}`;
+  const block = n => data['decision_' + n] ? `DECISION ${n}:\n${data['decision_' + n]}\nOptions: ${data['options_' + n] || '-'}\nWhat matters / worries: ${data['matters_' + n] || '-'}\nDecide by: ${data['deadline_' + n] || '-'}` : `DECISION ${n}: (later)`;
+  const body = `Email: ${email}\n${order ? 'Order: ' + order + '\n' : ''}Business: ${data.business}\nTeam size: ${data.team_size || '-'}\nRevenue: ${data.revenue || '-'}\n\n${[1, 2, 3].map(block).join('\n\n')}`;
   location.href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
   f.style.display = 'none'; document.getElementById('done').style.display = 'block';
   document.querySelector('.done p').textContent = 'Your email app opened with everything filled in. Tap Send, and you\'ll get your results within 48 hours.';
