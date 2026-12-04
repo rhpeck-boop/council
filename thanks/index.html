@@ -31,6 +31,10 @@
   select{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 13px;appearance:none}
   h2.sec{font-size:1.05rem;margin:26px 0 4px;color:var(--amber)}
   h2.sec:first-child{margin-top:0}
+  .heads{font-size:.92rem;color:var(--text);background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:12px 14px;margin:10px 0 4px}
+  .heads b{color:var(--amber)}
+  label.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:16px;cursor:pointer}
+  label.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#F5A524}
   details.more{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
   details.more summary{cursor:pointer;font-weight:600;color:var(--text);list-style:none}
   details.more summary::before{content:"+ ";color:var(--amber);font-weight:800}
@@ -67,6 +71,7 @@
     <select id="rev" name="revenue"><option value="">Prefer not to say</option><option>Under $100k</option><option>$100k–$500k</option><option>$500k–$2M</option><option>$2M–$10M</option><option>$10M+</option></select>
 
     <h2 class="sec">2. Your first decision</h2>
+    <p class="heads">Heads up: the council answers <b>exactly what you write here, word for word.</b> We don't rewrite or guess. If it's vague, the answer will be too. Include real numbers, your actual options, and anything that would change the answer.</p>
       <label for="d1">What are you deciding?</label>
       <textarea id="d1" name="decision_1" required placeholder="e.g. Should I raise my best client from $3,500 to $5,000/month starting next quarter?"></textarea>
       <label for="o1">What options are you considering? <small>(optional)</small></label>
@@ -98,7 +103,9 @@
     </details>
 
     <p class="tip">The more specific you are (real numbers, real options, what you're afraid of), the better the answer. Leave out client names, account numbers and anything confidential.</p>
+    <label class="check"><input type="checkbox" id="ok" name="confirmed_word_for_word"> I've reread my decisions. Run them exactly as written.</label>
     <button id="go" type="submit">Send my decisions</button>
+    <p class="fine" style="margin-top:10px">You'll get a copy of exactly what you sent with your results.</p>
     <p class="err" id="err"></p>
   </form>
 
@@ -125,6 +132,7 @@ f.addEventListener('submit', async e => {
   if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Please enter the email where you want your results.'; err.style.display = 'block'; f.email.focus(); return; }
   if (!v('business')) { err.textContent = 'Please tell the council what your business does.'; err.style.display = 'block'; f.business.focus(); return; }
   if (!d1) { err.textContent = 'Please describe at least your first decision.'; err.style.display = 'block'; f.decision_1.focus(); return; }
+  if (!document.getElementById('ok').checked) { err.textContent = 'Please reread your decisions and tick the box. The council runs them exactly as written.'; err.style.display = 'block'; document.getElementById('ok').focus(); return; }
   const data = {email, business: v('business'), team_size: v('team_size'), revenue: v('revenue'), order, _subject: 'Decision Pack: decisions from ' + email};
   for (const n of [1, 2, 3]) for (const k of ['decision', 'options', 'matters', 'deadline']) data[k + '_' + n] = v(k + '_' + n);
   if (/^https:\/\/formspree\.io\/f\/\w+/.test(CONFIG.formEndpoint)) {
