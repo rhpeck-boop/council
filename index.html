@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ask Your Council: Ask ChatGPT, Claude &amp; Grok at Once. Make the AIs Argue Before You Decide.</title>
 <meta name="description" content="Ask once. ChatGPT, Claude and Grok answer independently, debate, then vote. Get one recommendation you can defend, plus who disagreed and why.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0E0F12">
 <script>
 /* Members (anyone with an access key on this device) go straight to the app, like chatgpt.com */
@@ -67,6 +69,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .navlinks a:hover{color:var(--text)}
 .hide-m{display:none}
 @media(min-width:760px){.hide-m{display:inline}}
+@media(max-width:759px){.navlinks .btn.hide-m{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:1rem;padding:15px 24px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s;font-family:inherit}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.6;cursor:wait}
@@ -84,6 +87,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero .lead{margin:20px 0 28px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:.88rem;color:var(--muted)}
+.founder{display:flex;gap:12px;align-items:center;margin-top:24px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:520px}
+.avatar{flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--gpt),var(--claude),var(--grok),var(--gpt));opacity:.85}
+.founder p{font-size:.9rem;color:var(--muted)}
+.founder b{color:var(--text)}
+.anchor{margin-top:18px;display:inline-block;padding:10px 14px;border-left:3px solid var(--amber);background:var(--card);border-radius:0 10px 10px 0;color:var(--text);font-weight:600}
 .trust span::before{content:"✓ ";color:var(--amber);font-weight:700}
 .result{background:linear-gradient(180deg,#1D2027,#16181D);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:14px}
@@ -160,7 +168,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .sticky .s-txt b{color:var(--text);display:block;font-size:.92rem}
 @media(min-width:900px){.sticky{display:none}footer{padding-bottom:34px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://askyourcouncil.com/#org", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "logo": "https://askyourcouncil.com/icon-512.png"}, {"@type": "WebSite", "@id": "https://askyourcouncil.com/#website", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "WebApplication", "@id": "https://askyourcouncil.com/#app", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "description": "Ask ChatGPT, Claude and Grok the same question at once. They answer independently, debate each other's reasoning, then vote on one recommendation, showing who still disagrees and why.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser): iPhone, Android, Mac, Windows", "offers": [{"@type": "Offer", "name": "Founding Pro", "price": "49", "priceCurrency": "USD", "description": "Monthly credit allowance for full councils; founding price locked while subscribed", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Decision Pack", "price": "29", "priceCurrency": "USD", "description": "3 full councils on your own decisions, no subscription"}], "featureList": ["Ask GPT, Claude and Grok at once", "Decision memo: verdict, disagreements, risks and next step", "Saved business profile so answers fit your situation", "0 to 10 rounds of AI-to-AI debate", "Final answer voted on by every AI, with agreement shown", "Attach PDF, Word, Excel, text and image files", "Voice input and read-aloud answers", "Works on phone and desktop"], "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "FAQPage", "@id": "https://askyourcouncil.com/#faq", "mainEntity": [{"@type": "Question", "name": "Why not just ask ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part."}}, {"@type": "Question", "name": "If all three agree, is the answer correct?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself."}}, {"@type": "Question", "name": "Is this legal, tax or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional."}}, {"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "Each plan includes a monthly credit allowance. A standard council uses a set number of credits, and long files or extra debate rounds use more. Your usage bar always shows what's left. Monthly credits reset each month; top-ups you buy carry over for 12 months. There's no unlimited tier, which is how we keep the price fair."}}, {"@type": "Question", "name": "Why is there no free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions."}}, {"@type": "Question", "name": "Does this replace my ChatGPT or Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep those for everyday work. Use the council for decisions where being wrong costs you money."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anytime, in one click. If you cancel a founding plan, you give up the locked $49 price."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://askyourcouncil.com/#org", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "logo": "https://askyourcouncil.com/icon-512.png"}, {"@type": "WebSite", "@id": "https://askyourcouncil.com/#website", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "WebApplication", "@id": "https://askyourcouncil.com/#app", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "description": "Ask ChatGPT, Claude and Grok the same question at once. They answer independently, debate each other's reasoning, then vote on one recommendation, showing who still disagrees and why.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser): iPhone, Android, Mac, Windows", "offers": [{"@type": "Offer", "name": "Founding Pro", "price": "49", "priceCurrency": "USD", "description": "Monthly credit allowance for full councils; founding price locked while subscribed", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MONTH"}}, {"@type": "Offer", "name": "Decision Pack", "price": "29", "priceCurrency": "USD", "description": "3 full councils on your own decisions, no subscription"}], "featureList": ["Ask GPT, Claude and Grok at once", "Decision memo: verdict, disagreements, risks and next step", "Saved business profile so answers fit your situation", "0 to 10 rounds of AI-to-AI debate", "Final answer voted on by every AI, with agreement shown", "Attach PDF, Word, Excel, text and image files", "Voice input and read-aloud answers", "Works on phone and desktop"], "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "FAQPage", "@id": "https://askyourcouncil.com/#faq", "mainEntity": [{"@type": "Question", "name": "Why not just ask ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part."}}, {"@type": "Question", "name": "If all three agree, is the answer correct?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself."}}, {"@type": "Question", "name": "What happens to what I ask?", "acceptedAnswer": {"@type": "Answer", "text": "Your debates are saved in your own browser, not on our servers. Your question and any files are sent through OpenRouter to OpenAI, Anthropic and xAI only to generate the answers, and their policies apply. We don't sell your data or use it for marketing. For anything confidential, remove names and numbers first."}}, {"@type": "Question", "name": "Is this legal, tax or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional."}}, {"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "Each plan includes a monthly credit allowance. A standard council uses a set number of credits, and long files or extra debate rounds use more. Your usage bar always shows what's left. Monthly credits reset each month; top-ups you buy carry over for 12 months. There's no unlimited tier, which is how we keep the price fair."}}, {"@type": "Question", "name": "Why is there no free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions."}}, {"@type": "Question", "name": "Does this replace my ChatGPT or Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep those for everyday work. Use the council for decisions where being wrong costs you money."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anytime, in one click. If you cancel a founding plan, you give up the locked $49 price."}}]}]}</script>
 </head>
 <body>
 
@@ -172,7 +180,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <a href="#demo" class="hide-m">Example</a>
       <a href="#pricing" class="hide-m">Pricing</a>
       <a href="/app/?signin=1">Sign in</a>
-      <a href="#reserve" class="btn btn-primary btn-sm js-cta-short">Reserve spot</a>
+      <a href="#reserve" class="btn btn-primary btn-sm js-cta-short hide-m">Reserve spot</a>
     </div>
   </div>
 </nav>
@@ -189,6 +197,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       </div>
       <p class="micro js-cta-note">Founding Pro: $49/mo, price locked for the first 40 members. Checkout opens to reserved members first.</p>
       <div class="trust"><span>3 top AI models</span><span>Visible dissent</span><span>Files &amp; screenshots</span><span>Cancel anytime</span></div>
+      <div class="founder"><span class="avatar" aria-hidden="true"></span><p><b>Built by an M&amp;A deal sourcer</b> who got tired of copy-pasting between three AIs before every big call.</p></div>
     </div>
 
     <div class="result" aria-label="Example council result">
@@ -283,6 +292,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <span class="eyebrow">Pricing</span>
     <h2>One plan. No fluff. Founding price locked for life.</h2>
     <p class="lead">There's no free tier, because every council runs three premium AIs on real compute. If you're not sure yet, start with a Decision Pack.</p>
+    <p class="anchor">One bad pricing or hiring call can cost more than a year of this.</p>
     <div class="pricing">
       <div class="plan main">
         <span class="ribbon">Founding member · first 40</span>
@@ -333,6 +343,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="faq">
       <details><summary>Why not just ask ChatGPT?</summary><p>For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part.</p></details>
       <details><summary>If all three agree, is the answer correct?</summary><p>Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself.</p></details>
+      <details><summary>What happens to what I ask?</summary><p>Your debates are saved in your own browser, not on our servers. Your question and any files are sent through OpenRouter to OpenAI, Anthropic and xAI only to generate the answers, and their policies apply. We don't sell your data or use it for marketing. For anything confidential, remove names and numbers first.</p></details>
       <details><summary>Is this legal, tax or financial advice?</summary><p>No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional.</p></details>
       <details><summary>How do credits work?</summary><p>Each plan includes a monthly credit allowance. A standard council uses a set number of credits, and long files or extra debate rounds use more. Your usage bar always shows what's left. Monthly credits reset each month; top-ups you buy carry over for 12 months. There's no unlimited tier, which is how we keep the price fair.</p></details>
       <details><summary>Why is there no free trial?</summary><p>Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions.</p></details>
@@ -360,17 +371,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           <option value="Decision Pack ($29 one-time)">Decision Pack ($29 one-time)</option>
         </select>
       </div>
-      <div>
-        <label for="decision">What decision would you bring to the council? (optional)</label>
-        <textarea id="decision" name="decision" placeholder="e.g. Should I take a lower retainer for a 12-month contract?"></textarea>
-      </div>
       <button type="submit" class="btn btn-primary" id="submitBtn">Reserve my founding spot</button>
       <p class="micro" style="text-align:center">No payment today. We'll email you when checkout opens.</p>
     </form>
 
     <div class="notice ok" id="thanks">
       <h3>You're on the founding list. 🎉</h3>
-      <p>We received your reservation and will email you before checkout opens. If you shared a decision, we may run it through the council for you as a preview.</p>
+      <p>We received your reservation and will email you before checkout opens. </p>
     </div>
 
     <div class="notice warn" id="fallback">
@@ -421,7 +428,7 @@ document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click'
 }));
 
 function showFallback(data, failed) {
-  const body = encodeURIComponent(`Email: ${data.email}\nPlan: ${data.plan}\nDecision: ${data.decision}`);
+  const body = encodeURIComponent(`Email: ${data.email}\nPlan: ${data.plan}`);
   document.getElementById('mailBtn').href =
     `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent('Founding spot: ' + data.plan)}&body=${body}`;
   if (failed) {
@@ -435,7 +442,7 @@ document.getElementById('reserveForm').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target;
   const btn = document.getElementById('submitBtn');
-  const data = { email: f.email.value, plan: f.plan.value, decision: f.decision.value };
+  const data = { email: f.email.value, plan: f.plan.value, decision: '' };
   document.getElementById('fallback').style.display = 'none';
 
   if (!CONFIG.formEndpoint) { showFallback(data, false); return; }

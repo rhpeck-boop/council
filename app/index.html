@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://openrouter.ai; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ask Your Council: Ask ChatGPT, Claude &amp; Grok at Once, Get One Answer</title>
 <meta name="description" content="Ask ChatGPT, Claude and Grok the same question at once. They debate each other&#x27;s answers, then vote on one decision memo you can act on. Founding membership $49/month.">
@@ -513,7 +515,7 @@ const DEFAULT_PROV = [
   {id:'grok',   name:'Grok',   model:'x-ai/grok-4.7',             std:'x-ai/grok-4.7'},
   {id:'gemini', name:'Gemini', model:'',                          std:''},
 ];
-const APP_VERSION = '202612030830';
+const APP_VERSION = '202612031637';
 // Self-update: if a newer version is published, reload once onto it (bypassing the browser cache).
 async function checkVersion(){
   try {
@@ -780,7 +782,7 @@ function render(forceScroll){
       `<details class="round" data-t="${ti}" data-r="${ri}" ${r.open?'open':''}><summary>${esc(r.label)}</summary><div class="grid">${Object.entries(r.res).map(([id,x]) => card(id,x)).join('')}</div></details>`).join('');
     let fin = '';
     if (t.final) {
-      const f = t.final;
+      const f = {...t.final, agree: Math.max(0, parseInt(t.final.agree) || 0), total: Math.max(0, parseInt(t.final.total) || 0)};
       fin = `<div class="final"><div class="who"><span>Council answer · written by ${esc(nameOf(f.by))}${f.total ? ` · <b style="color:${f.agree===f.total?'var(--gpt)':'#e0b341'}">${f.agree===f.total ? '✓ All '+f.total+' agree' : f.agree+' of '+f.total+' agree'}</b>` : ''}</span>${f.text ? `<span style="display:flex;gap:6px">${'speechSynthesis' in window ? `<button class="mini" data-speak="${ti}">${speakingTurn===ti ? 'Stop' : 'Listen'}</button>` : ''}<button class="mini" data-copy="${ti}">Copy</button>${t.demo ? '' : `<button class="mini" data-save="${ti}" title="Download this whole debate as a file">Save</button>`}</span>` : ''}</div><div class="body">${
         f.pending ? `<span class="spin"></span><span class="muted">${esc(f.note || 'writing the final answer…')}</span>`
         : f.err ? `<span class="errtxt">${esc(f.err)}</span>` : md(f.text)}</div></div>`;
@@ -1075,10 +1077,11 @@ function updateSend(){ const b = $('#send'); b.disabled = busy; b.innerHTML = bu
 let pending = [], attSeq = 0;
 const MAX_FILES = 10, MAX_TEXT = 60000, MAX_TOTAL_TEXT = 120000, MAX_PROFILE = 2000;
 const LIBS = {
-  pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-  pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
-  mammoth: 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
-  xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+  // served from this site (copied from the official npm packages), so no outside server can swap the code
+  pdf: '/vendor/pdf-3.11.174.min.js',
+  pdfWorker: '/vendor/pdf.worker-3.11.174.min.js',
+  mammoth: '/vendor/mammoth-1.6.0.browser.min.js',
+  xlsx: '/vendor/xlsx-0.18.5.full.min.js',
 };
 const libP = {};
 function lib(k){
@@ -1533,7 +1536,7 @@ async function playDemo(data){
   }
   if (!alive()) return;
   t.rounds.forEach(x => x.open = false);
-  t.final = {by: data.final.by, text: data.final.text, agree: data.final.agree, total: data.final.total};
+  t.final = {by: String(data.final.by || ''), text: String(data.final.text || ''), agree: parseInt(data.final.agree) || 0, total: parseInt(data.final.total) || 0};
   render(true);
 }
 function exitDemo(keepInput){
