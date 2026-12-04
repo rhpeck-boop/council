@@ -110,6 +110,13 @@ details p{color:var(--muted);font-size:.92rem;margin-top:10px}
 .pain{display:grid;gap:12px;margin-top:20px}
 .pain li{list-style:none;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--muted)}
 .pain li b{color:var(--text)}
+.win{margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(61,214,163,.07);border:1px solid rgba(61,214,163,.3);color:var(--muted)}
+.win b{color:#3DD6A3}
+.vs{display:grid;gap:8px;margin:18px 0 6px;max-width:560px}
+.vs div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font-size:.95rem}
+.vs div b{color:var(--text);white-space:nowrap}
+.vs .us{border-color:var(--amber)}
+.vs .us b{color:var(--amber)}
 .demo{display:grid;gap:14px;margin-top:30px}
 .msg{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
 .msg .who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;margin-bottom:6px}
@@ -148,7 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .sticky .s-txt b{color:var(--text);display:block;font-size:.92rem}
 @media(min-width:900px){.sticky{display:none}footer{padding-bottom:34px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://askyourcouncil.com/#org", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "logo": "https://askyourcouncil.com/icon-512.png"}, {"@type": "WebSite", "@id": "https://askyourcouncil.com/#website", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "WebApplication", "@id": "https://askyourcouncil.com/#app", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "description": "Ask ChatGPT, Claude and Grok the same question at once. They answer independently, debate each other's reasoning, then vote on one recommendation, showing who still disagrees and why.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser): iPhone, Android, Mac, Windows", "offers": [{"@type": "Offer", "name": "Decision Pack", "price": "29", "priceCurrency": "USD", "description": "3 full councils on your real decisions, results within 48 hours, no subscription"}, {"@type": "Offer", "name": "Founding Pro", "price": "49", "priceCurrency": "USD", "description": "Run councils yourself anytime; founding price locked for the first 40 members", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MONTH"}}], "featureList": ["Ask GPT, Claude and Grok at once", "Decision memo: verdict, disagreements, risks and next step", "Saved business profile so answers fit your situation", "0 to 10 rounds of AI-to-AI debate", "Final answer voted on by every AI, with agreement shown", "Attach PDF, Word, Excel, text and image files", "Voice input and read-aloud answers", "Works on phone and desktop"], "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "FAQPage", "@id": "https://askyourcouncil.com/#faq", "mainEntity": [{"@type": "Question", "name": "Why not just ask ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part."}}, {"@type": "Question", "name": "If all three agree, is the answer correct?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself."}}, {"@type": "Question", "name": "What happens to what I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your decision text is sent to the AI models (via OpenRouter) only to run your council. I don't sell it or use it for marketing. I keep your results for 30 days so I can answer follow-up questions, then delete them. Email me anytime to delete them sooner. Please redact names, numbers and anything confidential."}}, {"@type": "Question", "name": "Is this legal, tax or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional."}}, {"@type": "Question", "name": "Why is there no free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions."}}, {"@type": "Question", "name": "What if it's not useful?", "acceptedAnswer": {"@type": "Answer", "text": "If your first council isn't more useful than asking one AI, tell me why and I'll refund your $29."}}, {"@type": "Question", "name": "Does this replace my ChatGPT or Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep those for everyday work. Use the council for decisions where being wrong costs you money."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://askyourcouncil.com/#org", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "logo": "https://askyourcouncil.com/icon-512.png"}, {"@type": "WebSite", "@id": "https://askyourcouncil.com/#website", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "WebApplication", "@id": "https://askyourcouncil.com/#app", "name": "Ask Your Council", "url": "https://askyourcouncil.com/", "description": "Ask ChatGPT, Claude and Grok the same question at once. They answer independently, debate each other's reasoning, then vote on one recommendation, showing who still disagrees and why.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser): iPhone, Android, Mac, Windows", "offers": [{"@type": "Offer", "name": "Decision Pack", "price": "29", "priceCurrency": "USD", "description": "3 full councils on your real decisions with a decision memo for each, results within 48 hours, money-back guarantee"}, {"@type": "Offer", "name": "Founding Pro", "price": "49", "priceCurrency": "USD", "description": "Run councils yourself anytime; founding price locked for the first 40 members", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "USD", "billingDuration": "P1M", "unitText": "MONTH"}}], "featureList": ["Ask GPT, Claude and Grok at once", "Decision memo: verdict, disagreements, risks and next step", "Saved business profile so answers fit your situation", "0 to 10 rounds of AI-to-AI debate", "Final answer voted on by every AI, with agreement shown", "Attach PDF, Word, Excel, text and image files", "Voice input and read-aloud answers", "Works on phone and desktop"], "publisher": {"@id": "https://askyourcouncil.com/#org"}}, {"@type": "FAQPage", "@id": "https://askyourcouncil.com/#faq", "mainEntity": [{"@type": "Question", "name": "Why not just ask ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "For most things, do. But one model can be confidently wrong without you knowing. The council makes three models attack each other's reasoning and shows you where they still disagree. That disagreement is often the most useful part."}}, {"@type": "Question", "name": "If all three agree, is the answer correct?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Agreement isn't proof, because models can share the same blind spots. Treat the council as a sharp, fast second opinion, and make the final call yourself."}}, {"@type": "Question", "name": "What happens to what I send?", "acceptedAnswer": {"@type": "Answer", "text": "Your decision text is sent to the AI models (via OpenRouter) only to run your council. I don't sell it or use it for marketing. I keep your results for 30 days so I can answer follow-up questions, then delete them. Email me anytime to delete them sooner. Please redact names, numbers and anything confidential."}}, {"@type": "Question", "name": "Is this legal, tax or financial advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ask Your Council helps you think through decisions. For legal, tax or investment matters, confirm with a licensed professional."}}, {"@type": "Question", "name": "Why is there no free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Every council runs three premium AI models, so each one has a real cost. The example on this page is free to explore, and the $29 Decision Pack is a low-risk way to try it on your own decisions."}}, {"@type": "Question", "name": "What if it's not useful?", "acceptedAnswer": {"@type": "Answer", "text": "If your first council isn't more useful than asking one AI, tell me why and I'll refund your $29."}}, {"@type": "Question", "name": "Does this replace my ChatGPT or Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep those for everyday work. Use the council for decisions where being wrong costs you money."}}]}]}</script>
 </head>
 <body>
 
@@ -209,6 +216,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <li><b>You reconcile them by hand,</b> and you're still not sure which one to trust.</li>
       <li><b>Every AI sounds certain,</b> even when it's wrong. On a pricing call, a hire or a contract, that's expensive.</li>
     </ul>
+    <p class="win"><b>With the council,</b> you walk into the decision already knowing the strongest argument against it, and what you'll do about it.</p>
   </div>
 </section>
 
@@ -217,7 +225,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <span class="eyebrow">How the pilot works</span>
     <h2>One question. Three minds. One answer you can defend.</h2>
     <div class="grid g3">
-      <div class="card"><div class="num">1</div><h3>Pay and send</h3><p>Buy a Decision Pack, then reply to the confirmation email with up to 3 decisions. Redacted text only, please. No confidential attachments.</p></div>
+      <div class="card"><div class="num">1</div><h3>Pay and tell us</h3><p>Buy a Decision Pack, then answer a few quick questions about your business and your decisions (about 3 minutes). Redacted text only, please.</p></div>
       <div class="card"><div class="num">2</div><h3>They debate</h3><p>GPT, Claude and Grok answer on their own, then critique and improve each other's reasoning over multiple rounds.</p></div>
       <div class="card"><div class="num">3</div><h3>You get the verdict</h3><p>Within 48 hours you get the final answer, the vote, any dissent, and the full debate if you want to check the reasoning.</p></div>
     </div>
@@ -273,6 +281,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <span class="eyebrow">Pricing</span>
     <h2>Start with one decision. Stay if it earns its keep.</h2>
     <p class="lead">There's no free tier, because every council runs three premium AIs on real compute. The Decision Pack is the low-risk way in.</p>
+    <div class="vs">
+      <div><span>An hour with a consultant</span><b>$200–500</b></div>
+      <div><span>Asking 3 AIs yourself</span><b>An hour of copy-paste</b></div>
+      <div class="us"><span>Ask Your Council: 3 decisions, 3 AIs</span><b>$29</b></div>
+    </div>
     <p class="anchor">One bad pricing or hiring call costs more than a year of this.</p>
     <div class="pricing">
       <div class="plan main">
@@ -284,11 +297,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           <li>3 full councils on your real decisions</li>
           <li>GPT, Claude and Grok debate, then vote</li>
           <li>Final answer, vote and dissent, within 48 hours</li>
+          <li>A decision memo for each: verdict, risks and your next step</li>
           <li>Full debate transcript included</li>
+          <li>Bonus: 1 follow-up question per decision, answered by the council</li>
           <li>$29 credited toward Founding Pro if you join within 7 days</li>
         </ul>
         <a href="#pricing" class="btn btn-primary js-buy">Get 3 councils for $29</a>
-        <p class="fine js-buy-note">Secure checkout by Stripe. After paying, reply to your receipt with your decisions.</p>
+        <p class="fine js-buy-note">Secure checkout by Stripe. Right after paying, you'll answer a few quick questions about your decisions.</p>
       </div>
       <div class="plan">
         <h3>Founding Pro</h3>
@@ -336,7 +351,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap">
     <span class="eyebrow">Your next big call</span>
     <h2>Your next big decision deserves more than one opinion.</h2>
-    <p class="lead">Three AIs argue it out. You get one answer you can defend, within 48 hours.</p>
+    <p class="lead">Three AIs argue it out. You get one answer you can defend, within 48 hours, or your $29 back.</p>
     <a href="#pricing" class="btn btn-primary js-buy">Get 3 councils for $29</a>
     <p class="micro">Questions first? Email <a class="js-mail" href="#"><span class="js-email"></span></a></p>
   </div>
