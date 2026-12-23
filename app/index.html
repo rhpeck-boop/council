@@ -144,6 +144,24 @@ body:not(.member) .recent{display:none}
 #spFrame{flex:1;width:100%;border:0;background:#fff}
 .ctab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px} .ctab td{padding:6px 0;border-bottom:1px solid var(--line)} .ctab td:last-child{text-align:right;color:var(--text)}
 .cnote{font-size:13.5px;margin:10px 0 0;color:#c9ced8}
+#costDlg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-start;justify-content:center;z-index:58;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 12px 30px}
+#costDlg.show{display:flex}
+#costDlg .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(760px,100%);color:#c9ced8;font-size:14px}
+#costDlg h2{color:var(--text);margin:0;font-size:20px}
+#costDlg h3{color:var(--text);font-size:15.5px;margin:22px 0 6px}
+.cdhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;color:var(--text);font-size:22px;letter-spacing:-.5px;margin:2px 0}
+.kpi span{font-size:12px;color:var(--muted)}
+.verdict{border-radius:12px;padding:12px 14px;margin-top:10px;border:1px solid var(--line);background:var(--panel2)}
+.verdict.good{border-color:#2f8f68;background:rgba(61,214,163,.08)} .verdict.ok{border-color:#9a7a2a;background:rgba(224,179,65,.08)} .verdict.bad{border-color:#a5483e;background:rgba(255,120,100,.08)}
+.verdict b.big{font-size:18px;color:var(--text)}
+.cdin{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px;font-size:13.5px}
+.cdin input[type=number]{width:80px;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.ctab td.q{text-align:left!important;color:#c9ced8!important;max-width:0;width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:10px}
+#costDlg .mini{padding:7px 12px}
 #shareDlg .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:min(440px,100%);text-align:center;color:#c9ced8;font-size:14px}
 #shareDlg h2{color:var(--text);margin:0 0 10px;font-size:19px}
 #shareDlg img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:var(--bg);aspect-ratio:1}
@@ -327,6 +345,7 @@ header .brand{cursor:pointer}
   <button id="sbNew" class="sbnew" type="button">＋ New debate</button>
   <input id="sbSearch" type="search" placeholder="Search your debates" autocomplete="off">
   <nav id="sbList"></nav>
+  <button id="sbCosts" class="sbnew" type="button" hidden style="margin-top:8px">📊 Cost dashboard</button>
 </aside>
 <div id="sbBack"></div>
 <div id="main">
@@ -464,7 +483,7 @@ header .brand{cursor:pointer}
   <textarea id="profileIn" rows="4" maxlength="2000" placeholder="e.g. I'm an independent consultant who helps small service businesses with pricing. Clients are 5–50 employees. I prefer direct, practical advice."></textarea>
   <div class="note">The council reads this with every question so answers fit your situation. Saved only in this browser.</div>
   <details class="adv" id="costBox" hidden><summary>Cost tracker: what your debates cost</summary><div id="costReport"></div>
-  <button type="button" class="mini" id="costReset" style="margin-top:8px">Reset tracker</button></details>
+  <button type="button" class="mini" id="costOpen" style="margin-top:8px">Open full cost dashboard</button> <button type="button" class="mini" id="costReset" style="margin-top:8px">Reset tracker</button></details>
   <details class="adv"><summary>Advanced: choose AI models, replay saved debates</summary><div id="provFields"></div>
   <div class="prov"><h3 style="color:var(--text)">Replay a saved debate</h3><div class="note">Open a debate you saved with the Save button to watch it play back.</div>
   <input type="file" id="replayIn" accept=".json,application/json" style="margin-top:8px"></div></details>
@@ -476,6 +495,7 @@ header .brand{cursor:pointer}
   <div class="sp-bar"><button type="button" class="mini" id="spClose">✕ Close</button><span class="sp-t">Preview</span><button type="button" class="primary mini" id="spLink">Get shareable link</button></div>
   <iframe id="spFrame" title="Website preview" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
 </div>
+<div id="costDlg" role="dialog" aria-modal="true" aria-label="Cost dashboard"><div class="box"><div class="cdhead"><h2>📊 Cost dashboard</h2><button type="button" class="mini" id="costClose">Close</button></div><div id="costBody"><p class="muted">Loading…</p></div></div></div>
 <div id="shareDlg" role="dialog" aria-modal="true" aria-label="Share this debate"><div class="box">
   <h2>Share this debate</h2>
   <img id="shareImg" alt="Preview of the share image">
@@ -515,7 +535,7 @@ const DEFAULT_PROV = [
   {id:'grok',   name:'Grok',   model:'x-ai/grok-4.7',             std:'x-ai/grok-4.7'},
   {id:'gemini', name:'Gemini', model:'',                          std:''},
 ];
-const APP_VERSION = '202612031637';
+const APP_VERSION = '202612221852';
 // Self-update: if a newer version is published, reload once onto it (bypassing the browser cache).
 async function checkVersion(){
   try {
@@ -532,6 +552,8 @@ setTimeout(checkVersion, 1500);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
 let busy = false, costAcc = 0;
 // Owner-only tools (cost tracker): open askyourcouncil.com/?owner=1 once on your own device; ?owner=0 turns it off.
+let OPEN_COSTS = false;
+(() => { try { const sp = new URLSearchParams(location.search); if (sp.get('costs') === '1') { localStorage.setItem('council.owner', '1'); OPEN_COSTS = true; history.replaceState(null, '', location.pathname + location.hash); } } catch(e) {} })();
 (() => { try { const o = new URLSearchParams(location.search).get('owner'); if (o === '1' || o === '0') { localStorage.setItem('council.owner', o); history.replaceState(null, '', location.pathname + location.hash); } } catch(e) {} })();
 
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
@@ -925,6 +947,107 @@ function costReport(){
   </table>
   <p class="cnote"><b>Margin check at $49/month:</b> to keep a 75% profit margin after card fees, each member can use about ${money(budget)} a month. At your average that is <b>about ${Math.floor(budget / all)} debates</b>${std.length && pre.length ? ` (about ${Math.floor(budget / avg(std))} on Standard, ${Math.floor(budget / avg(pre))} on Premium)` : ''}.</p>`;
 }
+// ---------- owner cost dashboard ----------
+async function costRows(){
+  const rows = [];
+  for (const c of chatIndex) {
+    let body = null; try { body = await idb.get(c.id); } catch(e) {}
+    ((body && body.turns) || []).forEach((t, i) => {
+      if (!(t.cost > 0)) return;
+      rows.push({chat: c.id, i, t: t.t || c.updated || c.created || 0, title: String(t.q || '').split('\n')[0].slice(0, 120) || '(no text)',
+        cost: +t.cost, rounds: t.rn != null ? t.rn : (t.rounds || []).filter(r => /^Debate round/.test(r.label || '')).length,
+        mode: t.mode || '', files: (t.files || []).length, follow: i > 0, chars: String(t.q || '').length});
+    });
+  }
+  return rows.sort((a, b) => b.t - a.t);
+}
+const usd = n => '$' + (Math.round(n * 100) / 100).toFixed(2);
+function pct(xs, p){ if (!xs.length) return 0; const a = xs.map(r => r.cost).sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.floor(p * (a.length - 1) + 0.5))]; }
+const avgC = xs => xs.length ? xs.reduce((s, r) => s + r.cost, 0) / xs.length : 0;
+let COST_ROWS = [];
+function costDash(){
+  const rows = COST_ROWS;
+  if (!rows.length) return `<p class="cnote">No measured debates yet on this device. Every debate you run from now on is measured automatically. Run a few real questions (short ones, long ones, and one with a file), then come back.</p>`;
+  const first = rows.filter(r => !r.follow), fu = rows.filter(r => r.follow);
+  const base = first.length ? first : rows;
+  const A = avgC(base), M = pct(base, .5), P90 = pct(base, .9), MX = Math.max(...rows.map(r => r.cost));
+  const fuAvg = fu.length ? avgC(fu) : A * 0.6, fuP90 = fu.length ? pct(fu, .9) : P90 * 0.6;
+  const price = +($('#cdPack') ? $('#cdPack').value : 29) || 29, pro = +($('#cdPro') ? $('#cdPro').value : 49) || 49;
+  const bonus = $('#cdBonus') ? $('#cdBonus').checked : true;
+  const OR = 1.055, fee = x => x * 0.029 + 0.30;
+  const packAI = (a, f) => (3 * a + (bonus ? 3 * f : 0)) * OR;
+  const ai = packAI(A, fuAvg), aiBad = packAI(P90, fuP90);
+  const profit = price - fee(price) - ai, margin = profit / price;
+  const profitBad = price - fee(price) - aiBad, marginBad = profitBad / price;
+  const budget = price * 0.25 - fee(price);
+  const perDebate = budget / ((3 + (bonus ? 3 * (fuAvg / (A || 1)) : 0)) * OR);
+  const cls = margin >= 0.75 ? 'good' : margin >= 0.5 ? 'ok' : 'bad';
+  const proBudget = pro * 0.25 - fee(pro), proN = A > 0 ? Math.floor(proBudget / (A * OR)) : 0;
+  const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  const group = (label, xs) => xs.length ? row(label, `${usd(avgC(xs))} avg · ${xs.length}`) : '';
+  const byR = {}; base.forEach(r => (byR[r.rounds] = byR[r.rounds] || []).push(r));
+  const wk = rows.filter(r => r.t > Date.now() - 7 * 864e5), mo = rows.filter(r => r.t > Date.now() - 30 * 864e5);
+  const top = [...rows].sort((a, b) => b.cost - a.cost).slice(0, 5);
+  const why = r => [r.rounds + ' round' + (r.rounds == 1 ? '' : 's'), r.mode === 'premium' ? 'Premium' : '', r.files ? r.files + ' file' + (r.files > 1 ? 's' : '') : '', r.chars > 3000 ? 'long question' : '', r.follow ? 'follow-up' : ''].filter(Boolean).join(' · ');
+  const dt = t => t ? new Date(t).toLocaleDateString(undefined, {month:'short', day:'numeric'}) : '';
+  return `
+  <p class="muted" style="margin:2px 0 0">Real costs from OpenRouter for ${rows.length} debate${rows.length === 1 ? '' : 's'} saved on this device.</p>
+  <div class="kpis">
+    <div class="kpi"><span>Average debate</span><b>${usd(A)}</b><span>${base.length} first questions</span></div>
+    <div class="kpi"><span>Typical (middle)</span><b>${usd(M)}</b><span>half cost less</span></div>
+    <div class="kpi"><span>Expensive end</span><b>${usd(P90)}</b><span>9 in 10 cost less</span></div>
+    <div class="kpi"><span>Follow-up question</span><b>${usd(fuAvg)}</b><span>${fu.length ? fu.length + ' measured' : 'estimate, none yet'}</span></div>
+  </div>
+
+  <h3>Decision Pack check</h3>
+  <div class="cdin"><label>Price $<input type="number" id="cdPack" min="1" step="1" value="${price}"></label><label><input type="checkbox" id="cdBonus" ${bonus ? 'checked' : ''}> Include 3 bonus follow-ups</label></div>
+  <div class="verdict ${cls}"><b class="big">${margin >= 0 ? 'Profit ' + usd(profit) + ' per pack · ' + Math.round(margin * 100) + '% margin' : 'Loss of ' + usd(-profit) + ' per pack'}</b><br>
+  AI cost about ${usd(ai)} (3 debates${bonus ? ' + 3 follow-ups' : ''}, incl. OpenRouter's 5.5% fee) · card fee ${usd(fee(price))}.<br>
+  ${margin >= 0.75 ? '✅ Above your 75% goal.' : margin >= 0.5 ? '⚠️ Profitable, but under your 75% goal.' : margin >= 0 ? '⚠️ Barely profitable.' : '🛑 You lose money at this price.'}
+  Bad case (expensive questions): ${profitBad >= 0 ? usd(profitBad) + ' profit, ' + Math.round(marginBad * 100) + '%' : 'loss of ' + usd(-profitBad)}.</div>
+  <p class="cnote">To keep 75%, a whole pack can use at most <b>${usd(Math.max(0, budget))}</b> of AI, so each debate needs to average under <b>${usd(Math.max(0, perDebate))}</b>.</p>
+
+  <h3>Founding Pro check</h3>
+  <div class="cdin"><label>Price $<input type="number" id="cdPro" min="1" step="1" value="${pro}"> /month</label></div>
+  <p class="cnote">To keep 75% at ${usd(pro)}/month, a member can use about <b>${usd(Math.max(0, proBudget))}</b> of AI a month: about <b>${proN} debates</b> at your average.</p>
+
+  <h3>What drives cost</h3>
+  <table class="ctab">
+    ${Object.keys(byR).sort((x, y) => x - y).map(k => group(`${k} debate round${k == 1 ? '' : 's'}`, byR[k])).join('')}
+    ${group('Standard mode', base.filter(r => r.mode === 'standard'))}${group('Premium mode', base.filter(r => r.mode === 'premium'))}
+    ${group('With files attached', base.filter(r => r.files))}${group('No files', base.filter(r => !r.files))}
+    ${group('Long questions (over ~500 words)', base.filter(r => r.chars > 3000))}${group('Normal-length questions', base.filter(r => r.chars <= 3000))}
+    ${row('Last 7 days', `${wk.length} · ${usd(wk.reduce((s, r) => s + r.cost, 0))} total`)}
+    ${row('Last 30 days', `${mo.length} · ${usd(mo.reduce((s, r) => s + r.cost, 0))} total`)}
+    ${row('Most expensive ever', usd(MX))}
+  </table>
+
+  <h3>5 most expensive</h3>
+  <table class="ctab">${top.map(r => `<tr><td class="q" title="${esc(r.title)}">${esc(r.title)}<br><span class="muted">${esc(why(r))}</span></td><td>${usd(r.cost)}</td></tr>`).join('')}</table>
+
+  <h3>Recent debates</h3>
+  <table class="ctab">${rows.slice(0, 30).map(r => `<tr><td class="q" title="${esc(r.title)}">${esc(dt(r.t))} · ${esc(r.title)}</td><td>${usd(r.cost)}</td></tr>`).join('')}</table>
+
+  <p style="margin-top:16px"><button type="button" class="mini" id="cdCsv">Download as spreadsheet (CSV)</button></p>
+  <p class="cnote muted">Only debates saved in this browser are counted (deleted debates drop out). Debates your testers ran on their own keys aren't here; see openrouter.ai/activity for those.</p>`;
+}
+function costCsv(){
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const lines = [['date','question','cost_usd','debate_rounds','mode','files','follow_up','question_chars'].join(',')]
+    .concat(COST_ROWS.map(r => [new Date(r.t).toISOString(), q(r.title), r.cost.toFixed(4), r.rounds, r.mode || 'unknown', r.files, r.follow ? 'yes' : 'no', r.chars].join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/csv'}));
+  a.download = 'council-costs-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function paintCost(){ $('#costBody').innerHTML = costDash(); }
+async function openCostDash(){
+  closeDrawer && closeDrawer();
+  $('#costBody').innerHTML = '<p class="muted">Adding up your debates…</p>';
+  $('#costDlg').classList.add('show');
+  COST_ROWS = await costRows();
+  paintCost();
+}
 function recordCost(c){ try { const a = JSON.parse(store(COSTS_KEY) || '[]'); a.push(c); store(COSTS_KEY, JSON.stringify(a.slice(-15))); } catch(e) {} }
 async function refreshUsage(){
   const el = $('#usage');
@@ -995,7 +1118,7 @@ async function ask(q, files){
   const prof = (settings.profile || '').trim().slice(0, MAX_PROFILE);
   let question = ctx ? `${ctx}\n\n---\nNEW QUESTION:\n${fullQ}` : fullQ;
   if (prof) question = `ABOUT THE USER (background they saved; use it when it helps, don't repeat it back):\n${prof}\n\n---\n${question}`;
-  const turn = {q, files: files.map(a => a.name), rounds:[], final:null};
+  const turn = {q, files: files.map(a => a.name), rounds:[], final:null, t: Date.now(), mode: state.mode || 'standard', rn: +state.rounds};
   state.turns.push(turn); render(true); save();
   const roster = mem.map(m => m.name).join(', ');
   const sys = m => memberSystem(m, roster);
@@ -1426,6 +1549,7 @@ function renderRecent(){
 }
 function renderSidebar(){
   renderRecent();
+  $('#sbCosts').hidden = store('council.owner') !== '1';
   document.body.classList.toggle('haschats', chatIndex.length > 0);
   const q = ($('#sbSearch').value || '').toLowerCase().trim();
   const list = chatIndex.filter(c => !q || (c.title || '').toLowerCase().includes(q));
@@ -1617,6 +1741,12 @@ async function saveSettingsClick(){
   toast(msg || (settings.key ? 'Settings saved.' : 'Saved. Add a key to start.'));
 }
 $('#setBtn').onclick = openSettings;
+$('#costClose').onclick = () => $('#costDlg').classList.remove('show');
+$('#costDlg').addEventListener('click', e => { if (e.target.id === 'costDlg') $('#costDlg').classList.remove('show'); });
+$('#costBody').addEventListener('input', e => { if (['cdPack','cdPro','cdBonus'].includes(e.target.id)) { const id = e.target.id, pos = e.target.selectionStart; paintCost(); const el = $('#' + id); if (el) { el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch(x) {} } } });
+$('#costBody').addEventListener('click', e => { if (e.target.id === 'cdCsv') costCsv(); });
+$('#sbCosts').onclick = () => openCostDash();
+$('#costOpen').onclick = () => { closeSettings(); openCostDash(); };
 $('#costReset').onclick = () => { if (confirm('Clear the cost tracker history?')) { store(COSTLOG, '[]'); $('#costReport').innerHTML = costReport(); } };
 $('#cancelSet').onclick = closeSettings;
 $('#saveSet').onclick = saveSettingsClick;
@@ -1632,6 +1762,7 @@ $('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') cl
   }
 })();
 renderControls(); render(true); renderSidebar(); refreshUsage();
+if (OPEN_COSTS) setTimeout(openCostDash, 300);
 // coming back to the app (iPhone reloads tabs you leave): reopen the debate you were on, within a day
 (() => { try { const l = JSON.parse(store('council.last') || 'null'); if (settings.key && l && l.id && Date.now() - l.t < 864e5 && chatIndex.some(c => c.id === l.id)) openChat(l.id); } catch(e) {} })();
 </script>
